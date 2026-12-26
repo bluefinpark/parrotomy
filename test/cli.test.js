@@ -7,7 +7,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bundleReference, evaluate, lockUnits, modelId } from '../src/index.js';
+import { bundleReference, evaluate, keyQuestions, lockUnits, modelId } from '../src/index.js';
 import { caseNames, loadCase } from '../scripts/case-files.js';
 import { load, testCase } from './helpers.js';
 
@@ -23,6 +23,26 @@ function workspace(t) {
   };
   const path = (name) => join(folder, name);
   return { parrotomy, path, save: (name, text) => writeFileSync(path(name), text), read: (name) => readFileSync(path(name), 'utf8') };
+}
+
+/** Copies the examples and has three models confirm them. The real reviews change over time, so they are left out. */
+async function confirmedExamples(folder) {
+  const examples = fileURLToPath(new URL('../examples/', import.meta.url));
+  cpSync(examples, folder, { recursive: true });
+  const names = caseNames(folder);
+  for (const name of names) {
+    rmSync(join(folder, name, 'reviews'), { recursive: true, force: true });
+    const { caseRef, questionsRef, reference } = await loadCase(folder, name);
+    const answers = Object.fromEntries(reference.units.map((unit) => [unit.id, Object.fromEntries(keyQuestions(unit).map((question) => (
+      [question, { answer: unit.answers[question].reported, reason: 'Test.' }])))]));
+    mkdirSync(join(folder, name, 'reviews'));
+    for (const [model, maker] of [['Claude Fable 5.2', 'Anthropic'], ['Claude Sonnet 5.6', 'Anthropic'], ['GPT-6.3 Astra', 'OpenAI']]) {
+      const review = { format: 'parrotomy/review', case: caseRef, questions: questionsRef, model, maker, setup: 'Test', date: '2026-01-05', submitted_by: 'ana', answers };
+      writeFileSync(join(folder, name, 'reviews', `${modelId(model)}.json`), JSON.stringify(review));
+    }
+    assert.equal((await loadCase(folder, name)).review.status, 'cross-checked');
+  }
+  return names;
 }
 
 test('text files become a bundle, a prompt, and a checked report', async (t) => {
@@ -172,10 +192,8 @@ test('replies of different evaluators are never added up to one score', async (t
 
 test('the person who ran a model names it, and not the model', async (t) => {
   const { parrotomy, path, save } = workspace(t);
-  const examples = fileURLToPath(new URL('../examples/', import.meta.url));
-  cpSync(examples, path('cases'), { recursive: true });
+  const names = await confirmedExamples(path('cases'));
   mkdirSync(path('replies'));
-  const names = caseNames(examples);
   const unnamed = parrotomy('score', 'cases', 'replies');
   assert.equal(unnamed.status, 1);
   assert.match(unnamed.stderr, /--evaluator "NAME VERSION"/);
@@ -206,10 +224,8 @@ test('the person who ran a model names it, and not the model', async (t) => {
 
 test('cases that an evaluator helped to prepare are scored apart', async (t) => {
   const { parrotomy, path, save } = workspace(t);
-  const examples = fileURLToPath(new URL('../examples/', import.meta.url));
-  cpSync(examples, path('cases'), { recursive: true });
+  const names = await confirmedExamples(path('cases'));
   mkdirSync(path('replies'));
-  const names = caseNames(examples);
   for (const [given, evaluator, tookPart] of [
     ['claude-opus-5-6', { name: 'claude-opus-5-6' }, true],
     ['Claude Fable 5.2', { name: 'Claude', version: 'Fable 5.2' }, true],

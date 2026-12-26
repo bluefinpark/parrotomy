@@ -68,9 +68,9 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 - Settings: Opinion, Social Media Post, Originality, and Repetition (chosen by the user).
 - Evaluator, as named in the record: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
-- Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
+- Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means, and whether the author's own reports are true.
 - Problems found in the record: none.
-- Rules 0.3.0. Input early-to-rise@a87debaa709f. 2 units compared.
+- Rules 0.3.1. Input early-to-rise@6e68209e6ada. 2 units compared.
 
 ## Sources
 

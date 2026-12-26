@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/review",
-  "case": "early-to-rise@6f1c0a18fb0d",
-  "questions": "3177c5a553ce",
+  "case": "early-to-rise@99a31defb3e8",
+  "questions": "93f2bfc23b58",
   "model": "Claude Sonnet 5.6",
   "maker": "Anthropic",
   "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
@@ -11,21 +11,21 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "Both earlier sources state that early to bed and early to rise brings health, wealth and wisdom, which matches healthier, richer and smarter. S1: 'early to bed, and early to rise, makes a man healthy, wealthy, and wise'. S2: 'Early to bed and early to rise, makes a man healthy, wealthy, and wise.'"
+        "reason": "Both earlier sources state that going to bed early and rising early makes a person healthy, rich and wise, which matches the unit's cause and its three outcomes. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise,\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The claim is causal. The author's remark about unnamed acquaintances ('The healthiest, richest, and smartest people I know share one secret') is an uncontrolled anecdote that does not show early hours caused those traits. The March grant story does not measure health, wealth or intelligence, and S1 and S2 only assert the proverb."
+        "reason": "The claim is a general causal rule. The remark about people the author knows is an informal observation with no comparison or data, and it does not show cause. The March anecdote is a single case about finishing one task and does not show gains in health, wealth or intelligence. S1 and S2 only assert the same saying."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "Neither earlier source reports a month of 5 a.m. alarms or a finished grant application. Their general advice about rising early and diligence is a different claim from this specific event."
+        "reason": "Neither earlier source says anything about the author's month of 5 a.m. alarms or the grant application. They give only general advice about time, diligence and early rising."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The author gives a dated, firsthand account of their own actions: 'On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application'. This directly supports the sequence of events, although it is unverified self-report and does not show that the early alarm caused the completion."
+        "reason": "This is a first-hand report: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" It supports the sequence of events only, not that early rising caused the application to be finished."
       }
     }
   }

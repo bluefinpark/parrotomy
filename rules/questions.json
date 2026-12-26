@@ -1,5 +1,5 @@
 {
-  "rules_version": "0.3.0",
+  "rules_version": "0.3.1",
   "answers": {
     "YES": "The evidence shows it.",
     "NO": "The material was checked and it is not there.",
@@ -146,7 +146,7 @@
       "id": "evidence_supports_claim",
       "group": "knowledge",
       "ask": "Does evidence in the material directly support this claim?",
-      "guide": "Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. Answer NOT_APPLICABLE for an opinion or a clearly labeled hypothesis.",
+      "guide": "Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. One kind of claim is its own evidence: a first-hand report of what the author did, saw, or counted. Quote the report and answer YES, but only for what it reports, and not for a cause or a general rule behind it. Answer NOT_APPLICABLE for an opinion or a clearly labeled hypothesis.",
       "yes_evidence": "any",
       "allow_not_applicable": true
     },

@@ -319,3 +319,8 @@ test('a report explains a limited support with the answer that limits it', async
     assert.equal(first, `- **But:** ${sentence} ${limit}`, JSON.stringify(Object.keys(changes)));
   }
 });
+
+test('a report says that nobody checked the meaning of a quote or the truth of a first-hand report', async () => {
+  const report = renderReport(await run(testCase('padded-advice')));
+  assert.match(report, /\*\*Not\*\* checked: whether a quote means .*, and whether the author's own reports are true\./);
+});

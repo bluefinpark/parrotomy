@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/bundle",
-  "rules_version": "0.3.0",
+  "rules_version": "0.3.1",
   "id": "forgotten-training",
   "candidate": {
     "title": "What we remembered after safety training",

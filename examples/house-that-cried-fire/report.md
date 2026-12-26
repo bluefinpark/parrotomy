@@ -55,9 +55,9 @@ These are counts from the compared material only. Frequency in the wider world i
 - Settings: Humor, Fiction, Originality, and Creative Contribution (chosen by the user).
 - Evaluator, as named in the record: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
-- Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
+- Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means, and whether the author's own reports are true.
 - Problems found in the record: none.
-- Rules 0.3.0. Input house-that-cried-fire@6eb7bbae6b9b. 3 units compared.
+- Rules 0.3.1. Input house-that-cried-fire@74494e194b9f. 3 units compared.
 
 ## Sources
 

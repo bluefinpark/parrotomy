@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.3.0",
-  "bundle": "house-that-cried-fire@6eb7bbae6b9b",
+  "rules_version": "0.3.1",
+  "bundle": "house-that-cried-fire@74494e194b9f",
   "settings": {
     "types": [
       "Humor",

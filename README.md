@@ -92,7 +92,7 @@ node bin/parrotomy.js report bundle.json reply.txt -o report.md
 | Only earlier sources count as "done before" | Whether a source search was good enough |
 | Exact copies are noticed, even if the evaluator misses them | Whether a reworded text is a copy |
 | Reposts and repeated points count once | Whether two articles share an origin, if they are not marked |
-| The same answers always give the same totals | |
+| The same answers always give the same totals | Whether the author's own reports are true |
 
 An answer with broken evidence is withdrawn and becomes UNKNOWN. The report lists it.
 

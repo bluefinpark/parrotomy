@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.3.0",
-  "bundle": "reworded-claim@50fba5cfb62f",
+  "rules_version": "0.3.1",
+  "bundle": "reworded-claim@d1040ecd0bbf",
   "settings": {
     "types": [
       "Informational"

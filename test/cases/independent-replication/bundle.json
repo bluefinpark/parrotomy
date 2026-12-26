@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/bundle",
-  "rules_version": "0.3.0",
+  "rules_version": "0.3.1",
   "id": "independent-replication",
   "candidate": {
     "title": "A second trial of the drafting tool",

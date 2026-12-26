@@ -4,6 +4,13 @@ Changes to the rules are listed separately, because they can change results.
 
 ## Unreleased
 
+### Rules 0.3.1
+
+- `evidence_supports_claim` now says that a first-hand report is evidence for what the author did, saw, or counted, and for nothing beyond that. In `early-to-rise`, the author reports two dated events (U2). In each of two runs, one of three models answered NO, because the only evidence was the claim itself. Measurements that a text reports about its own experiment already counted, so the same now holds for a single event.
+- The report now says that nobody checked whether the author's own reports are true.
+- This is a key question, so three models reviewed `early-to-rise` and `forgotten-training` again. All of them gave the reference answers. `house-that-cried-fire` does not use the question, so its reviews still count.
+- Still open: the models had agreed on the review sheets before, too. They disagreed only when they answered the full prompt, and nobody has repeated that with the new wording.
+
 ### Rules 0.3.0
 
 Three models answered the prompt of rules 0.2.0 for all three examples. In some answers, all of them differed from the reference. Where the question was loose, it is now more precise. Where the models were right, the reference answer is corrected.
@@ -19,7 +26,7 @@ The key questions did not change, so the reviews of the examples still count.
 
 Afterwards, each model answered the new prompt once. Of 270 answers, 5 differ from the reference, and 26 did before. NO and NOT_APPLICABLE count as the same here. Nine of the 26 were settled by the corrected answers, and the rest of the difference came with the new wording. The same texts showed the problem and tested the solution, so this does not show that the wording works for other texts.
 
-Still open: in `early-to-rise`, the models do not agree whether a personal report is evidence for itself (U2). One of three said NO in each run, and each time it was another model. This is a key question, so a clearer wording needs new reviews of all examples.
+Left open here, and taken up in rules 0.3.1: in `early-to-rise`, the models do not agree whether a personal report is evidence for itself (U2).
 
 ### Rules 0.2.0
 

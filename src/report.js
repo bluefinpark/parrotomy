@@ -228,7 +228,7 @@ function method(result) {
     `Settings: ${chosen.length ? names(chosen) : 'none selected'} (${chosenBy}).${suggested?.length ? ` The evaluator suggested ${names(suggested)}.` : ''}`,
     `Evaluator, as named in the record: ${inline(evaluator.name)} (${kind}${about ? `; ${about}` : ''}). Tools: ${evaluator.tools.length ? evaluator.tools.map(inline).join(', ') : 'none reported'}.`,
     `Evaluator performance: **${evaluator.benchmark_status}**. No benchmark result exists for it.`,
-    `Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.`,
+    `Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means, and whether the author's own reports are true.`,
     issues.length
       ? `Problems found in the record: ${issues.length}. They are listed below.`
       : 'Problems found in the record: none.',

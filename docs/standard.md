@@ -4,7 +4,7 @@ This document defines how Parrotomy evaluates a text. The tables come from the f
 
 <!-- generated:version -->
 
-Rules version: **0.3.0**
+Rules version: **0.3.1**
 
 <!-- /generated -->
 
@@ -88,7 +88,7 @@ Every answer has a short reason. YES also needs an exact quote.
 
 The last two checks look for exact words and marked links. They do not find a reworded copy that nobody marked.
 
-The engine checks that a quote exists. It cannot check that the quote means what the evaluator says it means. That remains a judgment, and the report says so.
+The engine checks that a quote exists. It cannot check that the quote means what the evaluator says it means. That remains a judgment, and the report says so. It cannot check either whether the author's own reports are true. *Supported* means that the material supports a claim, and not that the claim is true.
 
 ## Questions
 
@@ -180,7 +180,7 @@ Asked only for units whose lens is "knowledge".
 
 **`evidence_supports_claim`** Does evidence in the material directly support this claim?
 
-- Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. Answer NOT_APPLICABLE for an opinion or a clearly labeled hypothesis.
+- Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. One kind of claim is its own evidence: a first-hand report of what the author did, saw, or counted. Quote the report and answer YES, but only for what it reports, and not for a cause or a general rule behind it. Answer NOT_APPLICABLE for an opinion or a clearly labeled hypothesis.
 - YES needs: At least one exact quote from the candidate or a source.
 
 **`claim_exceeds_evidence`** Does the claim go further than its evidence, for example beyond the sample, the conditions, or a correlation?
