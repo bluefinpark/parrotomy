@@ -1,0 +1,4 @@
+# Who must approve a change. The last matching line applies.
+# To hand over an area, add a line for it below the first one. See docs/maintaining.md.
+
+*  @bluefinpark

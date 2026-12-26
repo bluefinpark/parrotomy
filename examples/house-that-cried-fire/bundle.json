@@ -1,0 +1,37 @@
+{
+  "format": "parrotomy/bundle",
+  "rules_version": "0.1.1",
+  "id": "house-that-cried-fire",
+  "candidate": {
+    "title": "The lonely house",
+    "text": "The house was lonely on weekdays. On Monday at noon it told everyone that the kitchen was on fire. The mother ran out of a meeting. The father drove home with the parking brake on. They found a cold toaster.\n\n“Just a test,” said the house. It had enjoyed the company.\n\nOn Wednesday there was another fire, and they came again, a little slower. On Friday only the dog looked up.\n\nOn Sunday the dryer really caught fire. The house shouted through every speaker it had. Out in the garden, the father muted it with his thumb and turned the sausages.\n\nSo the house did something it had never done. It called the doorbell next door, and when the neighbor answered, it said, “I have been lying all week. Please come anyway.”\n",
+    "language": "en",
+    "published": "2025-05-11"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "The Shepherd's Boy and the Wolf",
+      "text": "A Shepherd-boy, who watched a flock of sheep near a village, brought out the villagers three or four times by crying out, “Wolf! Wolf!” and when his neighbors came to help him, laughed at them for their pains. The Wolf, however, did truly come at last. The Shepherd-boy, now really alarmed, shouted in an agony of terror: “Pray, do come and help me; the Wolf is killing the sheep;” but no one paid any heed to his cries, nor rendered any assistance. The Wolf, having no cause of fear, at his leisure lacerated or destroyed the whole flock.\n\nThere is no believing a liar, even when he speaks the truth.\n",
+      "language": "en",
+      "published": "1867",
+      "access": "full"
+    }
+  ],
+  "profile": {
+    "types": [
+      "Fiction",
+      "Humor"
+    ],
+    "formats": [],
+    "focus": [
+      "Originality",
+      "Creative Contribution"
+    ],
+    "chosen_by": "user"
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal"
+  }
+}

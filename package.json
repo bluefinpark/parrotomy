@@ -11,6 +11,9 @@
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "sync": "node scripts/sync.js",
+    "gate": "node scripts/gate.js",
+    "review": "node scripts/review.js",
+    "restamp": "node scripts/restamp.js",
     "check": "node scripts/sync.js --check && node scripts/check-public.js"
   }
 }

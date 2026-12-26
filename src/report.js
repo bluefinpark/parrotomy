@@ -200,7 +200,7 @@ function method(result) {
   const suggested = settings.suggested && ['types', 'formats', 'focus'].flatMap((field) => settings.suggested[field]);
   const chosenBy = { user: 'chosen by the user', recommended: 'suggested by an AI and accepted by the user', automatic: 'automatic' }[settings.chosen_by];
   const about = [evaluator.version && `version ${evaluator.version}`, evaluator.date, evaluator.conditions].filter(Boolean).map((part) => inline(part).replace(/\.$/u, '')).join('; ');
-  const kind = { model: 'AI model', human: 'person', reference: 'hand-written example, not a model run' }[evaluator.kind];
+  const kind = { model: 'AI model', human: 'person', reference: 'reference answers, not a model run' }[evaluator.kind];
   return bullets([
     `Search: ${SEARCH[scope.search]}${scope.sources.length ? ` ${POOL[scope.pool]}` : ''}`,
     ...(scope.searches ?? []).map(({ query, date, tool, failure }) => `Searched ${quoted(query)}${tool ? ` with ${inline(tool)}` : ''}${date ? ` on ${date}` : ''}.${failure ? ` Failed: ${inline(failure)}` : ''}`),
@@ -208,7 +208,7 @@ function method(result) {
     `Date of this text: ${scope.candidate_published ?? 'unknown'}. Its language: ${scope.candidate_language}.`,
     `Settings: ${chosen.length ? names(chosen) : 'none selected'} (${chosenBy}).${suggested?.length ? ` The evaluator suggested ${names(suggested)}.` : ''}`,
     `Evaluator: ${inline(evaluator.name)} (${kind}${about ? `; ${about}` : ''}). Tools: ${evaluator.tools.length ? evaluator.tools.map(inline).join(', ') : 'none reported'}.`,
-    `Evaluator performance: **${evaluator.benchmark_status}**. No human-reviewed benchmark result exists for it.`,
+    `Evaluator performance: **${evaluator.benchmark_status}**. No benchmark result exists for it.`,
     `Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.`,
     issues.length
       ? `Problems found in the record: ${issues.length}. They are listed below.`

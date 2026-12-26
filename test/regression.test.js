@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPrompt, bundleReference, compareResults, evaluate, lockUnits, renderReport, scoreResults } from '../src/index.js';
-import { answer, codesOf, example, issueCodes, run, smallCase, unitOf } from './helpers.js';
+import { answer, codesOf, issueCodes, run, smallCase, testCase, unitOf } from './helpers.js';
 
 const FOG = 'A lighthouse keeper mails letters to the fog.';
 const OTHER = 'A baker teaches her oven to sing at dawn.';
@@ -10,7 +10,7 @@ const quote = (source, text) => ({ source, quote: text });
 test('changing the author label from a person to an AI changes nothing', async () => {
   const outputs = [];
   for (const author of [undefined, 'A person', 'An AI model']) {
-    const { bundle, judgment } = example('independent-replication');
+    const { bundle, judgment } = testCase('independent-replication');
     if (author) bundle.candidate.author = author;
     if (author) bundle.sources[0].author = author;
     outputs.push([await buildPrompt(bundle), JSON.stringify(await run({ bundle, judgment }))]);
@@ -21,7 +21,7 @@ test('changing the author label from a person to an AI changes nothing', async (
 });
 
 test('ten reposts of one source add no independent origin and no independent evidence', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   const before = await run({ bundle, judgment });
   const [original] = bundle.sources;
   const reposts = [
@@ -127,7 +127,7 @@ test('support does not survive missing evidence, a wrong source id, or an invent
     'too short': [quote('candidate', 'fell')],
   };
   for (const [name, evidence] of Object.entries(broken)) {
-    const { bundle, judgment } = example('independent-replication');
+    const { bundle, judgment } = testCase('independent-replication');
     judgment.units[0].answers.evidence_supports_claim.evidence = evidence;
     const result = await run({ bundle, judgment });
     const { answers, codes } = unitOf(result, 'U1');
@@ -140,7 +140,7 @@ test('support does not survive missing evidence, a wrong source id, or an invent
 });
 
 test('evidence from a source that was not read is dropped', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   judgment.sources_read = [];
   const result = await run({ bundle, judgment });
   // The text offers no data or analysis of its own. That can be seen without the source, so E0 and A0 stand.
@@ -158,7 +158,7 @@ test('a claimed miss is withdrawn when the exact words are in an earlier source'
 });
 
 test('a unit that is not in the text is dropped', async () => {
-  const { bundle, judgment } = example('calendar-joke');
+  const { bundle, judgment } = testCase('calendar-joke');
   judgment.units.push({ ...judgment.units[1], id: 'U3', statement: 'The printer cries.', quotes: ['The printer burst into tears.'] });
   const result = await run({ bundle, judgment });
   assert.equal(result.summary.units.total, 2);
@@ -166,7 +166,7 @@ test('a unit that is not in the text is dropped', async () => {
 });
 
 test('setting order, repeated settings, unit order, and repeated runs do not change the result', async () => {
-  const { bundle, judgment } = example('science-clip');
+  const { bundle, judgment } = testCase('science-clip');
   const expected = JSON.stringify(await run({ bundle, judgment }));
   assert.equal(JSON.stringify(await run({ bundle, judgment })), expected);
   bundle.profile.types = ['Humor', 'Educational', 'Humor'];
@@ -177,7 +177,7 @@ test('setting order, repeated settings, unit order, and repeated runs do not cha
 });
 
 test('another profile keeps every earlier match', async () => {
-  const { bundle, judgment } = example('science-clip');
+  const { bundle, judgment } = testCase('science-clip');
   const matches = (result) => result.units.map(({ id, comparison, relations }) => ({ id, comparison, relations }));
   const before = await run({ bundle, judgment });
   bundle.profile = { types: ['Humor'], formats: [], focus: [], chosen_by: 'user' };
@@ -187,7 +187,7 @@ test('another profile keeps every earlier match', async () => {
 });
 
 test('duplicate units with different answers become UNKNOWN', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   const second = structuredClone(judgment.units[0]);
   second.id = 'U2';
   second.answers.evidence_supports_claim = answer('NO');
@@ -199,7 +199,7 @@ test('duplicate units with different answers become UNKNOWN', async () => {
 });
 
 test('a labeled hypothesis is new analysis but not a verified fact', async () => {
-  const { bundle, judgment } = example('independent-replication');
+  const { bundle, judgment } = testCase('independent-replication');
   Object.assign(judgment.units[2].answers, {
     new_interpretation: answer('YES', [quote('candidate', 'Every team is now more productive.')]),
     evidence_supports_claim: answer('NOT_APPLICABLE'),
@@ -211,7 +211,7 @@ test('a labeled hypothesis is new analysis but not a verified fact', async () =>
 });
 
 test('without a main claim there is no contribution count', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   judgment.units[0].role = 'method';
   const { summary } = await run({ bundle, judgment });
   assert.equal(summary.claims.verified_contribution, null);
@@ -242,7 +242,7 @@ test('two evaluators who pick two of five units, one in common, agree on 3 of 5'
 });
 
 test('scoring reports false novelty, missed novelty, and held answers separately', async () => {
-  const { bundle, judgment } = example('calendar-joke');
+  const { bundle, judgment } = testCase('calendar-joke');
   const reference = await run({ bundle, judgment });
   const locked = lockUnits(bundle, reference);
   const respond = async (value) => {
@@ -263,7 +263,7 @@ test('scoring reports false novelty, missed novelty, and held answers separately
 });
 
 test('evaluator performance stays unverified', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   judgment.evaluator = { kind: 'model', name: 'Any model', version: '9' };
   const result = await run({ bundle, judgment });
   assert.equal(result.evaluator.benchmark_status, 'Unverified');
@@ -271,7 +271,7 @@ test('evaluator performance stays unverified', async () => {
 });
 
 test('a record for other input or other rules is refused', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   bundle.candidate.text += ' ';
   const other = await evaluate(bundle, judgment);
   assert.equal(other.ok, false);

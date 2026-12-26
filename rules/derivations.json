@@ -83,10 +83,10 @@
   ],
   "rarity": {
     "Unseen": "Every supplied source was read in full and none earlier has the idea. Always shown with the size of the comparison set.",
-    "Rare": "Reserved. Not produced by rules 0.1.0.",
-    "Uncommon": "Reserved. Not produced by rules 0.1.0.",
-    "Common": "Reserved. Not produced by rules 0.1.0.",
-    "Widespread": "Reserved. Not produced by rules 0.1.0.",
+    "Rare": "Reserved. Not used yet.",
+    "Uncommon": "Reserved. Not used yet.",
+    "Common": "Reserved. Not used yet.",
+    "Widespread": "Reserved. Not used yet.",
     "Unknown": "The material is too narrow, or was not read well enough, to estimate frequency. Observed counts are still shown."
   },
   "contribution": {

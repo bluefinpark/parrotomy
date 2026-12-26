@@ -1,5 +1,5 @@
 {
-  "rules_version": "0.1.0",
+  "rules_version": "0.1.1",
   "answers": {
     "YES": "The evidence shows it.",
     "NO": "The material was checked and it is not there.",
@@ -23,7 +23,7 @@
       "id": "same_idea",
       "group": "common",
       "ask": "Does any earlier source already contain this unit's core idea, claim, or joke mechanism?",
-      "guide": "Compare meaning, not wording. Sharing a topic, a phrase, or an occasion is not enough. A change of subject, time, number, condition, negation, or cause is a real difference. So is a change of certainty that rests on new evidence. Only sounding more certain is not. Quote every earlier source that matches, one quote each.",
+      "guide": "Only sources marked as earlier count. A match in a later source, or in one of unknown order, is recorded separately and does not change this answer. Compare meaning, not wording. Sharing a topic, a phrase, or an occasion is not enough. A change of subject, time, number, condition, negation, or cause is a real difference. So is a change of certainty that rests on new evidence. Only sounding more certain is not. Quote every earlier source that matches, one quote each.",
       "yes_evidence": "earlier",
       "needs_full_read": ["NO"],
       "needs_earlier_source": true,

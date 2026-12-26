@@ -1,0 +1,397 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.1",
+  "bundle": "house-that-cried-fire@bfba9b03d7d2",
+  "settings": {
+    "types": [
+      "Humor",
+      "Fiction"
+    ],
+    "formats": [],
+    "focus": [
+      "Originality",
+      "Creative Contribution"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": "2025-05-11",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "The Shepherd's Boy and the Wolf",
+        "url": null,
+        "published": "1867",
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S1"
+      }
+    ],
+    "origins": 1,
+    "evaluator_links": []
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Drafted by an AI while the project was built, and not by running the prompt.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U2",
+      "kind": "character",
+      "lens": "creative",
+      "role": "core",
+      "statement": "The liar is a house that raises false alarms because it is lonely.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 0,
+          "end": 33,
+          "quote": "The house was lonely on weekdays."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The boy in the fable laughs at his neighbors. He is not lonely, and he is not a house.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sentence is shared.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The fable gives the boy no reason of this kind.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this character.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "It joins false alarms with loneliness, so the reader can feel for the liar.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "It had enjoyed the company.",
+              "start": 240,
+              "end": 267,
+              "order": null
+            }
+          ]
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "recombination"
+      ],
+      "rarity": "Unseen",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": null,
+      "support": null,
+      "added": [
+        {
+          "type": "creation",
+          "what": "A liar with a reason that is easy to understand.",
+          "quote": "The house was lonely on weekdays."
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "kind": "plot",
+      "lens": "creative",
+      "role": "core",
+      "statement": "Someone raises false alarms for fun, and nobody comes when the danger is real.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 379,
+          "end": 545,
+          "quote": "On Sunday the dryer really caught fire. The house shouted through every speaker it had. Out in the garden, the father muted it with his thumb and turned the sausages."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "It is the plot of the fable.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "no one paid any heed to his cries, nor rendered any assistance",
+              "start": 386,
+              "end": 448,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sentence is shared.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Both go from repeated false alarms to a real danger that is ignored.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The Wolf, however, did truly come at last.",
+              "start": 210,
+              "end": 252,
+              "order": "earlier"
+            }
+          ]
+        },
+        "new_context": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The alarms now come from the speakers of a family home.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "The house shouted through every speaker it had.",
+              "start": 419,
+              "end": 466,
+              "order": null
+            }
+          ]
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Only the setting is new here.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "reformulation",
+        "recontextualization"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": "1867",
+          "last_date": "1867",
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": null,
+      "support": null,
+      "added": [
+        {
+          "type": "context",
+          "what": "It moves the fable into a home that can speak, and to people who can mute it.",
+          "quote": "the father muted it with his thumb and turned the sausages"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "kind": "ending",
+      "lens": "creative",
+      "role": "core",
+      "statement": "The liar admits the lies to a neighbor and asks for help anyway.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 669,
+          "end": 716,
+          "quote": "I have been lying all week. Please come anyway."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The fable ends with the loss of the flock. The boy never admits anything.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sentence is shared.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The fable has no such turn after the ignored alarm.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this ending.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is a new event, not a new link between known ones.",
+          "evidence": []
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "original_creation_candidate"
+      ],
+      "rarity": "Unseen",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": null,
+      "support": null,
+      "added": [
+        {
+          "type": "creation",
+          "what": "It turns a warning about liars into a question: would you still come?",
+          "quote": "Please come anyway."
+        }
+      ]
+    }
+  ],
+  "document": null,
+  "observations": [],
+  "summary": {
+    "units": {
+      "total": 3,
+      "found_earlier": 1,
+      "not_found": 2,
+      "undetermined": 0
+    },
+    "claims": null,
+    "length": {
+      "count": 132,
+      "unit": "words"
+    },
+    "repeated_passages": 0
+  },
+  "not_assessed": [],
+  "issues": []
+}

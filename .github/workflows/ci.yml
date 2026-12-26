@@ -25,3 +25,41 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: npm run check
+
+  # Reports what the change needs. The check itself comes from the main branch,
+  # so a pull request cannot loosen it. No secrets and no AI are involved.
+  change:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: change
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          path: trusted
+          ref: ${{ github.base_ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node trusted/scripts/gate.js --repo change --base "origin/$GITHUB_BASE_REF" --author "$AUTHOR"
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+
+  # One stable name for the branch rule, whatever the jobs above are called.
+  required:
+    name: Required checks
+    if: always()
+    needs: [test, change]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          test "$TESTS" = success
+          test "$CHANGE" = success || { test "$CHANGE" = skipped && test "$EVENT" = push; }
+        env:
+          TESTS: ${{ needs.test.result }}
+          CHANGE: ${{ needs.change.result }}
+          EVENT: ${{ github.event_name }}

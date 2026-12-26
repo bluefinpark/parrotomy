@@ -1,0 +1,170 @@
+{
+  "format": "parrotomy/judgment",
+  "rules_version": "0.1.1",
+  "bundle": "house-that-cried-fire@bfba9b03d7d2",
+  "evaluator": {
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Drafted by an AI while the project was built, and not by running the prompt."
+  },
+  "sources_read": [
+    "S1"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "kind": "plot",
+      "lens": "creative",
+      "role": "core",
+      "statement": "Someone raises false alarms for fun, and nobody comes when the danger is real.",
+      "quotes": [
+        "On Sunday the dryer really caught fire. The house shouted through every speaker it had. Out in the garden, the father muted it with his thumb and turned the sausages."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "no one paid any heed to his cries, nor rendered any assistance"
+            }
+          ],
+          "reason": "It is the plot of the fable."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No sentence is shared."
+        },
+        "same_structure": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The Wolf, however, did truly come at last."
+            }
+          ],
+          "reason": "Both go from repeated false alarms to a real danger that is ignored."
+        },
+        "new_context": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "The house shouted through every speaker it had."
+            }
+          ],
+          "reason": "The alarms now come from the speakers of a family home."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Only the setting is new here."
+        }
+      },
+      "added": [
+        {
+          "type": "context",
+          "what": "It moves the fable into a home that can speak, and to people who can mute it.",
+          "quote": "the father muted it with his thumb and turned the sausages"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "character",
+      "lens": "creative",
+      "role": "core",
+      "statement": "The liar is a house that raises false alarms because it is lonely.",
+      "quotes": [
+        "The house was lonely on weekdays."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The boy in the fable laughs at his neighbors. He is not lonely, and he is not a house."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No sentence is shared."
+        },
+        "same_structure": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The fable gives the boy no reason of this kind."
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this character."
+        },
+        "new_combination": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "It had enjoyed the company."
+            }
+          ],
+          "reason": "It joins false alarms with loneliness, so the reader can feel for the liar."
+        }
+      },
+      "added": [
+        {
+          "type": "creation",
+          "what": "A liar with a reason that is easy to understand.",
+          "quote": "The house was lonely on weekdays."
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "kind": "ending",
+      "lens": "creative",
+      "role": "core",
+      "statement": "The liar admits the lies to a neighbor and asks for help anyway.",
+      "quotes": [
+        "I have been lying all week. Please come anyway."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The fable ends with the loss of the flock. The boy never admits anything."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No sentence is shared."
+        },
+        "same_structure": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The fable has no such turn after the ignored alarm."
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this ending."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It is a new event, not a new link between known ones."
+        }
+      },
+      "added": [
+        {
+          "type": "creation",
+          "what": "It turns a warning about liars into a question: would you still come?",
+          "quote": "Please come anyway."
+        }
+      ]
+    }
+  ]
+}

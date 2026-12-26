@@ -1,15 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { buildPrompt, checkBundle, profileOptions, readRecord } from '../src/index.js';
 import { codeFor, relationsFor } from '../src/derive.js';
 import { validateSchema } from '../src/schema.js';
 import { containsWording, findQuote, fold, measure } from '../src/text.js';
 import { checkRepository, findProblems } from '../scripts/check-public.js';
+import { CASE_FOLDERS, caseNames, readJson } from '../scripts/case-files.js';
 import { outdatedFiles } from '../scripts/sync.js';
-import { example, load, run, smallCase } from './helpers.js';
+import { load, run, smallCase, testCase } from './helpers.js';
 
-const EXAMPLES = ['reworded-claim', 'independent-replication', 'calendar-joke', 'science-clip', 'padded-advice'];
+const CASES = CASE_FOLDERS.map((part) => fileURLToPath(new URL(`../${part}/`, import.meta.url)))
+  .flatMap((folder) => caseNames(folder).map((name) => ({ folder, name })));
 const { questions } = load('rules/questions.json');
 const { tables, relations, contribution } = load('rules/derivations.json');
 
@@ -82,8 +85,9 @@ test('contradicting evidence is never reported as full support', () => {
 });
 
 test('examples, records, and results follow the published schemas', async () => {
-  for (const name of EXAMPLES) {
-    const { bundle, judgment } = example(name);
+  assert.equal(new Set(CASES.map(({ name }) => name)).size, CASES.length, 'every case needs its own name');
+  for (const { folder, name } of CASES) {
+    const [bundle, judgment] = ['bundle.json', 'judgment.json'].map((file) => readJson(folder, name, file));
     assert.deepEqual(validateSchema(load('schemas/bundle.schema.json'), bundle), [], name);
     assert.deepEqual(validateSchema(load('schemas/judgment.schema.json'), judgment), [], name);
     assert.deepEqual(validateSchema(load('schemas/result.schema.json'), await run({ bundle, judgment })), [], name);
@@ -94,15 +98,15 @@ test('examples, records, and results follow the published schemas', async () => 
 test('the prompt asks exactly the questions that apply', async () => {
   const asked = async (bundle) => [...(await buildPrompt(bundle)).matchAll(/^- `([a-z_]+)`:/gmu)].map(([, id]) => id);
   const always = questions.filter(({ when }) => !when);
-  assert.deepEqual(await asked(example('science-clip').bundle), always.map(({ id }) => id));
-  assert.deepEqual(await asked(example('calendar-joke').bundle), always.filter(({ group }) => group === 'common').map(({ id }) => id));
+  assert.deepEqual(await asked(testCase('science-clip').bundle), always.map(({ id }) => id));
+  assert.deepEqual(await asked(testCase('calendar-joke').bundle), always.filter(({ group }) => group === 'common').map(({ id }) => id));
   const undated = smallCase({ sources: [{ text: 'Undated words here.' }] }).bundle;
   assert.ok((await asked(undated)).includes('later_or_undated_match'));
 });
 
 test('bundles with mistakes are refused with a clear message', () => {
   const problems = (change) => {
-    const { bundle } = example('science-clip');
+    const { bundle } = testCase('science-clip');
     change(bundle);
     return checkBundle(bundle).map(({ path, message }) => `${path} ${message}`).join('\n');
   };
@@ -150,4 +154,12 @@ test('files to publish hold no personal data, keys, or other scripts', () => {
   const samples = ['\uD55C\uAE00', ['someone', 'example.com'].join('@'), ['C:', 'Users', 'someone'].join('\\'), `AKIA${'A'.repeat(16)}`];
   for (const sample of samples) assert.equal(findProblems(`fine\n${sample}`).length, 1, sample);
   assert.deepEqual(findProblems('na\u00EFve caf\u00E9, 5 \u00B5m \u2014 \u201Cfine\u201D'), []);
+});
+
+test('the report lines shown in the README are real', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const shown = [...read('README.md').matchAll(/^```text\n([\s\S]*?)^```/gmu)].flatMap(([, block]) => block.split('\n').filter(Boolean));
+  const report = read('examples/early-to-rise/report.md').split('\n');
+  assert.ok(shown.length >= 6);
+  for (const line of shown) assert.ok(report.includes(line), line);
 });

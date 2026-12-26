@@ -1,0 +1,32 @@
+{
+  "format": "parrotomy/review",
+  "case": "early-to-rise@b8f9ac80826e",
+  "questions": "3177c5a553ce",
+  "model": "GPT-6.3 Astra",
+  "maker": "OpenAI",
+  "setup": "Codex CLI 0.180.0 (codex exec), no web search, no shell, no user configuration, high reasoning effort",
+  "date": "2026-12-26",
+  "submitted_by": "bluefinpark",
+  "answers": {
+    "U1": {
+      "same_idea": {
+        "answer": "YES",
+        "reason": "Both earlier sources express the same causal claim. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
+      },
+      "evidence_supports_claim": {
+        "answer": "NO",
+        "reason": "The earlier sources repeat the claim. The author's observations do not establish causation, and completing a grant application demonstrates no improvement in health, wealth, or intelligence."
+      }
+    },
+    "U2": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "Neither earlier source describes the author's alarm schedule or completion of a previously postponed grant application."
+      },
+      "evidence_supports_claim": {
+        "answer": "YES",
+        "reason": "The author reports a dated personal observation: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\""
+      }
+    }
+  }
+}

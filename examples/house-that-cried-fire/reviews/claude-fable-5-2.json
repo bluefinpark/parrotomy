@@ -1,0 +1,30 @@
+{
+  "format": "parrotomy/review",
+  "case": "house-that-cried-fire@1a195c312e35",
+  "questions": "50ad51209df6",
+  "model": "Claude Fable 5.2",
+  "maker": "Anthropic",
+  "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
+  "date": "2026-12-26",
+  "submitted_by": "bluefinpark",
+  "answers": {
+    "U2": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1's liar is a shepherd boy who raises false alarms to laugh at the villagers. A house as the liar and loneliness as the motive are a change of subject and of cause, and neither appears in S1."
+      }
+    },
+    "U1": {
+      "same_idea": {
+        "answer": "YES",
+        "reason": "S1 has the same mechanism: repeated false alarms for amusement, then a real danger that is ignored. S1: \"but no one paid any heed to his cries, nor rendered any assistance\""
+      }
+    },
+    "U3": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "In S1 the boy only cries for help again; he never admits his earlier lies, and he does not turn to a new listener. The confession joined to a plea to come anyway is absent from S1."
+      }
+    }
+  }
+}

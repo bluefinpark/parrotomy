@@ -1,0 +1,32 @@
+{
+  "format": "parrotomy/review",
+  "case": "early-to-rise@b8f9ac80826e",
+  "questions": "3177c5a553ce",
+  "model": "Claude Fable 5.2",
+  "maker": "Anthropic",
+  "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
+  "date": "2026-12-26",
+  "submitted_by": "bluefinpark",
+  "answers": {
+    "U1": {
+      "same_idea": {
+        "answer": "YES",
+        "reason": "Both earlier sources make the same causal claim that sleeping and rising early brings health, wealth, and wisdom. S1 (1758): \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2 (1914): \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\" The text only rewords it (richer/smarter for wealthy/wise) and calls it a secret."
+      },
+      "evidence_supports_claim": {
+        "answer": "NO",
+        "reason": "This is a general causal claim, and nothing in the material directly supports it. S1 and S2 only repeat the proverb, with no data. The author's impression of \"people I know\" is an unquantified assertion. The one reported observation, \"By March 31, I had finished the grant application\", is a single anecdote about one finished task and shows no effect on health, wealth, or intelligence."
+      }
+    },
+    "U2": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "No earlier source contains this specific personal account of a March 5 a.m. alarm and a finished grant application. S1 and S2 state only the general proverb about early rising, plus S1's general remarks on diligence. They share the topic, but the subject, time, and event differ."
+      },
+      "evidence_supports_claim": {
+        "answer": "YES",
+        "reason": "The unit is a first-hand observation that the author reports about their own actions, which the question counts as evidence: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" It is uncorroborated, and it supports only the sequence of events, not that the early alarm caused the application to be finished."
+      }
+    }
+  }
+}

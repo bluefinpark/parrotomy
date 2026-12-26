@@ -1,34 +1,38 @@
 // Rewrites everything that is generated: document parts that come from rules/,
-// and the results of the examples. With --check, it only reports what is out of date.
+// and the results of the examples and test cases. With --check, it only reports what is out of date.
 
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { evaluate, renderReport } from '../src/index.js';
-import { blocks } from './blocks.js';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { renderReport } from '../src/index.js';
+import { blocks, reviewSheet } from './blocks.js';
+import { loadCases } from './case-files.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
-const DOCUMENTS = ['docs/standard.md', 'prompts/lite.md'];
+const DOCUMENTS = ['docs/standard.md', 'prompts/lite.md', 'examples/README.md'];
 // A part ends at its own closing marker and can never run into the next part.
 const MARKED = /(<!-- generated:([a-z]+) -->)(?:(?!<!-- generated:)[\s\S])*?(<!-- \/generated -->)/g;
 
 /** Returns a map from path to the content that the file should have. */
 export async function expectedFiles() {
   const files = new Map();
+  const cases = await loadCases(fileURLToPath(new URL('examples/', root)));
   for (const path of DOCUMENTS) {
     const [opened, replaced] = [/<!-- generated:/g, MARKED].map((pattern) => (read(path).match(pattern) ?? []).length);
     if (!opened || opened !== replaced) throw new Error(`${path}: ${opened} generated parts are opened, but ${replaced} are complete`);
     files.set(path, read(path).replace(MARKED, (_, open, name, close) => {
       if (!blocks[name]) throw new Error(`${path}: there is no generated part named "${name}"`);
-      return `${open}\n\n${blocks[name]()}\n\n${close}`;
+      return `${open}\n\n${blocks[name](cases)}\n\n${close}`;
     }));
   }
-  for (const entry of readdirSync(new URL('examples/', root), { withFileTypes: true }).filter((item) => item.isDirectory())) {
-    const folder = `examples/${entry.name}`;
-    const bundle = JSON.parse(read(`${folder}/bundle.json`));
-    const outcome = await evaluate(bundle, JSON.parse(read(`${folder}/judgment.json`)));
-    if (!outcome.ok) throw new Error(`${folder}: ${JSON.stringify(outcome.problems, null, 2)}`);
-    files.set(`${folder}/result.json`, `${JSON.stringify(outcome.result, null, 2)}\n`);
-    files.set(`${folder}/report.md`, renderReport(outcome.result, { title: bundle.candidate.title }));
+  for (const item of cases) {
+    const folder = `examples/${item.name}`;
+    files.set(`${folder}/result.json`, `${JSON.stringify(item.reference, null, 2)}\n`);
+    files.set(`${folder}/report.md`, renderReport(item.reference, { title: item.bundle.candidate.title }));
+    files.set(`${folder}/review-sheet.md`, reviewSheet(item));
+  }
+  for (const { name, reference } of await loadCases(fileURLToPath(new URL('test/cases/', root)))) {
+    files.set(`test/cases/${name}/result.json`, `${JSON.stringify(reference, null, 2)}\n`);
   }
   return files;
 }

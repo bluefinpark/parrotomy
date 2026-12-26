@@ -1,0 +1,20 @@
+{
+  "format": "parrotomy/case",
+  "shows": "A finding from 1885 with new data, a new observation, and a conclusion that goes too far",
+  "answers_by": "Claude Opus 5.6",
+  "texts": [
+    {
+      "id": "candidate",
+      "file": "candidate.txt",
+      "origin": "Written for this project. The course and the numbers are invented.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "S1",
+      "file": "memory-study.txt",
+      "origin": "Hermann Ebbinghaus, Über das Gedächtnis (Leipzig, 1885), section 29. Translated from the German original for this project.",
+      "license": "CC-BY-4.0",
+      "url": "https://projekt-gutenberg.org/authors/hermann-ebbinghaus/books/ueber-das-gedaechtnis/chapter/8"
+    }
+  ]
+}

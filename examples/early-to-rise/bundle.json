@@ -1,0 +1,50 @@
+{
+  "format": "parrotomy/bundle",
+  "rules_version": "0.1.1",
+  "id": "early-to-rise",
+  "candidate": {
+    "title": "The secret of successful people",
+    "text": "Nobody talks about this, so I will.\n\nThe healthiest, richest, and smartest people I know share one secret. They go to bed early. They get up early. That's it. That's the whole secret.\n\nYou don't need another app. You need an earlier alarm. Early nights and early mornings will change your health, your bank account, and your mind.\n\nOn March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\n\nAgree? Repost this so that more people hear about it.\n",
+    "language": "en",
+    "published": "2025-04-02"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "The Way to Wealth",
+      "text": "\"If time be of all things the most precious, wasting time must be\" as Poor Richard says, \"the greatest prodigality;\" since, as he elsewhere tells us, \"Lost time is never found again; and what we call time enough, always proves little enough.\" Let us then up and be doing, and doing to the purpose: so by diligence shall we do more with less perplexity. \"Sloth makes all things difficult, but industry all easy; and he that riseth late, must trot all day, and shall scarce overtake his business at night; while laziness travels so slowly, that poverty soon overtakes him. Drive thy business, let not that drive thee; and early to bed, and early to rise, makes a man healthy, wealthy, and wise,\" as Poor Richard says.\n",
+      "language": "en",
+      "published": "1758",
+      "access": "excerpt",
+      "access_note": "One paragraph of the essay."
+    },
+    {
+      "id": "S2",
+      "title": "Sayings from Poor Richard's Almanack",
+      "text": "Early to bed and early to rise, makes a man healthy, wealthy, and wise.\n",
+      "language": "en",
+      "published": "1914",
+      "access": "excerpt",
+      "access_note": "One saying from a collection.",
+      "copy_of": "S1",
+      "copy_kind": "repost"
+    }
+  ],
+  "profile": {
+    "types": [
+      "Opinion"
+    ],
+    "formats": [
+      "Social Media Post"
+    ],
+    "focus": [
+      "Originality",
+      "Repetition"
+    ],
+    "chosen_by": "user"
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal"
+  }
+}

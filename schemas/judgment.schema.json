@@ -14,7 +14,7 @@
       "required": ["kind", "name"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["model", "human", "reference"], "description": "\"reference\" means a hand-written example, not a model run." },
+        "kind": { "enum": ["model", "human", "reference"], "description": "\"reference\" means the reference answers of a case, not a model run." },
         "name": { "type": "string", "minLength": 1 },
         "version": { "type": ["string", "null"] },
         "tools": { "type": "array", "items": { "type": "string" } },

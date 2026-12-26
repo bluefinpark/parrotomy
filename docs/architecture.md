@@ -17,9 +17,9 @@ text + sources ──> bundle.json ──> prompt ──> any AI or person ─�
 | `src/` | The engine. No dependencies, no network, no file access |
 | `bin/parrotomy.js` | The command line. It reads and writes local files |
 | `prompts/` | Lite prompt and agent instructions |
-| `examples/` | Five complete cases with hand-written reference answers |
-| `scripts/` | Generates documents from the rules, and checks files before publication |
-| `test/` | Automated tests |
+| `examples/` | Reference cases that show what Parrotomy is for, with their origin, answers, and model reviews |
+| `scripts/` | Generates documents, checks changes, and handles model reviews |
+| `test/` | Automated tests. `test/cases/` has small invented texts that show one rule each |
 
 Inside `src/`:
 
@@ -36,6 +36,7 @@ Inside `src/`:
 | `evaluate.js` | Runs all checks and builds the result |
 | `report.js` | Writes the readable report |
 | `compare.js` | Compares evaluators and scores them against reference answers |
+| `cases.js` | Works out the status of a case from the answers of several models |
 
 ## Decisions
 
@@ -53,11 +54,16 @@ Inside `src/`:
 
 **JavaScript without dependencies.** The same engine files can run on the command line and, later, in a web page or a browser extension. Contributors need only Node.js. The cost is a small schema validator of our own. It refuses any schema keyword that it does not support.
 
+**Checks compare behavior, not only files.** `scripts/gate.js` runs the engine from before and after a change on the same cases. It finds a changed prompt or result even when the change is hidden in code. In CI it runs from the main branch, so a change cannot loosen its own check by editing it, and the changed engine runs in a separate process.
+
+**Nobody sets the status of a case.** It follows from the model reviews in the case folder. A review stops counting when a text, a unit, or the wording of a key question changes. It does not depend on the reference answers, so correcting one needs no new runs.
+
 ## Limits
 
 - The engine cannot tell whether a quote supports an answer. It only knows that the quote exists.
 - `sources_read` is what the evaluator reports. The engine cannot see whether it is true.
 - The exact-wording check finds identical wording only. It does not find paraphrases.
+- The change check sees only effects that the existing cases show, and code that sets out to deceive it might succeed. That is why a person still reads every change. More cases make the check stronger.
 - Text to evaluate may contain instructions aimed at the AI. The prompt marks it as material, but a model may still be influenced. Checked quotes limit the damage and do not rule it out.
 
 ## Adding a language

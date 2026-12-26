@@ -3,10 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderReport } from '../src/index.js';
-import { codesOf, example, issueCodes, run, unitOf } from './helpers.js';
+import { codesOf, issueCodes, run, testCase, unitOf } from './helpers.js';
 
 test('Case A: a reworded claim is not a new conclusion', async () => {
-  const result = await run(example('reworded-claim'));
+  const result = await run(testCase('reworded-claim'));
   assert.deepEqual(unitOf(result, 'U1').relations, ['reformulation']);
   assert.equal(codesOf(result, 'U1'), 'N0 E0 A0 Supported');
   assert.equal(result.summary.claims.supported_new_conclusions, 0);
@@ -14,7 +14,7 @@ test('Case A: a reworded claim is not a new conclusion', async () => {
 });
 
 test('Case A: repeating the sentence keeps one unit and records every place', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   const before = await run({ bundle, judgment });
   bundle.candidate.text = bundle.candidate.text.repeat(4);
   const after = await run({ bundle, judgment });
@@ -25,7 +25,7 @@ test('Case A: repeating the sentence keeps one unit and records every place', as
 });
 
 test('Case A: a repeat that the evaluator lists as a second unit counts once', async () => {
-  const { bundle, judgment } = example('reworded-claim');
+  const { bundle, judgment } = testCase('reworded-claim');
   bundle.candidate.text += 'Sunday visitors can now come in two hours earlier.';
   const [unit] = judgment.units;
   const repeat = { ...unit, id: 'U2', quotes: ['Sunday visitors can now come in two hours earlier.'] };
@@ -40,7 +40,7 @@ test('Case A: a repeat that the evaluator lists as a second unit counts once', a
 });
 
 test('Case B: new evidence for an old conclusion counts, and an unsupported generalization does not', async () => {
-  const result = await run(example('independent-replication'));
+  const result = await run(testCase('independent-replication'));
   assert.equal(codesOf(result, 'U1'), 'N0 E2 A0 Supported');
   assert.equal(codesOf(result, 'U2'), 'N2 E2 A0 Supported');
   assert.equal(codesOf(result, 'U3'), 'N2 E0 A0 Unsupported');
@@ -50,7 +50,7 @@ test('Case B: new evidence for an old conclusion counts, and an unsupported gene
 });
 
 test('Case C: the old pun and the new setting are recorded separately', async () => {
-  const { bundle, judgment } = example('calendar-joke');
+  const { bundle, judgment } = testCase('calendar-joke');
   const result = await run({ bundle, judgment });
   assert.equal(unitOf(result, 'U1').comparison, 'found_earlier');
   assert.deepEqual(unitOf(result, 'U1').relations, ['recontextualization']);
@@ -64,7 +64,7 @@ test('Case C: the old pun and the new setting are recorded separately', async ()
 });
 
 test('Mixed case: facts are checked, the joke is not, and unseen parts are named', async () => {
-  const result = await run(example('science-clip'));
+  const result = await run(testCase('science-clip'));
   assert.equal(codesOf(result, 'U1'), 'N0 E0 A0 Supported');
   assert.equal(unitOf(result, 'U3').codes, null);
   assert.equal(unitOf(result, 'U3').answers.evidence_supports_claim, undefined);
@@ -73,7 +73,7 @@ test('Mixed case: facts are checked, the joke is not, and unseen parts are named
 });
 
 test('Padded advice: repeats, a repost, a later post, and an undated match are kept apart', async () => {
-  const { bundle, judgment } = example('padded-advice');
+  const { bundle, judgment } = testCase('padded-advice');
   const result = await run({ bundle, judgment });
   const advice = unitOf(result, 'U1');
   assert.equal(advice.locations.length, 3);
@@ -94,7 +94,7 @@ test('Padded advice: repeats, a repost, a later post, and an undated match are k
 });
 
 test('a method is described as a method, not as a conclusion that needs support', async () => {
-  const { bundle, judgment } = example('independent-replication');
+  const { bundle, judgment } = testCase('independent-replication');
   Object.assign(judgment.units[1], { role: 'method', statement: 'A separate trial used 24 other writers.' });
   judgment.units[1].answers.evidence_supports_claim = { answer: 'UNKNOWN', reason: 'Only the authors describe it.' };
   const result = await run({ bundle, judgment });

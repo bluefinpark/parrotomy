@@ -1,0 +1,27 @@
+{
+  "format": "parrotomy/case",
+  "shows": "A \"secret\" that Benjamin Franklin already printed in 1758, and the one small thing that is new",
+  "answers_by": "Claude Opus 5.6",
+  "texts": [
+    {
+      "id": "candidate",
+      "file": "candidate.txt",
+      "origin": "Written for this project. The person and the events are invented.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "S1",
+      "file": "way-to-wealth.txt",
+      "origin": "Benjamin Franklin, The Way to Wealth (1758). One paragraph, from a London edition of 1810.",
+      "license": "Public domain",
+      "url": "https://www.gutenberg.org/ebooks/43855"
+    },
+    {
+      "id": "S2",
+      "file": "sayings.txt",
+      "origin": "Poor Richard's Almanack, a selection of Benjamin Franklin's sayings (Waterloo, Iowa, 1914). Saying 131.",
+      "license": "Public domain",
+      "url": "https://en.wikisource.org/wiki/Poor_Richard%27s_Almanack"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "format": "parrotomy/review",
+  "case": "house-that-cried-fire@1a195c312e35",
+  "questions": "50ad51209df6",
+  "model": "Claude Sonnet 5.6",
+  "maker": "Anthropic",
+  "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
+  "date": "2026-12-26",
+  "submitted_by": "bluefinpark",
+  "answers": {
+    "U2": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1 has a shepherd boy who raises false alarms and then laughs at the neighbors who come. It has no house as the liar and no loneliness as the motive. The different cause for the false alarms is a real difference."
+      }
+    },
+    "U1": {
+      "same_idea": {
+        "answer": "YES",
+        "reason": "S1 has the same mechanism: false alarms raised for amusement, then no help when the danger is real. Quote from S1: \"The Shepherd-boy, now really alarmed, shouted in an agony of terror: “Pray, do come and help me; the Wolf is killing the sheep;” but no one paid any heed to his cries, nor rendered any assistance.\""
+      }
+    },
+    "U3": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "In S1 the boy begs for help when the wolf comes, but he never admits to having lied. Confessing and then asking for help anyway is absent from the source."
+      }
+    }
+  }
+}

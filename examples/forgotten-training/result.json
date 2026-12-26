@@ -1,0 +1,730 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.1",
+  "bundle": "forgotten-training@63c72a0272a4",
+  "settings": {
+    "types": [
+      "Informational",
+      "Opinion"
+    ],
+    "formats": [
+      "Article"
+    ],
+    "focus": [
+      "Originality",
+      "Evidence Quality"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common",
+      "knowledge"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": "2025-06-18",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "On Memory, section 29",
+        "url": null,
+        "published": "1885",
+        "language": "en",
+        "order": "earlier",
+        "access": "excerpt",
+        "access_note": "The start of one section, in an English translation of the German original.",
+        "read": true,
+        "origin": "S1"
+      }
+    ],
+    "origins": 1,
+    "evaluator_links": []
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Drafted by an AI while the project was built, and not by running the prompt.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "People forget most of what they learned within a day.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 0,
+          "end": 52,
+          "quote": "Within a day, we forgot most of our safety training."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The study already found that only about a third was left after a day.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "After 24 hours about a third still remained",
+              "start": 707,
+              "end": 750,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sentence is shared.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain claim.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The study used series of syllables. The text is about a course at work.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "Right after the two-hour course, 32 of us answered 20 questions",
+              "start": 53,
+              "end": 116,
+              "order": null
+            }
+          ]
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The claim joins nothing new.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "It goes from one person and syllables to 32 people and a real course, and it measures them.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18.",
+              "start": 53,
+              "end": 146,
+              "order": null
+            }
+          ]
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "A new group was tested twice.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "The next day we answered the same questions again. The median score was 7.",
+              "start": 147,
+              "end": 221,
+              "order": null
+            }
+          ]
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No existing data is analyzed.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text does not compare sources.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text gives no explanation.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The median score fell from 18 to 7 in a day.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "The next day we answered the same questions again. The median score was 7.",
+              "start": 147,
+              "end": 221,
+              "order": null
+            },
+            {
+              "source": "S1",
+              "quote": "After 24 hours about a third still remained",
+              "start": 707,
+              "end": 750,
+              "order": "earlier"
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The sentence speaks only about this group and this course.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Both results point the same way.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "reformulation",
+        "recontextualization"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": "1885",
+          "last_date": "1885",
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N1",
+        "evidence": "E2",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "candidate_and_sources",
+        "origins": 2
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "A test of 32 people after a real course.",
+          "quote": "The next day we answered the same questions again. The median score was 7."
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "observation",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "The day after the course, far more people remembered the instructor's joke than the emergency number.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 244,
+          "end": 371,
+          "quote": "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The study does not compare different kinds of content.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sentence is shared.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a plain report.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this observation.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is a comparison of two counts.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this observation.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Both counts come from the new test.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "29 of the 32 could retell the instructor's joke about the forklift",
+              "start": 258,
+              "end": 324,
+              "order": null
+            }
+          ]
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No existing data is analyzed.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text does not compare sources.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text does not say why.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "29 of 32 remembered the joke, and 6 of 32 the number.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number.",
+              "start": 258,
+              "end": 371,
+              "order": null
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is limited to what was counted.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Nothing in the material speaks against it.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "original_creation_candidate"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N2",
+        "evidence": "E2",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "candidate_only",
+        "origins": 1
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "It counts what stuck, and not only how much was lost.",
+          "quote": "Only 6 could write down the emergency number."
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Safety training is a waste of money.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 373,
+          "end": 412,
+          "quote": "So safety training is a waste of money."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The study says nothing about training or its cost.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sentence is shared.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain claim.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this conclusion.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It joins nothing.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this conclusion.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Neither accidents nor costs were measured.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No existing data is analyzed.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text does not compare sources.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is a verdict without reasoning that others could examine.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "One course and a memory test say nothing about accidents or money.",
+          "evidence": []
+        },
+        "claim_exceeds_evidence": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "It goes from one course to all safety training, and from memory to money.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "So safety training is a waste of money.",
+              "start": 373,
+              "end": 412,
+              "order": null
+            }
+          ]
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The low score raises doubt about this course, but nothing measures its value.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "original_creation_candidate"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N2",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "Unsupported"
+      },
+      "support": {
+        "basis": null,
+        "origins": 0
+      },
+      "added": []
+    }
+  ],
+  "document": {
+    "sources_traceable": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "The numbers come from a test that the text describes.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18.",
+          "start": 53,
+          "end": 146,
+          "order": null
+        }
+      ]
+    },
+    "method_disclosed": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "It gives the group, the number of questions, and the time between the tests.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "The next day we answered the same questions again.",
+          "start": 147,
+          "end": 197,
+          "order": null
+        }
+      ]
+    },
+    "fact_opinion_separated": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The last sentence presents an opinion as a result.",
+      "evidence": []
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The text names no limits.",
+      "evidence": []
+    }
+  },
+  "observations": [],
+  "summary": {
+    "units": {
+      "total": 3,
+      "found_earlier": 1,
+      "not_found": 2,
+      "undetermined": 0
+    },
+    "claims": {
+      "core": 3,
+      "left_out": {
+        "supporting": 0,
+        "method": 0,
+        "not_factual": 0
+      },
+      "supported": 2,
+      "supported_new_conclusions": 1,
+      "supported_scope_extensions": 1,
+      "supported_independent_evidence": 2,
+      "supported_new_analysis_of_data": 0,
+      "supported_new_interpretation_or_link": 0,
+      "verified_contribution": {
+        "count": 2,
+        "of": 3,
+        "undetermined": 0
+      }
+    },
+    "length": {
+      "count": 77,
+      "unit": "words"
+    },
+    "repeated_passages": 0
+  },
+  "not_assessed": [],
+  "issues": []
+}

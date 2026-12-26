@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { bundleReference, evaluate } from '../src/index.js';
+import { RULES_VERSION, bundleReference, evaluate } from '../src/index.js';
 
 export const load = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
-export const example = (name) => ({
-  bundle: load(`examples/${name}/bundle.json`),
-  judgment: load(`examples/${name}/judgment.json`),
+export const testCase = (name) => ({
+  bundle: load(`test/cases/${name}/bundle.json`),
+  judgment: load(`test/cases/${name}/judgment.json`),
 });
 
 /** Evaluates a record after tying it to a bundle that a test has changed. */
@@ -25,7 +25,7 @@ const answer = (value, evidence = []) => ({ answer: value, reason: 'Test.', evid
 export function smallCase({ candidate = {}, sources = [], answers = {}, search } = {}) {
   const bundle = {
     format: 'parrotomy/bundle',
-    rules_version: '0.1.0',
+    rules_version: RULES_VERSION,
     id: 'small',
     candidate: { text: 'A lighthouse keeper mails letters to the fog.', language: 'en', published: '2024-06-15', ...candidate },
     sources: sources.map((source, index) => ({ id: `S${index + 1}`, language: 'en', access: 'full', ...source })),
@@ -34,7 +34,7 @@ export function smallCase({ candidate = {}, sources = [], answers = {}, search }
   };
   const judgment = {
     format: 'parrotomy/judgment',
-    rules_version: '0.1.0',
+    rules_version: RULES_VERSION,
     evaluator: { kind: 'reference', name: 'Test' },
     sources_read: bundle.sources.filter(({ access }) => access !== 'failed').map(({ id }) => id),
     units: [{

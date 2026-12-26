@@ -10,20 +10,37 @@ Give it a text and some earlier material. It answers three questions:
 2. **How common is it?** How often does it appear in the material that was compared?
 3. **What's actually new?** What does this text add?
 
-It works for jokes, stories, comments, ads, articles, research, and more. People and AI are held to the same standard. Parrotomy does not guess whether an AI wrote something, does not accuse anyone of copying, and does not give an overall score.
+## An example
+
+A post promises something new:
+
+> Nobody talks about this, so I will.
+>
+> The healthiest, richest, and smartest people I know share one secret. They go to bed early. They get up early. That's it. That's the whole secret.
+
+Compared with an essay by Benjamin Franklin, the report says:
+
+```text
+- This text: “The healthiest, richest, and smartest people I know share one secret. They go to bed early. They get up early.”
+- Earlier, in S1 (The Way to Wealth, 1758): “early to bed, and early to rise, makes a man healthy, wealthy, and wise”
+```
+
+The post is not worthless. It also tells one personal story, and the report lists that as new. Read the [full report](examples/early-to-rise/report.md), or see what is new in [a story about a lying house](examples/house-that-cried-fire/report.md) and in [an experiment at work](examples/forgotten-training/report.md).
+
+Parrotomy works for jokes, stories, comments, ads, articles, research, and more. People and AI are held to the same standard. It does not guess whether an AI wrote something, does not accuse anyone of copying, and does not give an overall score.
 
 ## Try it now, with nothing to install
 
 1. Open [Parrotomy Lite](prompts/lite.md) and copy the prompt into the AI you already use.
 2. Send your text:
 
-   > Parrotomy this. Compare it with the older joke.
+   > Parrotomy this. Compare it with the older text.
    >
-   > My text: At the retirement party, the office calendar gave a farewell speech. "I always knew my days were numbered."
+   > My text: The healthiest, richest, and smartest people I know share one secret. They go to bed early. They get up early. On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.
    >
-   > Older joke: My calendar is full. Its days are numbered.
+   > Older text (Benjamin Franklin, 1758): Early to bed, and early to rise, makes a man healthy, wealthy, and wise.
 
-A good answer says that the pun already existed, and that the retirement party is what this version adds.
+A good answer says that the advice is old, and that only the personal story is new.
 
 In Lite, your AI does all the work, and nothing checks it. To check its quotes and count the results the same way every time, use the engine.
 
@@ -31,24 +48,24 @@ In Lite, your AI does all the work, and nothing checks it. To check its quotes a
 
 The engine is a small program that runs on your computer. It needs [Node.js](https://nodejs.org) 22.12 or later, and nothing else. It never connects to the internet and needs no API key.
 
-Download this repository, open a terminal in its folder, and try the included example:
+Download this repository, open a terminal in its folder, and try the example from above:
 
 ```sh
-node bin/parrotomy.js report examples/independent-replication/bundle.json examples/independent-replication/judgment.json
+node bin/parrotomy.js report examples/early-to-rise/bundle.json examples/early-to-rise/judgment.json
 ```
 
 The report begins like this:
 
 ```text
-# Parrotomy report: A second trial of the drafting tool
+# Parrotomy report: The secret of successful people
 
-- **Already existed:** 1 of 3 units had an earlier match in the compared material.
-- **No earlier match:** 2 of 3.
-- **Factual claims that are new and supported:** 2 of 3 main claims.
-- **Compared with:** 1 source. No web search was run.
+- **Already existed:** 1 of 2 units had an earlier match in the compared material.
+- **No earlier match:** 1 of 2.
+- **Factual claims that are new and supported:** 1 of 2 main claims.
+- **Compared with:** 2 sources. No web search was run.
 ```
 
-See the [full report](examples/independent-replication/report.md). This example was written by hand. It is not a measurement of any real text or AI.
+The post is invented, and Franklin's text is real. An AI drafted the answers while the project was built, so the example is not a measurement of any model.
 
 For your own text, there are three steps:
 
@@ -94,8 +111,13 @@ The [roadmap](docs/roadmap.md) lists what works and what does not exist yet.
 - [Evaluation standard](docs/standard.md): every question, category, and rule
 - [Instructions for AI agents](prompts/agent.md)
 - [Architecture](docs/architecture.md) and [benchmark rules](docs/benchmark.md)
-- [Contributing](CONTRIBUTING.md): you do not need to write code to help
-- [Governance](GOVERNANCE.md)
+- [Governance](GOVERNANCE.md): what counts as checked, and who decides
+
+## Take part
+
+Everyone may contribute, with or without code. There is no agreement to sign, and no paid AI is needed. Automatic checks tell you at once what a change still needs.
+
+The most useful thing right now takes a few minutes: [give one review sheet to your AI](CONTRIBUTING.md#check-a-case-with-your-ai), and send us its reply. Reference answers become a standard only when models from different makers have confirmed them without seeing them.
 
 ## License
 
@@ -106,6 +128,6 @@ You may use, change, and share Parrotomy, also commercially, under these license
 | Program, rules, schemas, prompts, tests, and project settings | [Apache License 2.0](LICENSE) |
 | Documents (`docs/` and the Markdown files in the main folder) and `examples/` | [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0) |
 
-Material from other people keeps its own terms, which are stated next to it. There is none in this version.
+Material from other people keeps its own terms, which are stated in the `case.json` next to it. In this version, that is only old text in the public domain.
 
 Copyright 2026 The Parrotomy contributors.

@@ -1,0 +1,42 @@
+{
+  "format": "parrotomy/review",
+  "case": "forgotten-training@7e437f7ac900",
+  "questions": "3177c5a553ce",
+  "model": "GPT-6.3 Astra",
+  "maker": "OpenAI",
+  "setup": "Codex CLI 0.180.0 (codex exec), no web search, no shell, no user configuration, high reasoning effort",
+  "date": "2026-12-26",
+  "submitted_by": "bluefinpark",
+  "answers": {
+    "U1": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1 measures relearning effort for one person learning syllables. It does not establish the general claim about how much people forget within a day."
+      },
+      "evidence_supports_claim": {
+        "answer": "YES",
+        "reason": "The reported scores provide direct evidence for this group: \"Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18. The next day we answered the same questions again. The median score was 7.\" The broader generalization remains uncertain."
+      }
+    },
+    "U2": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1 contains no comparison between remembering a joke and remembering safety information."
+      },
+      "evidence_supports_claim": {
+        "answer": "YES",
+        "reason": "The reported counts directly support the comparison: \"29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number.\""
+      }
+    },
+    "U3": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1 makes no judgment about the financial value of safety training."
+      },
+      "evidence_supports_claim": {
+        "answer": "NOT_APPLICABLE",
+        "reason": "Calling safety training a waste of money is an evaluative opinion."
+      }
+    }
+  }
+}

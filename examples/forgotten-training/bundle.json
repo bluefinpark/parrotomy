@@ -1,0 +1,40 @@
+{
+  "format": "parrotomy/bundle",
+  "rules_version": "0.1.1",
+  "id": "forgotten-training",
+  "candidate": {
+    "title": "What we remembered after safety training",
+    "text": "Within a day, we forgot most of our safety training. Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18. The next day we answered the same questions again. The median score was 7.\n\nOne thing did stick. The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number.\n\nSo safety training is a waste of money.\n",
+    "language": "en",
+    "published": "2025-06-18"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "On Memory, section 29",
+      "text": "People will probably claim to have expected, in general, that forgetting is very fast at first and slower later on. Even so, both the speed at the start and the slowness later may be surprising, as they appeared here under the particular conditions of our experiments, for one particular person and for series of 13 syllables. One hour after the end of learning, forgetting had already gone so far that more than half of the work first spent had to be done again before the series could be reproduced. After 8 hours, almost two thirds of the first effort had to be made up. Gradually, however, the process slowed down, so that even over longer periods the losses could only just be detected with certainty. After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect.\n",
+      "language": "en",
+      "published": "1885",
+      "access": "excerpt",
+      "access_note": "The start of one section, in an English translation of the German original."
+    }
+  ],
+  "profile": {
+    "types": [
+      "Informational",
+      "Opinion"
+    ],
+    "formats": [
+      "Article"
+    ],
+    "focus": [
+      "Originality",
+      "Evidence Quality"
+    ],
+    "chosen_by": "user"
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal"
+  }
+}

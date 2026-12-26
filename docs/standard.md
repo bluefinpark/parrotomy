@@ -4,7 +4,7 @@ This document defines how Parrotomy evaluates a text. The tables come from the f
 
 <!-- generated:version -->
 
-Rules version: **0.1.0**
+Rules version: **0.1.1**
 
 <!-- /generated -->
 
@@ -96,7 +96,7 @@ Asked for every unit, in every genre.
 
 **`same_idea`** Does any earlier source already contain this unit's core idea, claim, or joke mechanism?
 
-- Compare meaning, not wording. Sharing a topic, a phrase, or an occasion is not enough. A change of subject, time, number, condition, negation, or cause is a real difference. So is a change of certainty that rests on new evidence. Only sounding more certain is not. Quote every earlier source that matches, one quote each.
+- Only sources marked as earlier count. A match in a later source, or in one of unknown order, is recorded separately and does not change this answer. Compare meaning, not wording. Sharing a topic, a phrase, or an occasion is not enough. A change of subject, time, number, condition, negation, or cause is a real difference. So is a change of certainty that rests on new evidence. Only sounding more certain is not. Quote every earlier source that matches, one quote each.
 - YES needs: At least one exact quote from a source that is earlier than the candidate.
 - NO needs every readable source to be read, and at least one earlier source.
 - NOT_APPLICABLE is not allowed.
@@ -258,10 +258,10 @@ Several relations can hold at the same time.
 | Label | Use |
 | --- | --- |
 | Unseen | Every supplied source was read in full and none earlier has the idea. Always shown with the size of the comparison set. |
-| Rare | Reserved. Not produced by rules 0.1.0. |
-| Uncommon | Reserved. Not produced by rules 0.1.0. |
-| Common | Reserved. Not produced by rules 0.1.0. |
-| Widespread | Reserved. Not produced by rules 0.1.0. |
+| Rare | Reserved. Not used yet. |
+| Uncommon | Reserved. Not used yet. |
+| Common | Reserved. Not used yet. |
+| Widespread | Reserved. Not used yet. |
 | Unknown | The material is too narrow, or was not read well enough, to estimate frequency. Observed counts are still shown. |
 
 <!-- /generated -->

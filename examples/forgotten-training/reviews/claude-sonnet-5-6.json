@@ -1,0 +1,42 @@
+{
+  "format": "parrotomy/review",
+  "case": "forgotten-training@7e437f7ac900",
+  "questions": "3177c5a553ce",
+  "model": "Claude Sonnet 5.6",
+  "maker": "Anthropic",
+  "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
+  "date": "2026-12-26",
+  "submitted_by": "bluefinpark",
+  "answers": {
+    "U1": {
+      "same_idea": {
+        "answer": "YES",
+        "reason": "S1 (1885, earlier) already reports that most learned material is lost within a day: \"After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect.\" S1 limits this to one person and series of 13 syllables, and measures relearning effort saved, but the core idea of losing most of it within a day is the same."
+      },
+      "evidence_supports_claim": {
+        "answer": "YES",
+        "reason": "The candidate's data show the drop: \"Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18. The next day we answered the same questions again. The median score was 7.\" S1 also found that \"After 24 hours about a third still remained\". This is direct but narrow support (one course with 32 people, and one person learning syllables), so it does not establish a rate for all people or all material."
+      }
+    },
+    "U2": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1 describes how fast forgetting happens over time. It says nothing about jokes or humor being remembered better than important safety facts."
+      },
+      "evidence_supports_claim": {
+        "answer": "YES",
+        "reason": "The candidate reports the observation directly: \"The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number.\" This supports the comparison for this course, though it does not show why the difference occurred."
+      }
+    },
+    "U3": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1 makes no claim about safety training, its value or its cost."
+      },
+      "evidence_supports_claim": {
+        "answer": "NO",
+        "reason": "Although it is a value judgment, it is presented as a conclusion drawn from the results, so I assessed it as a claim. Next-day recall from one course gives no information on cost, behavior, accidents, the effect of refreshers, or other safety training. Some knowledge was also retained (a median score of 7 out of 20)."
+      }
+    }
+  }
+}

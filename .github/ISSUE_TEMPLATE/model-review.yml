@@ -1,0 +1,47 @@
+name: Model review
+description: Give a review sheet to your AI and send its reply. No code needed.
+labels: [model-review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open the review sheet of a case in the `examples` folder, and copy the whole page into a new chat with your AI.
+        Send the first complete reply, also if it differs from the reference answers.
+  - type: input
+    id: case
+    attributes:
+      label: Case
+      description: The name of the folder in `examples`.
+      placeholder: early-to-rise
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and version
+      description: As exact as you can. If the app does not show the version, please use another model.
+      placeholder: NAME 1.2
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Maker
+      description: The company that trained the model.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: How did you run it?
+      description: The app, and settings such as a thinking mode. Mention it if web search was on.
+    validations:
+      required: true
+  - type: textarea
+    id: reply
+    attributes:
+      label: The whole reply
+      description: Paste it without changes.
+      render: text
+    validations:
+      required: true

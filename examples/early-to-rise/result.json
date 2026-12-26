@@ -1,0 +1,549 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.1",
+  "bundle": "early-to-rise@918ede0892c2",
+  "settings": {
+    "types": [
+      "Opinion"
+    ],
+    "formats": [
+      "Social Media Post"
+    ],
+    "focus": [
+      "Originality",
+      "Repetition"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common",
+      "knowledge"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": "2025-04-02",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "The Way to Wealth",
+        "url": null,
+        "published": "1758",
+        "language": "en",
+        "order": "earlier",
+        "access": "excerpt",
+        "access_note": "One paragraph of the essay.",
+        "read": true,
+        "origin": "S1"
+      },
+      {
+        "id": "S2",
+        "title": "Sayings from Poor Richard's Almanack",
+        "url": null,
+        "published": "1914",
+        "language": "en",
+        "order": "earlier",
+        "access": "excerpt",
+        "access_note": "One saying from a collection.",
+        "read": true,
+        "origin": "S1"
+      }
+    ],
+    "origins": 1,
+    "evaluator_links": []
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Drafted by an AI while the project was built, and not by running the prompt.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Going to bed early and getting up early makes people healthier, richer, and smarter.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 37,
+          "end": 147,
+          "quote": "The healthiest, richest, and smartest people I know share one secret. They go to bed early. They get up early."
+        },
+        {
+          "start": 240,
+          "end": 330,
+          "quote": "Early nights and early mornings will change your health, your bank account, and your mind."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Franklin promises the same three rewards for the same habit.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "early to bed, and early to rise, makes a man healthy, wealthy, and wise",
+              "start": 620,
+              "end": 691,
+              "order": "earlier"
+            },
+            {
+              "source": "S2",
+              "quote": "Early to bed and early to rise, makes a man healthy, wealthy, and wise.",
+              "start": 0,
+              "end": 71,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The post replaces the key words: \"healthiest, richest, and smartest\" instead of \"healthy, wealthy, and wise\".",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain claim.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is the same general advice for a better life.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Franklin already links the habit with all three rewards.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text covers no new group or condition.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The author reports one finished application, and nothing about health, money, or learning.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No existing data is analyzed.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text does not compare sources.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It gives no explanation of why the habit should work.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "One finished application does not show better health, more money, or a sharper mind. The old saying only repeats the claim.",
+          "evidence": []
+        },
+        "claim_exceeds_evidence": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "One month of one person cannot carry this promise.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "will change your health, your bank account, and your mind",
+              "start": 272,
+              "end": 329,
+              "order": null
+            }
+          ]
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Nothing in the material shows the opposite.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "reformulation"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1",
+            "S2"
+          ],
+          "distinct_texts": 2,
+          "origins": 1,
+          "first_date": "1758",
+          "last_date": "1914",
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N0",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "Unsupported"
+      },
+      "support": {
+        "basis": null,
+        "origins": 0
+      },
+      "added": []
+    },
+    {
+      "id": "U2",
+      "kind": "observation",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "After a month of 5 a.m. alarms, the author had finished a grant application that had been put off since the summer before.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 332,
+          "end": 466,
+          "quote": "On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is the author's own experience.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No source has such a sentence.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a plain report.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this observation.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It reports two events, one after the other.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this observation.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "It is a first-hand observation.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "By March 31, I had finished the grant application that I had been putting off since last summer.",
+              "start": 370,
+              "end": 466,
+              "order": null
+            }
+          ]
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No existing data is analyzed.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text does not compare sources.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It explains nothing.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The author reports it first-hand.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application",
+              "start": 332,
+              "end": 419,
+              "order": null
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The sentence itself claims only the order of events, not a cause.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Nothing in the material speaks against it.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "original_creation_candidate"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N2",
+        "evidence": "E2",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "candidate_only",
+        "origins": 1
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "One dated personal experience.",
+          "quote": "By March 31, I had finished the grant application that I had been putting off since last summer."
+        }
+      ]
+    }
+  ],
+  "document": {
+    "sources_traceable": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "The one concrete fact is first-hand.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "On March 1, I set my alarm for 5 a.m.",
+          "start": 332,
+          "end": 369,
+          "order": null
+        }
+      ]
+    },
+    "method_disclosed": {
+      "answer": "NOT_APPLICABLE",
+      "reported": "NOT_APPLICABLE",
+      "withdrawn": null,
+      "reason": "The text presents no data or analysis beyond a personal story.",
+      "evidence": []
+    },
+    "fact_opinion_separated": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "A general promise stands next to a personal experience as if both were facts.",
+      "evidence": []
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The text names no limits.",
+      "evidence": []
+    }
+  },
+  "observations": [
+    {
+      "type": "stock_phrase",
+      "reason": "It is a common opening that promises something new. Franklin printed this advice in 1758.",
+      "purpose": "none",
+      "quote": "Nobody talks about this, so I will.",
+      "start": 0,
+      "end": 35
+    },
+    {
+      "type": "padding",
+      "reason": "It repeats that the advice is short and adds nothing.",
+      "purpose": "emphasis",
+      "quote": "That's it. That's the whole secret.",
+      "start": 148,
+      "end": 183
+    }
+  ],
+  "summary": {
+    "units": {
+      "total": 2,
+      "found_earlier": 1,
+      "not_found": 1,
+      "undetermined": 0
+    },
+    "claims": {
+      "core": 2,
+      "left_out": {
+        "supporting": 0,
+        "method": 0,
+        "not_factual": 0
+      },
+      "supported": 1,
+      "supported_new_conclusions": 1,
+      "supported_scope_extensions": 0,
+      "supported_independent_evidence": 1,
+      "supported_new_analysis_of_data": 0,
+      "supported_new_interpretation_or_link": 0,
+      "verified_contribution": {
+        "count": 1,
+        "of": 2,
+        "undetermined": 0
+      }
+    },
+    "length": {
+      "count": 97,
+      "unit": "words"
+    },
+    "repeated_passages": 1
+  },
+  "not_assessed": [],
+  "issues": []
+}

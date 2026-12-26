@@ -1,0 +1,20 @@
+{
+  "format": "parrotomy/case",
+  "shows": "An old fable in a new home: what a story borrows, and what it invents",
+  "answers_by": "Claude Opus 5.6",
+  "texts": [
+    {
+      "id": "candidate",
+      "file": "candidate.txt",
+      "origin": "Written for this project",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "S1",
+      "file": "shepherds-boy.txt",
+      "origin": "Aesop, The Shepherd's Boy and the Wolf, translated by George Fyler Townsend (London, 1867). The complete fable.",
+      "license": "Public domain",
+      "url": "https://www.gutenberg.org/ebooks/21"
+    }
+  ]
+}

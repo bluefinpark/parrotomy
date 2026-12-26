@@ -1,0 +1,30 @@
+{
+  "format": "parrotomy/review",
+  "case": "house-that-cried-fire@1a195c312e35",
+  "questions": "50ad51209df6",
+  "model": "GPT-6.3 Astra",
+  "maker": "OpenAI",
+  "setup": "Codex CLI 0.180.0 (codex exec), no web search, no shell, no user configuration, high reasoning effort",
+  "date": "2026-12-26",
+  "submitted_by": "bluefinpark",
+  "answers": {
+    "U2": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "S1 features a shepherd boy who enjoys deceiving villagers. It contains neither a personified house nor loneliness as the motive."
+      }
+    },
+    "U1": {
+      "same_idea": {
+        "answer": "YES",
+        "reason": "S1 uses the same mechanism of repeated false alarms for amusement followed by ignored cries during genuine danger. S1: “A Shepherd-boy, who watched a flock of sheep near a village, brought out the villagers three or four times by crying out, ‘Wolf! Wolf!’ and when his neighbors came to help him, laughed at them for their pains. The Wolf, however, did truly come at last. The Shepherd-boy, now really alarmed, shouted in an agony of terror: ‘Pray, do come and help me; the Wolf is killing the sheep;’ but no one paid any heed to his cries, nor rendered any assistance.”"
+      }
+    },
+    "U3": {
+      "same_idea": {
+        "answer": "NO",
+        "reason": "The shepherd boy in S1 pleads for help without admitting his earlier lies. The house explicitly confesses and asks for help despite its dishonesty."
+      }
+    }
+  }
+}

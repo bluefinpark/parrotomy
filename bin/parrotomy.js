@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Command line entry point. It reads and writes local files only and never uses the network.
 
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   RULES_VERSION, buildPrompt, checkBundle, compareRecords, evaluate, lockUnits, profileOptions, readRecord, renderReport, scoreResults,
 } from '../src/index.js';
+import { caseNames, loadCase } from '../scripts/case-files.js';
 
 const HELP = `Parrotomy: what's actually new?
 
@@ -187,22 +188,24 @@ const commands = {
       for (const directory of [casesDir, repliesDir]) {
         if (!existsSync(directory)) throw new UsageError(`Folder not found: ${directory}`);
       }
-      const cases = readdirSync(casesDir, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && existsSync(join(casesDir, entry.name, 'judgment.json')))
-        .map(({ name }) => name).sort();
+      const cases = caseNames(casesDir);
       if (!cases.length) throw new UsageError(`No cases found in ${casesDir}.`);
-      const pairs = [];
+      const groups = { 'cross-checked': [], proposed: [], disputed: [] };
+      const checkedBy = new Set();
       for (const name of cases) {
-        const bundle = readBundle(join(casesDir, name, 'bundle.json'));
-        const reference = await evaluateFiles(bundle, join(casesDir, name, 'judgment.json'));
+        const { bundle, reference, review } = await loadCase(casesDir, name);
         const reply = ['.json', '.txt'].map((extension) => join(repliesDir, name + extension)).find(existsSync);
-        pairs.push({ reference, result: reply ? await evaluateFiles(lockUnits(bundle, reference), reply) : null });
+        if (review.status === 'cross-checked') for (const { model } of review.models) checkedBy.add(model);
+        groups[review.status].push({ name, reference, result: reply ? await evaluateFiles(lockUnits(bundle, reference), reply) : null });
       }
       write(options.output, toJson({
         status: 'Unverified',
-        why: 'The reference answers have not been reviewed by people yet. These counts are not a performance claim.',
+        why: 'This is one local run. It is not a published result. Answers of proposed cases are not confirmed, and answers of cross-checked cases were confirmed by AI models. Do not use cases that the tested model helped to confirm as evidence of its quality.',
         rules_version: RULES_VERSION,
-        ...scoreResults(pairs),
+        cross_checked_cases: scoreResults(groups['cross-checked']),
+        cross_checked_by: [...checkedBy].sort(),
+        proposed_cases: scoreResults(groups.proposed),
+        disputed_cases_left_out: groups.disputed.map(({ name }) => name),
       }));
     },
   },

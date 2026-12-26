@@ -1,0 +1,266 @@
+{
+  "format": "parrotomy/judgment",
+  "rules_version": "0.1.1",
+  "bundle": "early-to-rise@918ede0892c2",
+  "evaluator": {
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Drafted by an AI while the project was built, and not by running the prompt."
+  },
+  "sources_read": [
+    "S1",
+    "S2"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Going to bed early and getting up early makes people healthier, richer, and smarter.",
+      "quotes": [
+        "The healthiest, richest, and smartest people I know share one secret. They go to bed early. They get up early.",
+        "Early nights and early mornings will change your health, your bank account, and your mind."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "early to bed, and early to rise, makes a man healthy, wealthy, and wise"
+            },
+            {
+              "source": "S2",
+              "quote": "Early to bed and early to rise, makes a man healthy, wealthy, and wise."
+            }
+          ],
+          "reason": "Franklin promises the same three rewards for the same habit."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The post replaces the key words: \"healthiest, richest, and smartest\" instead of \"healthy, wealthy, and wise\"."
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "It is a single plain claim."
+        },
+        "new_context": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It is the same general advice for a better life."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Franklin already links the habit with all three rewards."
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The text covers no new group or condition."
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The author reports one finished application, and nothing about health, money, or learning."
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No existing data is analyzed."
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The text does not compare sources."
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It gives no explanation of why the habit should work."
+        },
+        "evidence_supports_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "One finished application does not show better health, more money, or a sharper mind. The old saying only repeats the claim."
+        },
+        "claim_exceeds_evidence": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "will change your health, your bank account, and your mind"
+            }
+          ],
+          "reason": "One month of one person cannot carry this promise."
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Nothing in the material shows the opposite."
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        }
+      }
+    },
+    {
+      "id": "U2",
+      "kind": "observation",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "After a month of 5 a.m. alarms, the author had finished a grant application that had been put off since the summer before.",
+      "quotes": [
+        "On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It is the author's own experience."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No source has such a sentence."
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "It is a plain report."
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this observation."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It reports two events, one after the other."
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this observation."
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "By March 31, I had finished the grant application that I had been putting off since last summer."
+            }
+          ],
+          "reason": "It is a first-hand observation."
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No existing data is analyzed."
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The text does not compare sources."
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It explains nothing."
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application"
+            }
+          ],
+          "reason": "The author reports it first-hand."
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The sentence itself claims only the order of events, not a cause."
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Nothing in the material speaks against it."
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        }
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "One dated personal experience.",
+          "quote": "By March 31, I had finished the grant application that I had been putting off since last summer."
+        }
+      ]
+    }
+  ],
+  "document_answers": {
+    "sources_traceable": {
+      "answer": "YES",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "On March 1, I set my alarm for 5 a.m."
+        }
+      ],
+      "reason": "The one concrete fact is first-hand."
+    },
+    "method_disclosed": {
+      "answer": "NOT_APPLICABLE",
+      "evidence": [],
+      "reason": "The text presents no data or analysis beyond a personal story."
+    },
+    "fact_opinion_separated": {
+      "answer": "NO",
+      "evidence": [],
+      "reason": "A general promise stands next to a personal experience as if both were facts."
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "evidence": [],
+      "reason": "The text names no limits."
+    }
+  },
+  "observations": [
+    {
+      "type": "stock_phrase",
+      "quote": "Nobody talks about this, so I will.",
+      "reason": "It is a common opening that promises something new. Franklin printed this advice in 1758.",
+      "purpose": "none"
+    },
+    {
+      "type": "padding",
+      "quote": "That's it. That's the whole secret.",
+      "reason": "It repeats that the advice is short and adds nothing.",
+      "purpose": "emphasis"
+    }
+  ]
+}

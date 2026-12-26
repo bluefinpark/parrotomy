@@ -109,13 +109,14 @@ export function evaluatorView(bundle) {
   };
 }
 
-/** Returns "<id>@<first 12 hex digits of a SHA-256>", which ties a record to its bundle. */
-export async function bundleReference(bundle) {
-  const bytes = new TextEncoder().encode(canonical(evaluatorView(bundle)));
-  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
-  const hex = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-  return `${bundle.id}@${hex.slice(0, 12)}`;
+/** Returns the first 12 hex digits of the SHA-256 of a JSON value. The order of keys does not matter. */
+export async function fingerprint(value) {
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('').slice(0, 12);
 }
+
+/** Returns "<id>@<fingerprint>", which ties a record to its bundle. */
+export const bundleReference = async (bundle) => `${bundle.id}@${await fingerprint(evaluatorView(bundle))}`;
 
 /**
  * Groups sources that share an origin: declared copies, copies that the evaluator
