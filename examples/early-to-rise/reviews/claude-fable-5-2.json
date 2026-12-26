@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/review",
-  "case": "early-to-rise@99a31defb3e8",
+  "case": "early-to-rise@397cd3b44df1",
   "questions": "93f2bfc23b58",
   "model": "Claude Fable 5.2",
   "maker": "Anthropic",
@@ -11,21 +11,21 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "Both earlier sources state the same causal claim that early bedtimes and early rising make a person healthy, rich, and smart. S1 (1758): \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2 (1914): \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
+        "reason": "Both earlier sources state the same causal claim that early sleep and early rising make a person healthy, rich, and wise. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\" The unit only rewords it (richer/smarter for wealthy/wise)."
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "This is a general causal claim, and nothing in the material directly supports it. S1 and S2 are proverbs that only repeat the claim. The author's remark about \"people I know\" is an unquantified impression that is part of the claim itself. The one first-hand report (\"By March 31, I had finished the grant application\") covers a single finished task, not health, wealth, or intelligence, and cannot establish a cause or a general rule."
+        "reason": "No data or responsible source supports the general causal claim. S1 and S2 only repeat it as a proverb. The author's remark about \"people I know\" is an unquantified restatement of the claim, and the one first-hand report (\"By March 31, I had finished the grant application\") covers a single finished task, not a cause or a general rule about health, wealth, or intelligence."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 and S2 give only the general proverb about early rising. Neither contains the author's specific personal account of setting a 5 a.m. alarm in March and finishing a long-delayed grant application. They share a topic, but the subject, time, and event differ."
+        "reason": "The unit is the author's personal account of specific events in March (a 5 a.m. alarm and a finished grant application). S1 and S2 contain only general maxims about early rising and diligence, and neither contains this account."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "This is a first-hand report of what the author did, which is its own evidence: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" It supports only the reported sequence of events, not that the early alarm caused the application to be finished."
+        "reason": "It is a first-hand report of what the author did, which is its own evidence: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" This supports only the reported events, not that the early alarm caused the application to be finished."
       }
     }
   }

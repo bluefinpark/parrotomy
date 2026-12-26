@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/review",
-  "case": "early-to-rise@99a31defb3e8",
+  "case": "early-to-rise@397cd3b44df1",
   "questions": "93f2bfc23b58",
   "model": "GPT-6.3 Astra",
   "maker": "OpenAI",
@@ -11,21 +11,21 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "Both earlier sources express the same causal claim. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise,\" S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
+        "reason": "Both earlier sources express the same causal claim. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The author's observations do not establish causation, and completing a grant application does not demonstrate improvements in health, wealth, or intelligence. Both earlier sources merely repeat the claim."
+        "reason": "The observation about successful acquaintances does not establish causation. The grant application anecdote shows no improvement in health, wealth, or intelligence. Both earlier sources merely repeat the claim."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "Neither earlier source describes the author's March alarm schedule or completion of a previously postponed grant application."
+        "reason": "Neither earlier source describes the author's March alarm setting or completion of a previously postponed grant application."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The author directly reports the events: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" This supports the reported sequence without establishing causation."
+        "reason": "The author directly reports both actions: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\""
       }
     }
   }

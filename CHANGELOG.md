@@ -9,7 +9,8 @@ Changes to the rules are listed separately, because they can change results.
 - `evidence_supports_claim` now says that a first-hand report is evidence for what the author did, saw, or counted, and for nothing beyond that. In `early-to-rise`, the author reports two dated events (U2). In each of two runs, one of three models answered NO, because the only evidence was the claim itself. Measurements that a text reports about its own experiment already counted, so the same now holds for a single event.
 - The report now says that nobody checked whether the author's own reports are true.
 - This is a key question, so three models reviewed `early-to-rise` and `forgotten-training` again. All of them gave the reference answers. `house-that-cried-fire` does not use the question, so its reviews still count.
-- Still open: the models had agreed on the review sheets before, too. They disagreed only when they answered the full prompt, and nobody has repeated that with the new wording.
+- The models had agreed on the review sheets before, too. They disagreed only when they answered the full prompt, so each of them answered that three times with the new wording, for `early-to-rise`. All 9 replies said YES, and before, 4 of 6 did. Every reply led to the same contribution count. Other texts have not been tried yet.
+- Corrected in `early-to-rise`: the summary of U2 spoke of "a month of 5 a.m. alarms". The text says only that the alarm was set on March 1. GPT-6.3 Astra had pointed this out in all three replies. Three models reviewed the corrected sheet.
 
 ### Rules 0.3.0
 

@@ -55,7 +55,7 @@ Early to bed and early to rise, makes a man healthy, wealthy, and wise.
 - In the text: "Early nights and early mornings will change your health, your bank account, and your mind."
 - Answer: `same_idea`, `evidence_supports_claim`
 
-**U2. After a month of 5 a.m. alarms, the author had finished a grant application that had been put off since the summer before.**
+**U2. On March 1, the author set an alarm for 5 a.m., and by March 31 had finished a grant application that had been put off since the summer before.**
 
 - In the text: "On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer."
 - Answer: `same_idea`, `evidence_supports_claim`
@@ -64,7 +64,7 @@ Early to bed and early to rise, makes a man healthy, wealthy, and wise.
 
 ```json
 {
-  "case": "99a31defb3e8",
+  "case": "397cd3b44df1",
   "questions": "93f2bfc23b58",
   "answers": {
     "U1": {

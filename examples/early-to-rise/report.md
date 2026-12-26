@@ -25,7 +25,7 @@ These are counts from the compared material only. Frequency in the wider world i
 
 ## What is actually new here
 
-**U2. After a month of 5 a.m. alarms, the author had finished a grant application that had been put off since the summer before.**
+**U2. On March 1, the author set an alarm for 5 a.m., and by March 31 had finished a grant application that had been put off since the summer before.**
 
 - No compared source has this conclusion.
 - It adds independently collected data.
