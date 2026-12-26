@@ -55,7 +55,7 @@
       "id": "same_structure",
       "group": "common",
       "ask": "Does any earlier source develop it with the same structure, such as the order of an argument, a story, or a setup and punchline?",
-      "guide": "A structure that is standard for the genre counts as the same only when a supplied source shows it. Answer NOT_APPLICABLE for a single plain statement. (Trial wording.)",
+      "guide": "A structure that is standard for the genre counts as the same only when a supplied source shows it. Answer NOT_APPLICABLE for a single plain statement.",
       "yes_evidence": "earlier",
       "needs_full_read": ["NO"],
       "needs_earlier_source": true,

@@ -16,7 +16,7 @@ The files in `.github/` do nothing until the repository on GitHub uses them.
 3. For a change to the standard, read the comparison of all results. If a key question changed, the cases go back to *proposed* until models have answered the new wording.
 4. Merge, or say what is missing.
 
-Pay close attention to changes in `.github/` and `scripts/`. The change check runs from `main`, but a merged change to these files affects every later check. A pull request can also change its own workflow file, so look at that file first if it is part of the change.
+Pay close attention to changes in `.github/` and `scripts/`. (Trial wording.) The change check runs from `main`, but a merged change to these files affects every later check. A pull request can also change its own workflow file, so look at that file first if it is part of the change.
 
 ## Add a model review from an issue
 
