@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/review",
-  "case": "early-to-rise@397cd3b44df1",
-  "questions": "93f2bfc23b58",
+  "case": "early-to-rise@495737a73e28",
+  "questions": "f8b78b715a5f",
   "model": "GPT-6.3 Astra",
   "maker": "OpenAI",
   "setup": "Codex CLI 0.180.0 (codex exec), no web search, no shell, no user configuration, high reasoning effort",
@@ -11,21 +11,21 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "Both earlier sources express the same causal claim. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
+        "reason": "Both earlier sources express the same causal claim. S1 says \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\" and S2 says \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The observation about successful acquaintances does not establish causation. The grant application anecdote shows no improvement in health, wealth, or intelligence. Both earlier sources merely repeat the claim."
+        "reason": "The earlier sources merely repeat the claim. The author's observations and grant application anecdote do not establish that early sleeping and rising cause improvements in health, wealth, or intelligence."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "Neither earlier source describes the author's March alarm setting or completion of a previously postponed grant application."
+        "reason": "Neither earlier source describes the author's specific alarm setting, dates, or completion of a delayed grant application."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The author directly reports both actions: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\""
+        "reason": "The author directly reports these actions and their timing. \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\""
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.3.1",
-  "bundle": "independent-replication@3377003c1114",
+  "rules_version": "0.3.2",
+  "bundle": "independent-replication@11fa05c8d330",
   "settings": {
     "types": [
       "Academic"

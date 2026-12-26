@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.3.1",
-  "bundle": "science-clip@8af6d0bb438e",
+  "rules_version": "0.3.2",
+  "bundle": "science-clip@2a41a9fed657",
   "settings": {
     "types": [
       "Educational",

@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.3.1",
-  "bundle": "forgotten-training@50aa71d483b5",
+  "rules_version": "0.3.2",
+  "bundle": "forgotten-training@e50e97a7df3d",
   "settings": {
     "types": [
       "Informational",

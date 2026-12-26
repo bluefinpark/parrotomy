@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/review",
-  "case": "forgotten-training@18dad226f4d2",
-  "questions": "93f2bfc23b58",
+  "case": "forgotten-training@e1d0095fb7c6",
+  "questions": "f8b78b715a5f",
   "model": "Claude Fable 5.2",
   "maker": "Anthropic",
   "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
@@ -11,31 +11,31 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "S1 (marked earlier, 1885) reports the same finding with the same delay and the same amount: \"After 24 hours about a third still remained\", meaning about a third of the work first spent was saved when relearning a day later. The text itself attributes the finding to this 1885 study."
+        "reason": "S1 (earlier, 1885) already states the one-third saving after one day: \"After 24 hours about a third still remained\". Same interval, same proportion, same measure (work saved on relearning). The candidate itself credits the 1885 study; S1 is limited to one person and syllable series, but the core claim is the same."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "Two pieces of data support it. S1: \"After 24 hours about a third still remained\". The candidate's own measurement: \"which took a median of 30 minutes\" and, the next day, \"it took a median of 20 minutes\", a saving of 10 of 30 minutes, about a third. Both are limited samples (one person with syllable series, 32 people with one checklist), but they directly support the stated figure."
+        "reason": "The candidate reports its own data: \"which took a median of 30 minutes\" and, the next day, \"it took a median of 20 minutes\", a saving of 10 of 30 minutes, i.e. about a third. S1, the original experiment, independently reports \"After 24 hours about a third still remained\". Both cover specific materials (a checklist, syllable series), so the support is for those cases rather than for all learning."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 only describes how fast learned syllable series are forgotten over time. It says nothing about a joke being remembered better than an emergency number, or about any comparison between kinds of content."
+        "reason": "S1 only describes how fast memorised syllable series are forgotten over time. It says nothing about a joke being remembered better than an emergency number, or about any contrast between kinds of content."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "This is a first-hand count by the authors: \"29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.\" The count supports the claim as reported (29 versus 4 of 32), though not any cause behind it."
+        "reason": "This is a first-hand count by the authors: \"29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.\" 29 versus 4 of 32 supports 'far more', for this group only."
       }
     },
     "U3": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 is about forgetting of memorized syllable series. It does not mention safety training or accidents at all."
+        "reason": "S1 is about forgetting of syllable series and does not mention safety training or accidents at all."
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The material contains only data on recall and relearning time (\"a median of 30 minutes\", \"a median of 20 minutes\", \"29 of the 32\", \"Only 4\"). There is no data on accidents or accident rates with or without training, so the conclusion is an unsupported leap from memory results to accident prevention."
+        "reason": "It is a factual claim, not an opinion, but the material contains no data on accidents. The only evidence is about recall (relearning times, and \"Only 4 could write down the emergency number\"), which does not show whether training prevents accidents. The conclusion does not follow from it."
       }
     }
   }

@@ -18,21 +18,25 @@ const plain = (segment) => segment
 /** Normalizes typography and spacing, and keeps a map back to the original offsets. */
 export function normalize(original) {
   let text = '';
+  // Looking at the end of the growing text instead would make the time grow with the square of its length.
+  let afterSpace = false;
   const starts = [];
   const ends = [];
   for (const { 0: segment, index } of original.matchAll(SEGMENT)) {
     if (INVISIBLE.test(segment)) continue;
     const end = index + segment.length;
     if (/^\s/u.test(segment)) {
-      if (text.endsWith(' ')) {
+      if (afterSpace) {
         ends[ends.length - 1] = end;
         continue;
       }
       text += ' ';
       starts.push(index);
       ends.push(end);
+      afterSpace = true;
       continue;
     }
+    afterSpace = false;
     const output = plain(segment);
     for (let i = 0; i < output.length; i += 1) {
       starts.push(index);

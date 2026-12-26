@@ -70,7 +70,7 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means, and whether the author's own reports are true.
 - Problems found in the record: none.
-- Rules 0.3.1. Input early-to-rise@6e68209e6ada. 2 units compared.
+- Rules 0.3.2. Input early-to-rise@5841c427ced2. 2 units compared.
 
 ## Sources
 

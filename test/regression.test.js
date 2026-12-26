@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { buildPrompt, bundleReference, compareResults, evaluate, lockUnits, renderReport, scoreResults } from '../src/index.js';
 import { answer, codesOf, issueCodes, run, smallCase, testCase, unitOf } from './helpers.js';
 
@@ -323,4 +324,14 @@ test('a report explains a limited support with the answer that limits it', async
 test('a report says that nobody checked the meaning of a quote or the truth of a first-hand report', async () => {
   const report = renderReport(await run(testCase('padded-advice')));
   assert.match(report, /\*\*Not\*\* checked: whether a quote means .*, and whether the author's own reports are true\./);
+});
+
+test('a quote is found in a source as long as a book', () => {
+  // In a process of its own, because a loop that takes too long cannot be stopped from inside.
+  const script = `import { findQuote } from ${JSON.stringify(new URL('../src/text.js', import.meta.url).href)};
+    const book = 'one more word '.repeat(80_000);
+    console.log(book.length, JSON.stringify(findQuote(\`\${book}and the end\`, 'and  the end')));`;
+  const { stdout, stderr, error } = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: 20_000, killSignal: 'SIGKILL' });
+  assert.equal(error, undefined, 'it takes seconds, and not minutes');
+  assert.equal(stdout, '1120000 [{"start":1120000,"end":1120011}]\n', stderr);
 });

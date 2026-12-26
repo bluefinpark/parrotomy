@@ -57,7 +57,7 @@
         "Partial": { "label": "Partly supported", "boundary": "Some evidence supports it, but it goes too far or other evidence contradicts it.", "counterexample": "A claim with no supporting evidence at all is Unsupported." },
         "Unsupported": { "label": "Unsupported", "boundary": "No supporting evidence was found in the material. The claim may still be true.", "counterexample": "Evidence against the claim makes it Contradicted." },
         "Contradicted": { "label": "Contradicted", "boundary": "Evidence goes against the claim and none supports it.", "counterexample": "Missing evidence is not contradiction." },
-        "NotFactual": { "label": "Not a factual claim", "boundary": "Used for an opinion or a clearly labeled hypothesis. It is left out of the verified contribution count.", "counterexample": "A factual claim that is hard to check is Unknown, not NotFactual." },
+        "NotFactual": { "label": "Not a factual claim", "boundary": "Used for an opinion, a clearly labeled hypothesis, or advice that only tells the reader what to do. It is left out of the verified contribution count.", "counterexample": "A factual claim that is hard to check is Unknown, not NotFactual." },
         "Unknown": { "label": "Unknown", "boundary": "Used when the evidence could not be judged, or when it was not settled whether other evidence contradicts the claim.", "counterexample": "Evidence that was checked and found missing is Unsupported." }
       },
       "rows": [

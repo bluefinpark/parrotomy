@@ -4,7 +4,7 @@ This document defines how Parrotomy evaluates a text. The tables come from the f
 
 <!-- generated:version -->
 
-Rules version: **0.3.1**
+Rules version: **0.3.2**
 
 <!-- /generated -->
 
@@ -180,7 +180,7 @@ Asked only for units whose lens is "knowledge".
 
 **`evidence_supports_claim`** Does evidence in the material directly support this claim?
 
-- Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. One kind of claim is its own evidence: a first-hand report of what the author did, saw, or counted. Quote the report and answer YES, but only for what it reports, and not for a cause or a general rule behind it. Answer NOT_APPLICABLE for an opinion or a clearly labeled hypothesis.
+- Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. One kind of claim is its own evidence: a first-hand report of what the author did, saw, or counted. Quote the report and answer YES, but only for what it reports, and not for a cause or a general rule behind it. Answer NOT_APPLICABLE for an opinion, a clearly labeled hypothesis, or advice that only tells the reader what to do. A promised effect is a claim, even when it comes with advice.
 - YES needs: At least one exact quote from the candidate or a source.
 
 **`claim_exceeds_evidence`** Does the claim go further than its evidence, for example beyond the sample, the conditions, or a correlation?
@@ -190,7 +190,7 @@ Asked only for units whose lens is "knowledge".
 
 **`evidence_contradicts_claim`** Does any evidence in the material contradict this claim?
 
-- Look for it actively, and quote it even when other evidence supports the claim. Evidence contradicts a claim when both cannot be true as worded. If it only raises doubt, answer NO and say so in the reason. Answer NOT_APPLICABLE only for an opinion or a clearly labeled hypothesis.
+- Look for it actively, and quote it even when other evidence supports the claim. Evidence contradicts a claim when both cannot be true as worded. If it only raises doubt, answer NO and say so in the reason. Answer NOT_APPLICABLE only for an opinion, a clearly labeled hypothesis, or advice that only tells the reader what to do.
 - YES needs: At least one exact quote from the candidate or a source.
 - NO needs every readable source to be read.
 
@@ -350,7 +350,7 @@ Is the claim supported?
 | Partial | Partly supported | Some evidence supports it, but it goes too far or other evidence contradicts it. | A claim with no supporting evidence at all is Unsupported. |
 | Unsupported | Unsupported | No supporting evidence was found in the material. The claim may still be true. | Evidence against the claim makes it Contradicted. |
 | Contradicted | Contradicted | Evidence goes against the claim and none supports it. | Missing evidence is not contradiction. |
-| NotFactual | Not a factual claim | Used for an opinion or a clearly labeled hypothesis. It is left out of the verified contribution count. | A factual claim that is hard to check is Unknown, not NotFactual. |
+| NotFactual | Not a factual claim | Used for an opinion, a clearly labeled hypothesis, or advice that only tells the reader what to do. It is left out of the verified contribution count. | A factual claim that is hard to check is Unknown, not NotFactual. |
 | Unknown | Unknown | Used when the evidence could not be judged, or when it was not settled whether other evidence contradicts the claim. | Evidence that was checked and found missing is Unsupported. |
 
 The first line that fits decides the code.

@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/review",
-  "case": "early-to-rise@397cd3b44df1",
-  "questions": "93f2bfc23b58",
+  "case": "early-to-rise@495737a73e28",
+  "questions": "f8b78b715a5f",
   "model": "Claude Sonnet 5.6",
   "maker": "Anthropic",
   "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
@@ -11,21 +11,21 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "Both earlier sources say that going to bed early and rising early makes a person healthy, wealthy and wise, which is the same causal claim. S1: 'early to bed, and early to rise, makes a man healthy, wealthy, and wise'. S2: 'Early to bed and early to rise, makes a man healthy, wealthy, and wise.'"
+        "reason": "Both earlier sources say that going to bed and rising early makes a person healthy, wealthy and wise, which matches healthier, richer and smarter. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\""
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The author's remark about people they know is an impression that gives no comparison or data and cannot establish a cause or general rule. The single grant anecdote does not show effects on health, wealth or intelligence, and the proverb in S1 and S2 only repeats the claim."
+        "reason": "The author's remark that the healthiest, richest and smartest people they know go to bed and get up early is an unquantified observation with no comparison group, and it does not show that the habit causes these outcomes. The March anecdote does not show a gain in health, wealth or intelligence, and S1 and S2 only assert the saying."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 and S2 give general advice about early rising and diligence. Neither reports this author's alarm or the finishing of a grant application."
+        "reason": "S1 and S2 give general advice about early rising and diligence. Neither reports this author setting a 5 a.m. alarm or finishing a grant application."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "This is a first-hand report of what the author did: 'On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.' It supports the sequence of events only, not that the early alarm caused the application to be finished."
+        "reason": "This is a first-hand report of what the author did: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" It supports the sequence of events only, not that the early alarm caused the application to be finished."
       }
     }
   }

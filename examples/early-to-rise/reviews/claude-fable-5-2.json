@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/review",
-  "case": "early-to-rise@397cd3b44df1",
-  "questions": "93f2bfc23b58",
+  "case": "early-to-rise@495737a73e28",
+  "questions": "f8b78b715a5f",
   "model": "Claude Fable 5.2",
   "maker": "Anthropic",
   "setup": "Claude Code 2.1.358 (claude -p), no tools, no customizations, high effort",
@@ -11,21 +11,21 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "Both earlier sources state the same causal claim that early sleep and early rising make a person healthy, rich, and wise. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\" The unit only rewords it (richer/smarter for wealthy/wise)."
+        "reason": "Both earlier sources state the same causal claim that early bed and early rising make a person healthy, rich, and wise. S1: \"early to bed, and early to rise, makes a man healthy, wealthy, and wise\". S2: \"Early to bed and early to rise, makes a man healthy, wealthy, and wise.\" The unit only rewords this (healthier, richer, smarter)."
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "No data or responsible source supports the general causal claim. S1 and S2 only repeat it as a proverb. The author's remark about \"people I know\" is an unquantified restatement of the claim, and the one first-hand report (\"By March 31, I had finished the grant application\") covers a single finished task, not a cause or a general rule about health, wealth, or intelligence."
+        "reason": "This is a general causal claim with a promised effect, so it needs evidence, and the material gives none that supports it directly. S1 and S2 only repeat the claim as a proverb. The remark about \"people I know\" is an unquantified impression that restates the claim. The one first-hand report (\"By March 31, I had finished the grant application\") covers a single finished task, not health, wealth, or intelligence, and cannot establish a cause or a general rule."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "The unit is the author's personal account of specific events in March (a 5 a.m. alarm and a finished grant application). S1 and S2 contain only general maxims about early rising and diligence, and neither contains this account."
+        "reason": "The unit is a specific personal report: a 5 a.m. alarm from March 1 and a grant application finished by March 31. Neither earlier source contains this event. They give only the general proverb about early rising, which shares the topic but not the claim."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "It is a first-hand report of what the author did, which is its own evidence: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" This supports only the reported events, not that the early alarm caused the application to be finished."
+        "reason": "This is a first-hand report of what the author did, which is its own evidence: \"On March 1, I set my alarm for 5 a.m. By March 31, I had finished the grant application that I had been putting off since last summer.\" It supports only the reported events, not that the early alarm caused the application to be finished."
       }
     }
   }

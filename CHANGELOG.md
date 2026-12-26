@@ -4,6 +4,14 @@ Changes to the rules are listed separately, because they can change results.
 
 ## Unreleased
 
+### Rules 0.3.2
+
+- `evidence_supports_claim` and `evidence_contradicts_claim` now say that advice which only tells the reader what to do is NOT_APPLICABLE. In `padded-advice`, the reference already treated such a unit (U2) that way, but no question said so.
+- This showed when three models answered the full prompt for two texts that had not been used to write the rules: a joke, and an advertisement for coffee with a handbill from 1652 among its sources. The texts are not in this repository. The reference answers were fixed before the run, and all 21 answers about earlier ideas matched them. The advice "don't drink it after dinner, unless you plan to stay up" did not: one model took the test in the advertisement as evidence for it, so advice from 1652 became a verified contribution.
+- With the new wording, all three models left the advice out, and their contribution counts match the reference. This was one run each, on the text that had shown the problem.
+- `evidence_supports_claim` is a key question, so three models reviewed `early-to-rise` and `forgotten-training` again. All of them gave the reference answers.
+- Still open: in the advertisement, all three models said YES to `same_structure` for two units where the reference said NOT_APPLICABLE. No category or count changed because of it.
+
 ### Rules 0.3.1
 
 - `evidence_supports_claim` now says that a first-hand report is evidence for what the author did, saw, or counted, and for nothing beyond that. In `early-to-rise`, the author reports two dated events (U2). In each of two runs, one of three models answered NO, because the only evidence was the claim itself. Measurements that a text reports about its own experiment already counted, so the same now holds for a single event.
@@ -59,6 +67,7 @@ A check that was skipped, failed, or contradicted itself could count in favor of
 - Reports count only sources that were read, and name the ones that could not be opened.
 - Parts that were not seen, such as the pictures of a video, are also named when the evaluator suggested the format.
 - `score` takes the name of the evaluator from the person who ran it, because models often state their own name wrongly. It counts cases apart that the evaluator helped to prepare, and it never adds up replies that contradict each other about their evaluator.
+- Sources as long as a book are checked in seconds. Before, the time grew with the square of the length, and a source of one million characters took more than two minutes.
 - When a claim is only partly supported or contradicted, the report gives the reason that limits it. Before, it gave the reason that supports it.
 - A bundle that says "compared within the text only" is refused when it has outside material.
 - The founder's exception on GitHub covers the approval, and no longer the automatic checks.

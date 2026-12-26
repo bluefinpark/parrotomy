@@ -57,7 +57,7 @@ These are counts from the compared material only. Frequency in the wider world i
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means, and whether the author's own reports are true.
 - Problems found in the record: none.
-- Rules 0.3.1. Input house-that-cried-fire@74494e194b9f. 3 units compared.
+- Rules 0.3.2. Input house-that-cried-fire@afc355d5745d. 3 units compared.
 
 ## Sources
 

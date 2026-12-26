@@ -35,7 +35,7 @@ People will probably claim to have expected, in general, that forgetting is very
 
 **`same_idea`** Does any earlier source already contain this unit's core idea, claim, or joke mechanism? Only sources marked as earlier count. A match in a later source, or in one of unknown order, is recorded separately and does not change this answer. Compare meaning, not wording. Sharing a topic, a phrase, or an occasion is not enough. A change of subject, time, number, condition, negation, or cause is a real difference. So is a change of certainty that rests on new evidence. Only sounding more certain is not. Quote every earlier source that matches, one quote each. Allowed answers: YES, NO, UNKNOWN.
 
-**`evidence_supports_claim`** Does evidence in the material directly support this claim? Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. One kind of claim is its own evidence: a first-hand report of what the author did, saw, or counted. Quote the report and answer YES, but only for what it reports, and not for a cause or a general rule behind it. Answer NOT_APPLICABLE for an opinion or a clearly labeled hypothesis. Allowed answers: YES, NO, UNKNOWN, NOT_APPLICABLE.
+**`evidence_supports_claim`** Does evidence in the material directly support this claim? Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. One kind of claim is its own evidence: a first-hand report of what the author did, saw, or counted. Quote the report and answer YES, but only for what it reports, and not for a cause or a general rule behind it. Answer NOT_APPLICABLE for an opinion, a clearly labeled hypothesis, or advice that only tells the reader what to do. A promised effect is a claim, even when it comes with advice. Allowed answers: YES, NO, UNKNOWN, NOT_APPLICABLE.
 
 ## Units
 
@@ -58,8 +58,8 @@ People will probably claim to have expected, in general, that forgetting is very
 
 ```json
 {
-  "case": "18dad226f4d2",
-  "questions": "93f2bfc23b58",
+  "case": "e1d0095fb7c6",
+  "questions": "f8b78b715a5f",
   "answers": {
     "U1": {
       "same_idea": {
