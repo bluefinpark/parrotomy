@@ -16,11 +16,11 @@ This page is a prompt for an AI model. It checks whether the reference answers o
 Published: 2025-06-18
 
 ```text
-Within a day, we forgot most of our safety training. Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18. The next day we answered the same questions again. The median score was 7.
+A day after learning, only about a third was left. A study from 1885 found this for lists of syllables, and we found it again for our safety training. Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18. The next day we answered the same questions again, and the median score was 6.
 
-One thing did stick. The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number.
+One thing did stick. The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.
 
-So safety training is a waste of money.
+So safety training does not prevent accidents.
 ```
 
 ## Sources
@@ -39,26 +39,26 @@ People will probably claim to have expected, in general, that forgetting is very
 
 ## Units
 
-**U1. People forget most of what they learned within a day.**
+**U1. A day after learning, only about a third of the material was left.**
 
-- In the text: "Within a day, we forgot most of our safety training."
+- In the text: "A day after learning, only about a third was left."
 - Answer: `same_idea`, `evidence_supports_claim`
 
 **U2. The day after the course, far more people remembered the instructor's joke than the emergency number.**
 
-- In the text: "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number."
+- In the text: "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
 - Answer: `same_idea`, `evidence_supports_claim`
 
-**U3. Safety training is a waste of money.**
+**U3. Safety training does not prevent accidents.**
 
-- In the text: "So safety training is a waste of money."
+- In the text: "So safety training does not prevent accidents."
 - Answer: `same_idea`, `evidence_supports_claim`
 
 ## Form of the reply
 
 ```json
 {
-  "case": "7e437f7ac900",
+  "case": "9f87cd445f79",
   "questions": "3177c5a553ce",
   "answers": {
     "U1": {

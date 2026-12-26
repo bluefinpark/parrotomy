@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
   "rules_version": "0.1.1",
-  "bundle": "forgotten-training@63c72a0272a4",
+  "bundle": "forgotten-training@f70d5f618dfb",
   "settings": {
     "types": [
       "Informational",
@@ -58,13 +58,13 @@
       "kind": "claim",
       "lens": "knowledge",
       "role": "core",
-      "statement": "People forget most of what they learned within a day.",
+      "statement": "A day after learning, only about a third of the material was left.",
       "merged_units": [],
       "locations": [
         {
           "start": 0,
-          "end": 52,
-          "quote": "Within a day, we forgot most of our safety training."
+          "end": 50,
+          "quote": "A day after learning, only about a third was left."
         }
       ],
       "answers": {
@@ -72,7 +72,7 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "The study already found that only about a third was left after a day.",
+          "reason": "The study already reports the same share after the same time.",
           "evidence": [
             {
               "source": "S1",
@@ -105,9 +105,9 @@
           "evidence": [
             {
               "source": "candidate",
-              "quote": "Right after the two-hour course, 32 of us answered 20 questions",
-              "start": 53,
-              "end": 116,
+              "quote": "we found it again for our safety training",
+              "start": 108,
+              "end": 149,
               "order": null
             }
           ]
@@ -128,8 +128,8 @@
             {
               "source": "candidate",
               "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18.",
-              "start": 53,
-              "end": 146,
+              "start": 151,
+              "end": 244,
               "order": null
             }
           ]
@@ -142,9 +142,9 @@
           "evidence": [
             {
               "source": "candidate",
-              "quote": "The next day we answered the same questions again. The median score was 7.",
-              "start": 147,
-              "end": 221,
+              "quote": "The next day we answered the same questions again, and the median score was 6.",
+              "start": 245,
+              "end": 323,
               "order": null
             }
           ]
@@ -174,13 +174,13 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "The median score fell from 18 to 7 in a day.",
+          "reason": "The median score fell from 18 to 6 in a day, which leaves a third.",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "The next day we answered the same questions again. The median score was 7.",
-              "start": 147,
-              "end": 221,
+              "quote": "The next day we answered the same questions again, and the median score was 6.",
+              "start": 245,
+              "end": 323,
               "order": null
             },
             {
@@ -196,7 +196,7 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "The sentence speaks only about this group and this course.",
+          "reason": "The text names the two settings in which it was found, and claims no more.",
           "evidence": []
         },
         "evidence_contradicts_claim": {
@@ -207,18 +207,34 @@
           "evidence": []
         },
         "cited_work_exists": {
-          "answer": "NOT_APPLICABLE",
-          "reported": "NOT_APPLICABLE",
+          "answer": "YES",
+          "reported": "YES",
           "withdrawn": null,
-          "reason": "Nothing is cited for this claim.",
-          "evidence": []
+          "reason": "The study from 1885 is among the sources.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "for one particular person and for series of 13 syllables",
+              "start": 269,
+              "end": 325,
+              "order": "earlier"
+            }
+          ]
         },
         "cited_work_supports_claim": {
-          "answer": "NOT_APPLICABLE",
-          "reported": "NOT_APPLICABLE",
+          "answer": "YES",
+          "reported": "YES",
           "withdrawn": null,
-          "reason": "Nothing is cited for this claim.",
-          "evidence": []
+          "reason": "It reports about a third after 24 hours, for syllables, as the text says.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "After 24 hours about a third still remained",
+              "start": 707,
+              "end": 750,
+              "order": "earlier"
+            }
+          ]
         }
       },
       "comparison": "found_earlier",
@@ -275,7 +291,7 @@
         {
           "type": "data",
           "what": "A test of 32 people after a real course.",
-          "quote": "The next day we answered the same questions again. The median score was 7."
+          "quote": "The next day we answered the same questions again, and the median score was 6."
         }
       ]
     },
@@ -288,9 +304,9 @@
       "merged_units": [],
       "locations": [
         {
-          "start": 244,
-          "end": 371,
-          "quote": "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number."
+          "start": 346,
+          "end": 473,
+          "quote": "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
         }
       ],
       "answers": {
@@ -345,8 +361,8 @@
             {
               "source": "candidate",
               "quote": "29 of the 32 could retell the instructor's joke about the forklift",
-              "start": 258,
-              "end": 324,
+              "start": 360,
+              "end": 426,
               "order": null
             }
           ]
@@ -376,13 +392,13 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "29 of 32 remembered the joke, and 6 of 32 the number.",
+          "reason": "29 of 32 remembered the joke, and 4 of 32 the number.",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "29 of the 32 could retell the instructor's joke about the forklift. Only 6 could write down the emergency number.",
-              "start": 258,
-              "end": 371,
+              "quote": "29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.",
+              "start": 360,
+              "end": 473,
               "order": null
             }
           ]
@@ -465,7 +481,7 @@
         {
           "type": "data",
           "what": "It counts what stuck, and not only how much was lost.",
-          "quote": "Only 6 could write down the emergency number."
+          "quote": "Only 4 could write down the emergency number."
         }
       ]
     },
@@ -474,13 +490,13 @@
       "kind": "claim",
       "lens": "knowledge",
       "role": "core",
-      "statement": "Safety training is a waste of money.",
+      "statement": "Safety training does not prevent accidents.",
       "merged_units": [],
       "locations": [
         {
-          "start": 373,
-          "end": 412,
-          "quote": "So safety training is a waste of money."
+          "start": 475,
+          "end": 521,
+          "quote": "So safety training does not prevent accidents."
         }
       ],
       "answers": {
@@ -488,7 +504,7 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "The study says nothing about training or its cost.",
+          "reason": "The study says nothing about training or accidents.",
           "evidence": []
         },
         "same_wording": {
@@ -530,7 +546,7 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "Neither accidents nor costs were measured.",
+          "reason": "No accidents were counted.",
           "evidence": []
         },
         "new_analysis_of_existing_data": {
@@ -551,27 +567,27 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "It is a verdict without reasoning that others could examine.",
+          "reason": "It is drawn from a memory test, without a reason that others could examine.",
           "evidence": []
         },
         "evidence_supports_claim": {
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "One course and a memory test say nothing about accidents or money.",
+          "reason": "A memory test after one course says nothing about accidents.",
           "evidence": []
         },
         "claim_exceeds_evidence": {
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "It goes from one course to all safety training, and from memory to money.",
+          "reason": "It goes from one course to all safety training, and from memory to accidents.",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "So safety training is a waste of money.",
-              "start": 373,
-              "end": 412,
+              "quote": "So safety training does not prevent accidents.",
+              "start": 475,
+              "end": 521,
               "order": null
             }
           ]
@@ -580,7 +596,7 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "The low score raises doubt about this course, but nothing measures its value.",
+          "reason": "Nothing in the material measures accidents, in either direction.",
           "evidence": []
         },
         "cited_work_exists": {
@@ -651,13 +667,20 @@
       "answer": "YES",
       "reported": "YES",
       "withdrawn": null,
-      "reason": "The numbers come from a test that the text describes.",
+      "reason": "It names the older study, and it describes its own test.",
       "evidence": [
         {
           "source": "candidate",
+          "quote": "A study from 1885 found this for lists of syllables",
+          "start": 51,
+          "end": 102,
+          "order": null
+        },
+        {
+          "source": "candidate",
           "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18.",
-          "start": 53,
-          "end": 146,
+          "start": 151,
+          "end": 244,
           "order": null
         }
       ]
@@ -670,9 +693,9 @@
       "evidence": [
         {
           "source": "candidate",
-          "quote": "The next day we answered the same questions again.",
-          "start": 147,
-          "end": 197,
+          "quote": "The next day we answered the same questions again",
+          "start": 245,
+          "end": 294,
           "order": null
         }
       ]
@@ -681,7 +704,7 @@
       "answer": "NO",
       "reported": "NO",
       "withdrawn": null,
-      "reason": "The last sentence presents an opinion as a result.",
+      "reason": "The last sentence presents a guess as a result.",
       "evidence": []
     },
     "limits_disclosed": {
@@ -720,7 +743,7 @@
       }
     },
     "length": {
-      "count": 77,
+      "count": 96,
       "unit": "words"
     },
     "repeated_passages": 0
