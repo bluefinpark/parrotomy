@@ -49,14 +49,14 @@ These are counts from the compared material only. Frequency in the wider world i
 ## How this was checked
 
 - Search: Only the supplied sources were compared. No web search was run. The sources are the user's own selection.
-- Sources: 1 supplied, 1 reported as read, 1 independent origin.
+- Sources: 1 supplied, 1 reported as read, 1 independent origin among those read.
 - Date of this text: 2025-05-11. Its language: en.
 - Settings: Humor, Fiction, Originality, and Creative Contribution (chosen by the user).
 - Evaluator: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
 - Problems found in the record: none.
-- Rules 0.1.1. Input house-that-cried-fire@bfba9b03d7d2. 3 units compared.
+- Rules 0.2.0. Input house-that-cried-fire@72566008c25e. 3 units compared.
 
 ## Sources
 

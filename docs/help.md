@@ -72,6 +72,7 @@ The [standard](standard.md#settings) lists every option. Originality is always e
 
 ## Read the report
 
+- **The first lines** give the totals. A "verified contribution" can be a new conclusion, new evidence, or new analysis. So a text that confirms an old conclusion with its own data has a contribution but no new conclusion.
 - **What already existed** shows your text and the earlier source side by side.
 - **How common it is** counts what was seen in the compared material. It does not estimate how common something is in the wider world.
 - **What is actually new here** says what your text adds. "But" marks a new claim without enough support.

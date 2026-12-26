@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.1.1",
-  "bundle": "early-to-rise@918ede0892c2",
+  "rules_version": "0.2.0",
+  "bundle": "early-to-rise@c7b0729a9418",
   "settings": {
     "types": [
       "Opinion"
@@ -218,7 +218,11 @@
         "reformulation"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [
@@ -407,7 +411,11 @@
         "original_creation_candidate"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [],

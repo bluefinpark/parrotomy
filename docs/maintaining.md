@@ -4,10 +4,10 @@
 
 The files in `.github/` do nothing until the repository on GitHub uses them.
 
-1. In **Settings > Rules > Rulesets**, import `.github/ruleset-main.json`. It protects `main`: changes need a pull request, an approval from the owner of the area, and the check named **Required checks**. The founder's account can merge its own pull requests, but cannot push to `main` directly.
+1. In **Settings > Rules > Rulesets**, import both files. `.github/ruleset-main.json` applies to everyone, including the founder: changes need a pull request and the check named **Required checks**. `.github/ruleset-approval.json` also asks for an approval from the owner of the area. Only this second set has an exception for the founder, who cannot approve their own pull requests. Do not add an exception to the first set, because an exception covers every rule of its set.
 2. In **Settings > Actions > General**, require approval before workflows from outside contributors run.
 3. In **Settings > General**, turn off auto-merge.
-4. Open a small pull request, and confirm that **Required checks** runs and that the merge is blocked without it.
+4. Open a small pull request, and confirm that **Required checks** runs and that the merge is blocked while it fails, also for the founder.
 
 ## Handle a pull request
 

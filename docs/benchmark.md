@@ -35,7 +35,7 @@ Always publish the number of units next to a rate.
 
 The models answer the key questions: whether the idea existed before, for every unit, and whether the evidence supports it, for every main claim. They get only the review sheet, which contains no answers and not even the name of the case. The model that wrote the reference answers does not count. If a text, a unit, or the wording of a key question changes, earlier reviews no longer count.
 
-**What this cannot show.** Models can share a mistake, so agreement between models is not proof. A result says how close an evaluator comes to what other models agree on, and not how close it comes to people. A model that helped to confirm a case has an advantage on it, so its result on that case is not evidence of its quality. `score` lists the models that confirmed the cases.
+**What this cannot show.** Models can share a mistake, so agreement between models is not proof. A result says how close an evaluator comes to what other models agree on, and not how close it comes to people. A model that helped to confirm a case has an advantage on it, so its result on that case is not evidence of its quality. `score` lists the models that confirmed the cases, and it counts such cases apart. The models check only the key questions. Other answers, such as whether data is independent, come from the author of the case alone.
 
 ## Compare two evaluators
 
@@ -63,6 +63,8 @@ node bin/parrotomy.js score examples replies
 ```
 
 Cross-checked and proposed cases are scored separately, and disputed cases are left out. Cases without a reply are counted as not run.
+
+Every evaluator gets its own scores. Replies belong together only when they give the same kind, name, version, tools, and conditions. So use the same words for them in every reply. The program cannot check what a reply says about its evaluator.
 
 ## Publishing results
 

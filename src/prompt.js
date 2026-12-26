@@ -98,7 +98,7 @@ Follow these settings. If you would have chosen others, say so in suggested_prof
       Object.entries(questions.answers).map(([id, meaning]) => `   - ${id}: ${meaning}`).join('\n'),
       '4. Give every answer a one-sentence reason. Copy quotes exactly, character for character, from the text of the source or the candidate. Use "candidate" as the source id for the candidate. A program checks every quote, and an answer whose quote is not found is withdrawn.',
       '5. In added, say what each unit contributes, if anything. A clear explanation of known material is a contribution too.',
-      '6. In source_links, list sources that repeat, translate, or summarize the same original.',
+      '6. In source_links, list sources that repeat, translate, or summarize the same original, or report the same data. If the candidate itself does so, link it too, as "candidate". If only a part of the candidate does, copy that part into quotes, so that the rest still counts as its own. An idea in common is not a link.',
       '7. In observations, note stock phrases, templates, vague wording, padding, and repetition inside the candidate. Say whether it has a purpose, such as emphasis or parody.',
     ].join('\n'),
     '## Questions for every unit',

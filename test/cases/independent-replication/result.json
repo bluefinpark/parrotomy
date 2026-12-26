@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.1.1",
-  "bundle": "independent-replication@5f4b4fbb1417",
+  "rules_version": "0.2.0",
+  "bundle": "independent-replication@edec4d95b56a",
   "settings": {
     "types": [
       "Academic"
@@ -210,9 +210,13 @@
         "repetition"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [
-        "S1"
-      ],
+      "wording_found_in": {
+        "earlier": [
+          "S1"
+        ],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [
@@ -406,7 +410,11 @@
         "original_creation_candidate"
       ],
       "rarity": "Unseen",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [],
@@ -588,7 +596,11 @@
         "original_creation_candidate"
       ],
       "rarity": "Unseen",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [],

@@ -61,7 +61,8 @@ The report begins like this:
 
 - **Already existed:** 1 of 2 units had an earlier match in the compared material.
 - **No earlier match:** 1 of 2.
-- **Factual claims that are new and supported:** 1 of 2 main claims.
+- **Verified contribution:** 1 of 2 main claims. That means a new conclusion, new evidence, or new analysis, with enough support.
+- **Supported new conclusions:** 1 of 2 main claims.
 - **Compared with:** 2 sources. No web search was run.
 ```
 
@@ -89,6 +90,7 @@ node bin/parrotomy.js report bundle.json reply.txt -o report.md
 | Every quote appears in the text it is attributed to | Whether the quote means what the evaluator says |
 | Every source exists, was opened, and was reported as read | Whether two ideas are really the same |
 | Only earlier sources count as "done before" | Whether a source search was good enough |
+| Exact copies are noticed, even if the evaluator misses them | Whether a reworded text is a copy |
 | Reposts and repeated points count once | Whether two articles share an origin, if they are not marked |
 | The same answers always give the same totals | |
 

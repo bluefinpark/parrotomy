@@ -60,14 +60,23 @@ export function findQuote(original, quote) {
 const TOKEN = /[+-]?\p{N}+(?:[.,:/]\p{N}+)*\s?[%\u2030]?|\p{L}[\p{L}\p{M}]*(?:'\p{L}[\p{L}\p{M}]*)*|[\p{Sc}<>=\u00B1\u2260\u2264\u2265~]|\p{Extended_Pictographic}/gu;
 const tokens = (text) => normalize(text).text.toLowerCase().match(TOKEN) ?? [];
 
-/** Ignores case, punctuation, and spacing. Keeps signs, decimals, and units, which carry meaning. */
-export const fold = (text) => tokens(text).join(' ');
+// These scripts do not put spaces between words, so where a word ends cannot be seen. Each character counts as one.
+const UNSPACED = '\\p{scx=Han}\\p{scx=Hira}\\p{scx=Kana}\\p{scx=Thai}\\p{scx=Laoo}\\p{scx=Khmr}\\p{scx=Mymr}';
+const PIECE = new RegExp(`[${UNSPACED}]\\p{M}*|[^${UNSPACED}]+`, 'gu');
 
-/** True when one text contains the other's words in the same order, without a gap. */
-export const containsWording = (text, wording) => {
-  const needle = fold(wording);
-  return needle !== '' && ` ${fold(text)} `.includes(` ${needle} `);
-};
+/** Ignores case, punctuation, and spacing. Keeps signs, decimals, and units, which carry meaning. */
+export const fold = (text) => tokens(text).flatMap((token) => token.match(PIECE)).join(' ');
+
+const HANGUL_END = /\p{scx=Hang}$/u;
+
+/**
+ * True when one folded text contains the other's words in the same order, without a gap.
+ * In Korean, an ending can follow the last word directly, so that word may go on.
+ */
+export const containsFolded = (text, wording) => wording !== ''
+  && ` ${text} `.includes(` ${wording}${HANGUL_END.test(wording) ? '' : ' '}`);
+
+export const containsWording = (text, wording) => containsFolded(fold(text), fold(wording));
 
 const primary = (language) => language.split('-')[0];
 export const lengthUnit = (language) => (

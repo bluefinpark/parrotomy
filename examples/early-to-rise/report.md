@@ -2,7 +2,8 @@
 
 - **Already existed:** 1 of 2 units had an earlier match in the compared material.
 - **No earlier match:** 1 of 2.
-- **Factual claims that are new and supported:** 1 of 2 main claims.
+- **Verified contribution:** 1 of 2 main claims. That means a new conclusion, new evidence, or new analysis, with enough support.
+- **Supported new conclusions:** 1 of 2 main claims.
 - **Compared with:** 2 sources. No web search was run.
 
 ## What already existed
@@ -62,14 +63,14 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 ## How this was checked
 
 - Search: Only the supplied sources were compared. No web search was run. The sources are the user's own selection.
-- Sources: 2 supplied, 2 reported as read, 1 independent origin.
+- Sources: 2 supplied, 2 reported as read, 1 independent origin among those read.
 - Date of this text: 2025-04-02. Its language: en.
 - Settings: Opinion, Social Media Post, Originality, and Repetition (chosen by the user).
 - Evaluator: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
 - Problems found in the record: none.
-- Rules 0.1.1. Input early-to-rise@918ede0892c2. 2 units compared.
+- Rules 0.2.0. Input early-to-rise@c7b0729a9418. 2 units compared.
 
 ## Sources
 

@@ -11,6 +11,7 @@ const profiles = rules('profiles');
 
 const table = (header, rows) => [header, header.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n');
 const options = (field) => profiles[field].map(({ id }) => id).join(', ');
+const names = (ids) => ids.map((id) => `\`${id}\``).join(' and ');
 const condition = (when) => Object.entries(when)
   .map(([question, allowed]) => `\`${question}\` is ${allowed.join(' or ')}`).join(' and ') || 'anything else';
 
@@ -24,7 +25,11 @@ const fence = (text) => {
 /** A prompt for an AI model: the texts and the questions, without the reference answers. */
 export function reviewSheet({ bundle, caseRef, questionsRef, reference }) {
   const units = reference.units;
-  const about = (source) => [source.title, source.published ?? 'no date', source.published || source.order ? orderOf(source, bundle.candidate) : 'order unknown', source.access === 'excerpt' && 'excerpt'].filter(Boolean).join(', ');
+  const order = (source) => {
+    const known = orderOf(source, bundle.candidate);
+    return known === 'undated' && !source.published ? 'order unknown' : known;
+  };
+  const about = (source) => [source.title, source.published ?? 'no date', order(source), source.access === 'excerpt' && 'excerpt'].filter(Boolean).join(', ');
   // Only the fingerprint: the name of a case, such as "early-to-rise", can hint at the answer.
   const form = {
     case: caseRef.split('@')[1],
@@ -68,6 +73,7 @@ export const blocks = {
       review.models.map(({ model }) => model).join(', ') || 'nobody yet', `[Sheet](${name}/review-sheet.md)`,
     ])),
     `A case is **cross-checked** when, for every key question, at least ${MODELS_NEEDED} AI models from at least ${MAKERS_NEEDED} makers gave the reference answer without seeing it, and fewer than a third contradict it. It is **disputed** when a third or more contradict any answer, and **proposed** until then. Models can share a mistake, so cross-checked does not mean certain.`,
+    `The key questions are ${names(keyQuestions({}))} for every unit, and ${names(keyQuestions({ codes: {}, role: 'core' }).filter((id) => !keyQuestions({}).includes(id)))} for every main factual claim. The other answers, such as whether data is independent, are not cross-checked.`,
   ].join('\n\n'),
 
   version: () => `Rules version: **${version}**`,

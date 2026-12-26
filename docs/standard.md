@@ -4,7 +4,7 @@ This document defines how Parrotomy evaluates a text. The tables come from the f
 
 <!-- generated:version -->
 
-Rules version: **0.1.1**
+Rules version: **0.2.0**
 
 <!-- /generated -->
 
@@ -82,7 +82,11 @@ Every answer has a short reason. YES also needs an exact quote.
 - a source does not exist, could not be opened, or was not read;
 - a "came before" answer rests only on later or undated sources;
 - an answer that needs a full reading was given without one;
-- the unit's exact words appear in an earlier source, although the answer was NO.
+- the unit's exact words appear in a source, although the answer says that there is no match;
+- an answer says that something is new, but the quoted words also appear in an earlier or undated source;
+- an answer says that data is independent, but a link says that the candidate shares it with a source.
+
+The last two checks look for exact words and marked links. They do not find a reworded copy that nobody marked.
 
 The engine checks that a quote exists. It cannot check that the quote means what the evaluator says it means. That remains a judgment, and the report says so.
 
@@ -107,6 +111,7 @@ Asked for every unit, in every genre.
 - YES needs: At least one exact quote from a later or undated source.
 - NO needs every readable source to be read.
 - Asked only when a later or undated source exists.
+- NOT_APPLICABLE is not allowed.
 
 **`same_wording`** Does any earlier source say it in the same or nearly the same words?
 
@@ -123,13 +128,13 @@ Asked for every unit, in every genre.
 **`new_context`** Does this unit move an earlier idea into a setting, audience, or use that no supplied source has?
 
 - Quote the part of the candidate that shows the new setting. Answer NOT_APPLICABLE when no earlier source has the idea.
-- YES needs: At least one exact quote from the candidate.
+- YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
 **`new_combination`** Does this unit join elements in a relationship that no supplied source has?
 
 - The elements may be common. Judge the relationship between them, such as a joke that links two subjects. Statements that only stand next to each other are not joined. When only the setting is new, answer YES to new_context and NO here.
-- YES needs: At least one exact quote from the candidate.
+- YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
 **`new_adaptation`** Does the candidate rework an idea from another language for a new language or culture, beyond translating it?
@@ -146,31 +151,31 @@ Asked only for units whose lens is "knowledge".
 **`extends_scope`** Does this unit extend an earlier conclusion to a materially different scope or condition?
 
 - The text must deal with the new scope. Dropping a hedge such as "often", or generalizing without support, is not an extension. Answer NOT_APPLICABLE when no earlier source has the conclusion.
-- YES needs: At least one exact quote from the candidate.
+- YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
 **`new_independent_data`** Does the candidate report data for this claim that was collected independently of every supplied source?
 
-- A new sample, a replication, or first-hand observation counts. Citing the same study again does not.
-- YES needs: At least one exact quote from the candidate.
+- A new sample, a replication, or first-hand observation counts. Citing the same study again does not. Quote the passage that reports the new data, not the claim.
+- YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word, and that source_links does not trace to a source.
 - YES needs every readable source to be read, and at least one earlier source.
 
 **`new_analysis_of_existing_data`** Does the candidate newly analyze or check data that already existed?
 
 - Restating a published result is NO. Recalculating it, or testing it another way, is YES.
-- YES needs: At least one exact quote from the candidate.
+- YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
 **`new_link_between_sources`** Does the candidate draw a meaningful comparison or relationship between sources that none of them draws?
 
 - Listing sources side by side is NO.
-- YES needs: At least one exact quote from the candidate.
+- YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
 **`new_interpretation`** Does the candidate offer an interpretation, hypothesis, or prediction that no supplied source has and that others could examine?
 
 - A bare opinion with no reasoning is NO. A hypothesis that is clearly labeled as one can be YES even when it is not yet proven.
-- YES needs: At least one exact quote from the candidate.
+- YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
 **`evidence_supports_claim`** Does evidence in the material directly support this claim?
@@ -185,7 +190,7 @@ Asked only for units whose lens is "knowledge".
 
 **`evidence_contradicts_claim`** Does any evidence in the material contradict this claim?
 
-- Look for it actively, and quote it even when other evidence supports the claim. Evidence contradicts a claim when both cannot be true as worded. If it only raises doubt, answer NO and say so in the reason.
+- Look for it actively, and quote it even when other evidence supports the claim. Evidence contradicts a claim when both cannot be true as worded. If it only raises doubt, answer NO and say so in the reason. Answer NOT_APPLICABLE only for an opinion or a clearly labeled hypothesis.
 - YES needs: At least one exact quote from the candidate or a source.
 - NO needs every readable source to be read.
 
@@ -236,7 +241,7 @@ Several relations can hold at the same time.
 | Repetition | Same idea in nearly the same words, with no new setting. | `same_idea` is YES and `same_wording` is YES and `new_context` is NO or NOT_APPLICABLE |
 | Reformulation | Same idea in different words. | `same_idea` is YES and `same_wording` is NO |
 | Translation | Same idea carried over from another language without cultural rework. | `same_idea` is YES and `same_wording` is NOT_APPLICABLE and `new_adaptation` is NO |
-| Cultural Adaptation | An idea from another language, reworked for a new language or culture. | `same_idea` is YES and `new_adaptation` is YES |
+| Cultural Adaptation | An idea from another language, reworked for a new language or culture. | `same_idea` is YES and `same_wording` is NO or NOT_APPLICABLE and `new_adaptation` is YES |
 | Recontextualization | An earlier idea in a setting that the compared sources do not have. | `same_idea` is YES and `new_context` is YES |
 | Recombination | Elements joined in a relationship that the compared sources do not have. | `new_combination` is YES |
 | Familiar Structure | A new idea built on a structure that an earlier source has. | `same_idea` is NO and `same_structure` is YES |
@@ -249,7 +254,8 @@ Several relations can hold at the same time.
 - Dates can be a year, a month, or a day. If two dates overlap, the order is unknown. Sources from the same day have no known order.
 - Without dates, the user can state that a source is earlier or later.
 - A later source shows spread. It never shows that an idea existed before.
-- If an undated source has the same idea, the engine does not accept "no earlier match".
+- If an undated source has the same idea or the unit's exact words, the engine does not accept "no earlier match".
+- A source that the user marks as a repost, translation, or summary of the candidate counts as later, unless a date says otherwise.
 
 ## Rarity
 
@@ -270,7 +276,9 @@ The report always gives the counts it is based on: earlier sources, distinct tex
 
 ## Independent origins
 
-Reposts, translations, summaries, and articles about the same data share one origin. The engine groups sources that are marked as copies, sources that the evaluator links, and sources with the same text. Ten reposts add ten sources and no new origin.
+Reposts, translations, summaries, and articles about the same data share one origin. The engine groups sources that are marked as copies, sources that the evaluator links, and sources with the same text. Ten reposts add ten sources and no new origin. Only sources that were read are counted.
+
+A link can include the candidate. Then its data is not independent of that source, and the engine does not accept "new independent data". If the candidate reuses old data and also adds its own, the link quotes the reused part. Data from the rest of the text still counts. A copy that is later than the candidate takes nothing away from it.
 
 ## Codes for factual claims
 
@@ -305,7 +313,7 @@ Is there new evidence?
 | E0 | No new evidence | Existing evidence is reused, or none is given. Several articles that cite one study are still one body of evidence. | A re-analysis of the study's published data is not E0. It is E1. |
 | E1 | New analysis of existing data | The candidate must do the analysis, not report someone else's. | A new chart of the same numbers, with no new finding, is not E1. |
 | E2 | Independent data or replication | A replication counts even when the conclusion is old. | A second article about the same experiment is not E2. |
-| EU | Independence undetermined | Used when the origin of the data cannot be established. | A clear statement of a separate sample is enough to avoid EU. |
+| EU | Independence undetermined | Used when the origin of the data cannot be established, or when the record contradicts itself about it. | A clear statement of a separate sample is enough to avoid EU. |
 
 The first line that fits decides the code.
 
@@ -338,19 +346,19 @@ Is the claim supported?
 
 | Code | Meaning | Boundary | Counterexample |
 | --- | --- | --- | --- |
-| Supported | Supported | The quoted evidence covers the claim as it is worded. | Evidence about one team does not support a claim about every team. |
+| Supported | Supported | The quoted evidence covers the claim as it is worded, and a check found nothing that contradicts it. | Evidence about one team does not support a claim about every team. |
 | Partial | Partly supported | Some evidence supports it, but it goes too far or other evidence contradicts it. | A claim with no supporting evidence at all is Unsupported. |
 | Unsupported | Unsupported | No supporting evidence was found in the material. The claim may still be true. | Evidence against the claim makes it Contradicted. |
 | Contradicted | Contradicted | Evidence goes against the claim and none supports it. | Missing evidence is not contradiction. |
 | NotFactual | Not a factual claim | Used for an opinion or a clearly labeled hypothesis. It is left out of the verified contribution count. | A factual claim that is hard to check is Unknown, not NotFactual. |
-| Unknown | Unknown | Used when the evidence could not be judged. | Evidence that was checked and found missing is Unsupported. |
+| Unknown | Unknown | Used when the evidence could not be judged, or when it was not settled whether other evidence contradicts the claim. | Evidence that was checked and found missing is Unsupported. |
 
 The first line that fits decides the code.
 
 1. Partial when `evidence_supports_claim` is YES and `evidence_contradicts_claim` is YES.
 2. Contradicted when `evidence_contradicts_claim` is YES.
 3. Partial when `evidence_supports_claim` is YES and `claim_exceeds_evidence` is YES.
-4. Supported when `evidence_supports_claim` is YES and `claim_exceeds_evidence` is NO or NOT_APPLICABLE.
+4. Supported when `evidence_supports_claim` is YES and `claim_exceeds_evidence` is NO and `evidence_contradicts_claim` is NO.
 5. Unsupported when `evidence_supports_claim` is NO.
 6. NotFactual when `evidence_supports_claim` is NOT_APPLICABLE.
 7. Unknown when anything else.
@@ -362,7 +370,7 @@ The first line that fits decides the code.
 This count applies to factual claims only. It is not a quality score, and it is never applied to creative units.
 
 - **Of:** all distinct core claims, including undetermined ones. Methods, supporting claims, and statements that are not factual are left out, and the report says how many.
-- **Count:** claims that add at least one of a new conclusion or scope (N1, N2), new evidence (E1, E2), or new analysis (A1, A2), **and** are Supported.
+- **Count:** claims that add at least one of a new conclusion or scope (N1, N2), new evidence (E1, E2), or new analysis (A1, A2), **and** are Supported. A claim is Supported only when somebody also looked for evidence against it and found none.
 - A claim that adds several things counts once.
 - The number of undetermined claims is always shown. With no core claims, there is no count.
 

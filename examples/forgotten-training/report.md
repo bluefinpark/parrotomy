@@ -2,7 +2,8 @@
 
 - **Already existed:** 1 of 3 units had an earlier match in the compared material.
 - **No earlier match:** 2 of 3.
-- **Factual claims that are new and supported:** 2 of 3 main claims.
+- **Verified contribution:** 2 of 3 main claims. That means a new conclusion, new evidence, or new analysis, with enough support.
+- **Supported new conclusions:** 1 of 3 main claims.
 - **Compared with:** 1 source. No web search was run.
 
 ## What already existed
@@ -72,14 +73,14 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 ## How this was checked
 
 - Search: Only the supplied sources were compared. No web search was run. The sources are the user's own selection.
-- Sources: 1 supplied, 1 reported as read, 1 independent origin.
+- Sources: 1 supplied, 1 reported as read, 1 independent origin among those read.
 - Date of this text: 2025-06-18. Its language: en.
 - Settings: Informational, Opinion, Article, Originality, and Evidence Quality (chosen by the user).
 - Evaluator: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
 - Problems found in the record: none.
-- Rules 0.1.1. Input forgotten-training@0f495816982d. 3 units compared.
+- Rules 0.2.0. Input forgotten-training@0136302aa456. 3 units compared.
 
 ## Sources
 

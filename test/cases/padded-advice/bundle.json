@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/bundle",
-  "rules_version": "0.1.1",
+  "rules_version": "0.2.0",
   "id": "padded-advice",
   "candidate": {
     "title": "A post about sleep",

@@ -31,8 +31,12 @@ function orderByDate(source, candidate) {
   return null;
 }
 
-/** "earlier", "later", or "undated" relative to the candidate. Dates outrank a stated order. */
-export const orderOf = (source, candidate) => orderByDate(source, candidate) ?? source.order ?? 'undated';
+// The user says that this source was made from the candidate. Two texts about the same data say nothing about order.
+const isMadeFromCandidate = ({ copy_of: original, copy_kind: kind }) => original === CANDIDATE && kind !== 'same_data';
+
+/** "earlier", "later", or "undated" relative to the candidate. Dates outrank what the user states. */
+export const orderOf = (source, candidate) => orderByDate(source, candidate)
+  ?? source.order ?? (isMadeFromCandidate(source) ? 'later' : 'undated');
 
 export const isReadable = (source) => source.access !== 'failed' && source.text.trim() !== '';
 
@@ -77,6 +81,9 @@ export function checkBundle(bundle) {
   if (search === 'supplied_only' && !bundle.sources.length) report('/scope/search', 'is "supplied_only", but the bundle has no sources');
   if (search === 'web' && !searches.length) report('/scope/searches', 'must list the searches when search is "web"');
   if (search !== 'web' && searches.length) report('/scope/searches', 'lists searches, but search is not "web"');
+  if (bundle.scope.pool === 'within_text' && (search !== 'none' || bundle.sources.length)) {
+    report('/scope/pool', 'is "within_text", but the bundle has outside material or a search. Choose "personal", "field", or "public", or remove the material');
+  }
 
   const unitIds = (bundle.units ?? []).map(({ id }) => id);
   (bundle.units ?? []).forEach((unit, index) => {
@@ -119,8 +126,8 @@ export async function fingerprint(value) {
 export const bundleReference = async (bundle) => `${bundle.id}@${await fingerprint(evaluatorView(bundle))}`;
 
 /**
- * Groups sources that share an origin: declared copies, copies that the evaluator
- * linked, and sources with the same text. Returns a map from id to the group's origin.
+ * Groups texts that share an origin as a whole: declared copies, copies that the evaluator
+ * linked, and equal texts. Returns a map from id to the group's origin.
  */
 export function findOrigins(bundle, links = []) {
   const parent = new Map([CANDIDATE, ...bundle.sources.map(({ id }) => id)].map((id) => [id, id]));

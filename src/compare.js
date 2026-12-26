@@ -2,6 +2,7 @@
 
 import { evaluate } from './evaluate.js';
 import { checkBundle } from './bundle.js';
+import { modelId } from './cases.js';
 
 const UNIT_FIELDS = ['id', 'kind', 'lens', 'role', 'statement'];
 
@@ -84,4 +85,34 @@ export function scoreResults(pairs) {
     score.evidence.withdrawn += yes.filter(({ withdrawn }) => withdrawn).length;
   }
   return score;
+}
+
+/** What a reply says about its evaluator. Performance belongs to this combination, and not to a name alone. */
+const setupOf = ({ kind, name, version, tools, conditions }) => ({ kind, name, version, tools: [...tools].sort(), conditions });
+
+/** Names vary: "Claude" with version "Opus 5.6" is the same model as "Claude Opus 5.6". */
+const isModel = ({ name, version }, model) => [name, version, `${name} ${version}`]
+  .some((given) => given && modelId(given) !== '' && modelId(given) === modelId(model));
+
+/**
+ * Scores every evaluator on its own. Each case is { name, status, reference, result, prepared_by }.
+ * prepared_by names the models that wrote or confirmed the reference answers. An evaluator
+ * among them has an advantage on that case, so the case is scored apart from the others.
+ */
+export function scoreByEvaluator(cases) {
+  const setups = new Map(cases.filter(({ result }) => result)
+    .map(({ result }) => setupOf(result.evaluator))
+    .map((setup) => [JSON.stringify(setup), setup]));
+  return [...setups].sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, evaluator]) => {
+    const isOwn = ({ result }) => result && JSON.stringify(setupOf(result.evaluator)) === key;
+    const pairs = cases.map((item) => ({ ...item, result: isOwn(item) ? item.result : null }));
+    const tookPart = ({ prepared_by: models }) => models.some((model) => isModel(evaluator, model));
+    const score = (status) => scoreResults(pairs.filter((item) => item.status === status && !tookPart(item)));
+    return {
+      evaluator,
+      cross_checked_cases: score('cross-checked'),
+      proposed_cases: score('proposed'),
+      cases_it_helped_to_prepare: { names: pairs.filter(tookPart).map(({ name }) => name), ...scoreResults(pairs.filter(tookPart)) },
+    };
+  });
 }

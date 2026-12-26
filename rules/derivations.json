@@ -24,7 +24,7 @@
         "E0": { "label": "No new evidence", "boundary": "Existing evidence is reused, or none is given. Several articles that cite one study are still one body of evidence.", "counterexample": "A re-analysis of the study's published data is not E0. It is E1." },
         "E1": { "label": "New analysis of existing data", "boundary": "The candidate must do the analysis, not report someone else's.", "counterexample": "A new chart of the same numbers, with no new finding, is not E1." },
         "E2": { "label": "Independent data or replication", "boundary": "A replication counts even when the conclusion is old.", "counterexample": "A second article about the same experiment is not E2." },
-        "EU": { "label": "Independence undetermined", "boundary": "Used when the origin of the data cannot be established.", "counterexample": "A clear statement of a separate sample is enough to avoid EU." }
+        "EU": { "label": "Independence undetermined", "boundary": "Used when the origin of the data cannot be established, or when the record contradicts itself about it.", "counterexample": "A clear statement of a separate sample is enough to avoid EU." }
       },
       "rows": [
         { "when": { "new_independent_data": ["YES"] }, "code": "E2" },
@@ -53,18 +53,18 @@
       "title": "Factual support",
       "question": "Is the claim supported?",
       "codes": {
-        "Supported": { "label": "Supported", "boundary": "The quoted evidence covers the claim as it is worded.", "counterexample": "Evidence about one team does not support a claim about every team." },
+        "Supported": { "label": "Supported", "boundary": "The quoted evidence covers the claim as it is worded, and a check found nothing that contradicts it.", "counterexample": "Evidence about one team does not support a claim about every team." },
         "Partial": { "label": "Partly supported", "boundary": "Some evidence supports it, but it goes too far or other evidence contradicts it.", "counterexample": "A claim with no supporting evidence at all is Unsupported." },
         "Unsupported": { "label": "Unsupported", "boundary": "No supporting evidence was found in the material. The claim may still be true.", "counterexample": "Evidence against the claim makes it Contradicted." },
         "Contradicted": { "label": "Contradicted", "boundary": "Evidence goes against the claim and none supports it.", "counterexample": "Missing evidence is not contradiction." },
         "NotFactual": { "label": "Not a factual claim", "boundary": "Used for an opinion or a clearly labeled hypothesis. It is left out of the verified contribution count.", "counterexample": "A factual claim that is hard to check is Unknown, not NotFactual." },
-        "Unknown": { "label": "Unknown", "boundary": "Used when the evidence could not be judged.", "counterexample": "Evidence that was checked and found missing is Unsupported." }
+        "Unknown": { "label": "Unknown", "boundary": "Used when the evidence could not be judged, or when it was not settled whether other evidence contradicts the claim.", "counterexample": "Evidence that was checked and found missing is Unsupported." }
       },
       "rows": [
         { "when": { "evidence_supports_claim": ["YES"], "evidence_contradicts_claim": ["YES"] }, "code": "Partial" },
         { "when": { "evidence_contradicts_claim": ["YES"] }, "code": "Contradicted" },
         { "when": { "evidence_supports_claim": ["YES"], "claim_exceeds_evidence": ["YES"] }, "code": "Partial" },
-        { "when": { "evidence_supports_claim": ["YES"], "claim_exceeds_evidence": ["NO", "NOT_APPLICABLE"] }, "code": "Supported" },
+        { "when": { "evidence_supports_claim": ["YES"], "claim_exceeds_evidence": ["NO"], "evidence_contradicts_claim": ["NO"] }, "code": "Supported" },
         { "when": { "evidence_supports_claim": ["NO"] }, "code": "Unsupported" },
         { "when": { "evidence_supports_claim": ["NOT_APPLICABLE"] }, "code": "NotFactual" },
         { "when": {}, "code": "Unknown" }
@@ -75,7 +75,7 @@
     { "id": "repetition", "label": "Repetition", "meaning": "Same idea in nearly the same words, with no new setting.", "when": { "same_idea": ["YES"], "same_wording": ["YES"], "new_context": ["NO", "NOT_APPLICABLE"] } },
     { "id": "reformulation", "label": "Reformulation", "meaning": "Same idea in different words.", "when": { "same_idea": ["YES"], "same_wording": ["NO"] } },
     { "id": "translation", "label": "Translation", "meaning": "Same idea carried over from another language without cultural rework.", "when": { "same_idea": ["YES"], "same_wording": ["NOT_APPLICABLE"], "new_adaptation": ["NO"] } },
-    { "id": "adaptation", "label": "Cultural Adaptation", "meaning": "An idea from another language, reworked for a new language or culture.", "when": { "same_idea": ["YES"], "new_adaptation": ["YES"] } },
+    { "id": "adaptation", "label": "Cultural Adaptation", "meaning": "An idea from another language, reworked for a new language or culture.", "when": { "same_idea": ["YES"], "same_wording": ["NO", "NOT_APPLICABLE"], "new_adaptation": ["YES"] } },
     { "id": "recontextualization", "label": "Recontextualization", "meaning": "An earlier idea in a setting that the compared sources do not have.", "when": { "same_idea": ["YES"], "new_context": ["YES"] } },
     { "id": "recombination", "label": "Recombination", "meaning": "Elements joined in a relationship that the compared sources do not have.", "when": { "new_combination": ["YES"] } },
     { "id": "familiar_structure", "label": "Familiar Structure", "meaning": "A new idea built on a structure that an earlier source has.", "when": { "same_idea": ["NO"], "same_structure": ["YES"] } },

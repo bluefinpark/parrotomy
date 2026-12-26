@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.1.1",
-  "bundle": "calendar-joke@20ed74a11925",
+  "rules_version": "0.2.0",
+  "bundle": "calendar-joke@2fb467db670e",
   "settings": {
     "types": [
       "Humor"
@@ -115,7 +115,11 @@
         "recombination"
       ],
       "rarity": "Unseen",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [],
@@ -243,7 +247,11 @@
         "recontextualization"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [

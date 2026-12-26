@@ -28,7 +28,10 @@ export function modulesFor(profile) {
   return ['common', ...new Set(modules)];
 }
 
-/** What a text-only evaluation leaves out for the chosen formats. */
-export const partsNotInText = (profile) => profiles.formats
-  .filter(({ id, not_in_text: missing }) => missing && (profile.formats ?? []).includes(id))
-  .map(({ id, not_in_text: missing }) => `${id}: only text was supplied, so ${missing} were not evaluated.`);
+/** What a text-only evaluation leaves out for the chosen formats, or for the suggested ones when none was chosen. */
+export function partsNotInText(profile, suggested) {
+  const isChosen = profile.formats.length > 0;
+  const formats = isChosen ? profile.formats : suggested?.formats ?? [];
+  return profiles.formats.filter(({ id, not_in_text: missing }) => missing && formats.includes(id))
+    .map(({ id, not_in_text: missing }) => `${id}${isChosen ? '' : ' (suggested by the evaluator)'}: only text was supplied, so ${missing} were not evaluated.`);
+}

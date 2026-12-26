@@ -27,7 +27,7 @@
       "required": ["search", "pool", "candidate_language", "candidate_published", "sources", "origins", "evaluator_links"],
       "properties": {
         "search": { "enum": ["none", "supplied_only", "web"] },
-        "origins": { "type": "integer", "minimum": 0 },
+        "origins": { "type": "integer", "minimum": 0, "description": "Independent origins among the sources that were read." },
         "sources": {
           "type": "array",
           "items": {
@@ -82,7 +82,17 @@
           "comparison": { "enum": ["found_earlier", "not_found", "not_searched", "insufficient_material", "order_unclear", "undetermined"] },
           "relations": { "$ref": "#/$defs/strings" },
           "rarity": { "enum": ["Unseen", "Unknown"] },
-          "wording_found_in": { "type": "array", "items": { "type": "string" }, "description": "Earlier sources that contain the unit's exact words, found by the engine." },
+          "wording_found_in": {
+            "type": "object",
+            "description": "Sources that contain the unit's exact words, found by the engine.",
+            "required": ["earlier", "later", "undated"],
+            "additionalProperties": false,
+            "properties": {
+              "earlier": { "$ref": "#/$defs/strings" },
+              "later": { "$ref": "#/$defs/strings" },
+              "undated": { "$ref": "#/$defs/strings" }
+            }
+          },
           "observed": {
             "type": "object",
             "required": ["earlier", "later", "undated"],

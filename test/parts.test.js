@@ -149,6 +149,18 @@ test('the Lite prompt offers the same settings as the rules', () => {
   for (const field of ['types', 'formats', 'focus']) assert.ok(lite.includes(profileOptions(field).join(', ')));
 });
 
+test('nobody can merge without the required checks, not even the founder', () => {
+  const sets = readdirSync(new URL('../.github/', import.meta.url)).filter((file) => file.startsWith('ruleset-')).map((file) => load(`.github/${file}`));
+  const having = (type) => sets.filter(({ rules }) => rules.some((rule) => rule.type === type));
+  // An exception applies to every rule of its set, so the checks need a set without one.
+  for (const type of ['required_status_checks', 'non_fast_forward', 'deletion']) {
+    assert.ok(having(type).some(({ bypass_actors: exceptions, enforcement }) => !exceptions.length && enforcement === 'active'), type);
+  }
+  assert.ok(having('pull_request').some(({ bypass_actors: exceptions }) => !exceptions.length), 'no direct pushes');
+  assert.ok(having('pull_request').some(({ rules }) => rules.some(({ parameters }) => parameters?.required_approving_review_count >= 1)));
+  assert.ok(sets.flatMap(({ bypass_actors: exceptions }) => exceptions).every(({ bypass_mode: mode }) => mode === 'pull_request'));
+});
+
 test('files to publish hold no personal data, keys, or other scripts', () => {
   assert.deepEqual(checkRepository().problems, []);
   const samples = ['\uD55C\uAE00', ['someone', 'example.com'].join('@'), ['C:', 'Users', 'someone'].join('\\'), `AKIA${'A'.repeat(16)}`];

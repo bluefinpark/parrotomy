@@ -20,7 +20,7 @@ When the user says "Parrotomy this" or asks what is new in a text, follow these 
   - Set `access` to `full`, `excerpt`, or `failed`. Keep failed pages in the list, with the reason in `access_note`.
   - Set `copy_of` when a page reposts, translates, or summarizes another source.
   - Set `scope.search` to `web`, and list every search in `scope.searches` with its `query`, `date`, and `tool`. Include searches that found nothing.
-  - Set `scope.pool` to what the material represents.
+  - Set `scope.pool` to what the material represents. `within_text` is only for a text that is not compared with anything else.
   - If you suggested the settings and the user accepted them, set `profile.chosen_by` to `recommended`.
 - Run `node bin/parrotomy.js check bundle.json` and fix what it reports.
 
@@ -36,6 +36,7 @@ When the user says "Parrotomy this" or asks what is new in a text, follow these 
 - Run `node bin/parrotomy.js check bundle.json reply.json`.
 - If a quote is not found, open the source again and correct the quote, or change your answer. Never invent a quote to pass the check, and never edit the source text to match.
 - UNKNOWN is a valid answer. Do not turn it into NO.
+- If an answer is withdrawn because the text shares its data with a source, check whether that is true for the whole text. If only a part is shared, copy that part into `quotes` of the link.
 
 ## 4. Report
 

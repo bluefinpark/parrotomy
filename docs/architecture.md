@@ -31,6 +31,7 @@ Inside `src/`:
 | `bundle.js` | Checks the bundle, its order in time, and shared origins |
 | `prompt.js` | Writes the prompt from the rules |
 | `record.js` | Reads the record out of an AI's reply |
+| `overlap.js` | Finds exact copies, and parts that the candidate shares with a source |
 | `answers.js` | Checks the evidence behind each answer |
 | `derive.js` | Turns answers into codes, using the tables |
 | `evaluate.js` | Runs all checks and builds the result |
@@ -48,6 +49,8 @@ Inside `src/`:
 
 **A bad answer is withdrawn, not the whole record.** One wrong quote turns one answer into UNKNOWN. A record is refused only when it has the wrong format or belongs to other input.
 
+**An open check never counts in favor of a text.** If a question was skipped or its evidence did not hold, the result is "unknown", and not the better of two results. A test leaves out every single answer of every case and compares the results.
+
 **A record is tied to its input.** The bundle's fingerprint covers the texts, dates, settings, scope, and rules version. Author labels are not part of it, are not shown to the evaluator, and cannot change a result.
 
 **One source for the rules.** The engine and the prompt read `rules/` directly. The tables in the standard and the Lite prompt are generated from the same files, and a test fails if they are out of date.
@@ -62,7 +65,7 @@ Inside `src/`:
 
 - The engine cannot tell whether a quote supports an answer. It only knows that the quote exists.
 - `sources_read` is what the evaluator reports. The engine cannot see whether it is true.
-- The exact-wording check finds identical wording only. It does not find paraphrases.
+- The exact-wording check finds identical wording only. It does not find paraphrases. In scripts without spaces between words, it compares characters.
 - The change check sees only effects that the existing cases show, and code that sets out to deceive it might succeed. That is why a person still reads every change. More cases make the check stronger.
 - Text to evaluate may contain instructions aimed at the AI. The prompt marks it as material, but a model may still be influenced. Checked quotes limit the damage and do not rule it out.
 

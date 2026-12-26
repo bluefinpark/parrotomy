@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.1.1",
-  "bundle": "reworded-claim@efe7bcbafafc",
+  "rules_version": "0.2.0",
+  "bundle": "reworded-claim@b7894fba4640",
   "settings": {
     "types": [
       "Informational"
@@ -194,7 +194,11 @@
         "reformulation"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [

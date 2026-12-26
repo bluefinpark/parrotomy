@@ -1,5 +1,5 @@
 {
-  "rules_version": "0.1.1",
+  "rules_version": "0.2.0",
   "answers": {
     "YES": "The evidence shows it.",
     "NO": "The material was checked and it is not there.",
@@ -10,6 +10,8 @@
     "earlier": "At least one exact quote from a source that is earlier than the candidate.",
     "unordered": "At least one exact quote from a later or undated source.",
     "candidate": "At least one exact quote from the candidate.",
+    "new": "At least one exact quote from the candidate that no earlier or undated source contains word for word.",
+    "independent": "At least one exact quote from the candidate that no earlier or undated source contains word for word, and that source_links does not trace to a source.",
     "source": "At least one exact quote from a source.",
     "any": "At least one exact quote from the candidate or a source."
   },
@@ -37,7 +39,7 @@
       "when": "unordered_sources",
       "yes_evidence": "unordered",
       "needs_full_read": ["NO"],
-      "allow_not_applicable": true
+      "allow_not_applicable": false
     },
     {
       "id": "same_wording",
@@ -64,7 +66,7 @@
       "group": "common",
       "ask": "Does this unit move an earlier idea into a setting, audience, or use that no supplied source has?",
       "guide": "Quote the part of the candidate that shows the new setting. Answer NOT_APPLICABLE when no earlier source has the idea.",
-      "yes_evidence": "candidate",
+      "yes_evidence": "new",
       "needs_full_read": ["YES"],
       "needs_earlier_source": true,
       "allow_not_applicable": true
@@ -74,7 +76,7 @@
       "group": "common",
       "ask": "Does this unit join elements in a relationship that no supplied source has?",
       "guide": "The elements may be common. Judge the relationship between them, such as a joke that links two subjects. Statements that only stand next to each other are not joined. When only the setting is new, answer YES to new_context and NO here.",
-      "yes_evidence": "candidate",
+      "yes_evidence": "new",
       "needs_full_read": ["YES"],
       "needs_earlier_source": true,
       "allow_not_applicable": true
@@ -95,7 +97,7 @@
       "group": "knowledge",
       "ask": "Does this unit extend an earlier conclusion to a materially different scope or condition?",
       "guide": "The text must deal with the new scope. Dropping a hedge such as \"often\", or generalizing without support, is not an extension. Answer NOT_APPLICABLE when no earlier source has the conclusion.",
-      "yes_evidence": "candidate",
+      "yes_evidence": "new",
       "needs_full_read": ["YES"],
       "needs_earlier_source": true,
       "allow_not_applicable": true
@@ -104,8 +106,8 @@
       "id": "new_independent_data",
       "group": "knowledge",
       "ask": "Does the candidate report data for this claim that was collected independently of every supplied source?",
-      "guide": "A new sample, a replication, or first-hand observation counts. Citing the same study again does not.",
-      "yes_evidence": "candidate",
+      "guide": "A new sample, a replication, or first-hand observation counts. Citing the same study again does not. Quote the passage that reports the new data, not the claim.",
+      "yes_evidence": "independent",
       "needs_full_read": ["YES"],
       "needs_earlier_source": true,
       "allow_not_applicable": true
@@ -115,7 +117,7 @@
       "group": "knowledge",
       "ask": "Does the candidate newly analyze or check data that already existed?",
       "guide": "Restating a published result is NO. Recalculating it, or testing it another way, is YES.",
-      "yes_evidence": "candidate",
+      "yes_evidence": "new",
       "needs_full_read": ["YES"],
       "needs_earlier_source": true,
       "allow_not_applicable": true
@@ -125,7 +127,7 @@
       "group": "knowledge",
       "ask": "Does the candidate draw a meaningful comparison or relationship between sources that none of them draws?",
       "guide": "Listing sources side by side is NO.",
-      "yes_evidence": "candidate",
+      "yes_evidence": "new",
       "needs_full_read": ["YES"],
       "needs_earlier_source": true,
       "allow_not_applicable": true
@@ -135,7 +137,7 @@
       "group": "knowledge",
       "ask": "Does the candidate offer an interpretation, hypothesis, or prediction that no supplied source has and that others could examine?",
       "guide": "A bare opinion with no reasoning is NO. A hypothesis that is clearly labeled as one can be YES even when it is not yet proven.",
-      "yes_evidence": "candidate",
+      "yes_evidence": "new",
       "needs_full_read": ["YES"],
       "needs_earlier_source": true,
       "allow_not_applicable": true
@@ -160,7 +162,7 @@
       "id": "evidence_contradicts_claim",
       "group": "knowledge",
       "ask": "Does any evidence in the material contradict this claim?",
-      "guide": "Look for it actively, and quote it even when other evidence supports the claim. Evidence contradicts a claim when both cannot be true as worded. If it only raises doubt, answer NO and say so in the reason.",
+      "guide": "Look for it actively, and quote it even when other evidence supports the claim. Evidence contradicts a claim when both cannot be true as worded. If it only raises doubt, answer NO and say so in the reason. Answer NOT_APPLICABLE only for an opinion or a clearly labeled hypothesis.",
       "yes_evidence": "any",
       "needs_full_read": ["NO"],
       "allow_not_applicable": true

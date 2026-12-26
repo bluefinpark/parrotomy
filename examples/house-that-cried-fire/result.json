@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.1.1",
-  "bundle": "house-that-cried-fire@bfba9b03d7d2",
+  "rules_version": "0.2.0",
+  "bundle": "house-that-cried-fire@72566008c25e",
   "settings": {
     "types": [
       "Humor",
@@ -114,7 +114,11 @@
         "recombination"
       ],
       "rarity": "Unseen",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [],
@@ -235,7 +239,11 @@
         "recontextualization"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [
@@ -335,7 +343,11 @@
         "original_creation_candidate"
       ],
       "rarity": "Unseen",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [],

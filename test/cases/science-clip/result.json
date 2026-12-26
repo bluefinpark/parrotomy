@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.1.1",
-  "bundle": "science-clip@e854474037df",
+  "rules_version": "0.2.0",
+  "bundle": "science-clip@0ecd709eecaa",
   "settings": {
     "types": [
       "Educational",
@@ -215,7 +215,11 @@
         "reformulation"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [
@@ -409,7 +413,11 @@
         "reformulation"
       ],
       "rarity": "Unknown",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [
@@ -519,7 +527,11 @@
         "recombination"
       ],
       "rarity": "Unseen",
-      "wording_found_in": [],
+      "wording_found_in": {
+        "earlier": [],
+        "later": [],
+        "undated": []
+      },
       "observed": {
         "earlier": {
           "sources": [],

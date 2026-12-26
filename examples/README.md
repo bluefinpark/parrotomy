@@ -14,6 +14,8 @@ The reference answers in `judgment.json` were drafted by an AI while the project
 
 A case is **cross-checked** when, for every key question, at least 3 AI models from at least 2 makers gave the reference answer without seeing it, and fewer than a third contradict it. It is **disputed** when a third or more contradict any answer, and **proposed** until then. Models can share a mistake, so cross-checked does not mean certain.
 
+The key questions are `same_idea` for every unit, and `evidence_supports_claim` for every main factual claim. The other answers, such as whether data is independent, are not cross-checked.
+
 <!-- /generated -->
 
 Each folder contains the source texts, `case.json` (origin and terms of use), `bundle.json` (the input), `judgment.json` (the reference answers), and `reviews/` (the answers of other models), if there are any. `result.json`, `report.md`, and `review-sheet.md` are generated.

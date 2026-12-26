@@ -5,7 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
-  RULES_VERSION, buildPrompt, checkBundle, compareRecords, evaluate, lockUnits, profileOptions, readRecord, renderReport, scoreResults,
+  RULES_VERSION, buildPrompt, checkBundle, compareRecords, evaluate, lockUnits, profileOptions, readRecord, renderReport, scoreByEvaluator,
 } from '../src/index.js';
 import { caseNames, loadCase } from '../scripts/case-files.js';
 
@@ -25,7 +25,8 @@ Usage
   parrotomy compare LOCKED_BUNDLE REPLY_A REPLY_B [-o FILE]
       Compare two AIs unit by unit.
   parrotomy score CASES_DIR REPLIES_DIR [-o FILE]
-      Score one AI against reference cases. Replies are named CASE.json or CASE.txt.
+      Score replies against reference cases, separately for each AI and setup.
+      Replies are named CASE.json or CASE.txt.
 
 Sources for "bundle" (each can be repeated)
   --earlier FILE         Material that you know is earlier than the text
@@ -190,22 +191,26 @@ const commands = {
       }
       const cases = caseNames(casesDir);
       if (!cases.length) throw new UsageError(`No cases found in ${casesDir}.`);
-      const groups = { 'cross-checked': [], proposed: [], disputed: [] };
+      const items = [];
       const checkedBy = new Set();
       for (const name of cases) {
-        const { bundle, reference, review } = await loadCase(casesDir, name);
+        const { bundle, about, reference, review: { status, models } } = await loadCase(casesDir, name);
         const reply = ['.json', '.txt'].map((extension) => join(repliesDir, name + extension)).find(existsSync);
-        if (review.status === 'cross-checked') for (const { model } of review.models) checkedBy.add(model);
-        groups[review.status].push({ name, reference, result: reply ? await evaluateFiles(lockUnits(bundle, reference), reply) : null });
+        const confirming = models.map(({ model }) => model);
+        if (status === 'cross-checked') for (const model of confirming) checkedBy.add(model);
+        items.push({
+          name, status, reference, result: reply ? await evaluateFiles(lockUnits(bundle, reference), reply) : null,
+          prepared_by: [about?.answers_by, ...confirming].filter(Boolean),
+        });
       }
+      if (items.every(({ result }) => !result)) throw new UsageError(`No replies found in ${repliesDir}. Name each one after its case: CASE.json or CASE.txt.`);
       write(options.output, toJson({
         status: 'Unverified',
-        why: 'This is one local run. It is not a published result. Answers of proposed cases are not confirmed, and answers of cross-checked cases were confirmed by AI models. Do not use cases that the tested model helped to confirm as evidence of its quality.',
+        why: 'This is one local run. It is not a published result. Answers of proposed cases are not confirmed, and answers of cross-checked cases were confirmed by AI models. Replies are grouped by what they say about their evaluator, which nobody checked. Cases that an evaluator helped to prepare are no evidence of its quality.',
         rules_version: RULES_VERSION,
-        cross_checked_cases: scoreResults(groups['cross-checked']),
         cross_checked_by: [...checkedBy].sort(),
-        proposed_cases: scoreResults(groups.proposed),
-        disputed_cases_left_out: groups.disputed.map(({ name }) => name),
+        disputed_cases_left_out: items.filter(({ status }) => status === 'disputed').map(({ name }) => name),
+        evaluators: scoreByEvaluator(items.filter(({ status }) => status !== 'disputed')),
       }));
     },
   },

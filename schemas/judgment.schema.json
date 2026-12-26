@@ -44,6 +44,7 @@
           "source": { "type": "string" },
           "copy_of": { "type": "string" },
           "kind": { "enum": ["repost", "translation", "summary", "same_data"] },
+          "quotes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "For a link with the candidate: the exact parts of the candidate that it is about. Without quotes, it is about the whole candidate." },
           "reason": { "type": "string", "minLength": 1 }
         }
       }

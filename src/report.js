@@ -31,6 +31,11 @@ const WEAK_SUPPORT = {
   Contradicted: 'Evidence in the material contradicts it.',
   Unknown: 'Its factual support could not be determined.',
 };
+// A supported claim can still be open, when one of these checks was not settled.
+const OPEN_CHECKS = {
+  evidence_contradicts_claim: 'It could not be determined whether other evidence contradicts it.',
+  claim_exceeds_evidence: 'It could not be determined whether it goes further than its evidence.',
+};
 const SEARCH = {
   none: 'No comparison material was supplied and no web search was run.',
   supplied_only: 'Only the supplied sources were compared. No web search was run.',
@@ -44,6 +49,15 @@ const POOL = {
 };
 
 const readEarlier = (scope) => scope.sources.filter(({ read, order }) => read && order === 'earlier').length;
+
+/** What limits the support for a claim, with the evaluator's reason. Null when it is supported. */
+function weakness({ codes, answers: given }) {
+  if (!WEAK_SUPPORT[codes.support]) return null;
+  const open = codes.support === 'Unknown' && given.evidence_supports_claim.answer === 'YES'
+    && Object.keys(OPEN_CHECKS).find((question) => given[question].answer !== 'NO');
+  const [sentence, question] = open ? [OPEN_CHECKS[open], open] : [WEAK_SUPPORT[codes.support], 'evidence_supports_claim'];
+  return `${sentence} ${inline(given[question].reason)}`.trim();
+}
 
 /** False when it could not be established whether the unit existed before. */
 const isCompared = ({ comparison }) => ['found_earlier', 'not_found'].includes(comparison);
@@ -113,12 +127,12 @@ function novel(units) {
     const parts = additions(unit);
     const what = unit.added.map(({ type, what: text }) => `Added ${type}: ${inline(text)}`);
     if (!parts.length && !what.length) return [];
-    const support = unit.role !== 'method' && unit.codes && WEAK_SUPPORT[unit.codes.support];
+    const limit = unit.role !== 'method' && unit.codes && weakness(unit);
     return [[heading(unit), bullets([
       ...parts,
       ...what,
       !isCompared(unit) && '**But:** It is unclear whether this existed before. See the next section.',
-      support && `**But:** ${support} ${inline(unit.answers.evidence_supports_claim.reason)}`,
+      limit && `**But:** ${limit}`,
     ])].join('\n\n')];
   });
   return lines.length ? lines : 'Nothing new was confirmed in the compared material.';
@@ -133,10 +147,12 @@ function undetermined(result) {
     if (!isCompared(unit)) {
       const undated = unit.observed.undated.sources;
       const wording = unit.wording_found_in;
-      const why = wording.length
-        ? `Its exact words appear in ${names(wording)}, which ${wording.length === 1 ? 'is' : 'are'} earlier, but the evaluator did not confirm that the idea is the same.`
+      const why = wording.earlier.length
+        ? `Its exact words appear in ${names(wording.earlier)}, which ${wording.earlier.length === 1 ? 'is' : 'are'} earlier, but the evaluator did not confirm that the idea is the same.`
         : undated.length
         ? `${names(undated)} ${undated.length === 1 ? 'has' : 'have'} the same idea but no usable date, so it is unclear which came first.`
+        : wording.undated.length
+        ? `Its exact words appear in ${names(wording.undated)}, which ${wording.undated.length === 1 ? 'has' : 'have'} no usable date, so it is unclear which came first.`
         : UNDETERMINED[comparison] ?? inline(answers.same_idea.reason);
       lines.push(`${unit.id}: whether it existed before. ${why}`);
     }
@@ -196,6 +212,7 @@ function repetition({ summary, observations }) {
 function method(result) {
   const { scope, settings, evaluator, issues, summary } = result;
   const read = scope.sources.filter((source) => source.read).length;
+  const failed = scope.sources.filter(({ access }) => access === 'failed').length;
   const chosen = ['types', 'formats', 'focus'].flatMap((field) => settings[field]);
   const suggested = settings.suggested && ['types', 'formats', 'focus'].flatMap((field) => settings.suggested[field]);
   const chosenBy = { user: 'chosen by the user', recommended: 'suggested by an AI and accepted by the user', automatic: 'automatic' }[settings.chosen_by];
@@ -204,7 +221,7 @@ function method(result) {
   return bullets([
     `Search: ${SEARCH[scope.search]}${scope.sources.length ? ` ${POOL[scope.pool]}` : ''}`,
     ...(scope.searches ?? []).map(({ query, date, tool, failure }) => `Searched ${quoted(query)}${tool ? ` with ${inline(tool)}` : ''}${date ? ` on ${date}` : ''}.${failure ? ` Failed: ${inline(failure)}` : ''}`),
-    `Sources: ${scope.sources.length} supplied, ${read} reported as read, ${plural(scope.origins, 'independent origin')}.`,
+    `Sources: ${scope.sources.length} supplied, ${failed ? `${failed} could not be opened, ` : ''}${read} reported as read, ${plural(scope.origins, 'independent origin')} among those read.`,
     `Date of this text: ${scope.candidate_published ?? 'unknown'}. Its language: ${scope.candidate_language}.`,
     `Settings: ${chosen.length ? names(chosen) : 'none selected'} (${chosenBy}).${suggested?.length ? ` The evaluator suggested ${names(suggested)}.` : ''}`,
     `Evaluator: ${inline(evaluator.name)} (${kind}${about ? `; ${about}` : ''}). Tools: ${evaluator.tools.length ? evaluator.tools.map(inline).join(', ') : 'none reported'}.`,
@@ -229,6 +246,18 @@ function answers(units, document) {
   ]);
 }
 
+/** How much of the material was really compared. */
+function compared({ sources }) {
+  const unopened = sources.filter(({ access }) => access === 'failed').map(({ id }) => id);
+  const unread = sources.filter(({ access, read }) => access !== 'failed' && !read).map(({ id }) => id);
+  const missing = unopened.length + unread.length;
+  return [
+    `${missing ? `${sources.length - missing} of ` : ''}${plural(sources.length, 'source')}.`,
+    unopened.length && `${names(unopened)} could not be opened.`,
+    unread.length && `${names(unread)} ${unread.length === 1 ? 'was' : 'were'} not read.`,
+  ].filter(Boolean).join(' ');
+}
+
 /** Returns the report as Markdown. */
 export function renderReport(result, { title } = {}) {
   const { units, scope, summary, issues } = result;
@@ -238,14 +267,15 @@ export function renderReport(result, { title } = {}) {
     return details ? `${id} (${details})` : id;
   };
   const { found_earlier: found, not_found: notFound, undetermined: open, total } = summary.units;
-  const verified = summary.claims?.verified_contribution;
+  const { verified_contribution: verified, supported_new_conclusions: conclusions } = summary.claims ?? {};
   return `${[
     `# Parrotomy report${title ? `: ${inline(title)}` : ''}`,
     bullets([
       `**Already existed:** ${found} of ${plural(total, 'unit')} had an earlier match in the compared material.`,
       `**No earlier match:** ${notFound} of ${total}.${open ? ` **Undetermined:** ${open} of ${total}.` : ''}`,
-      verified && `**Factual claims that are new and supported:** ${verified.count} of ${plural(verified.of, 'main claim')}.`,
-      `**Compared with:** ${plural(scope.sources.length, 'source')}. ${scope.search === 'web' ? 'They came from a recorded web search.' : 'No web search was run.'}`,
+      verified && `**Verified contribution:** ${verified.count} of ${plural(verified.of, 'main claim')}. That means a new conclusion, new evidence, or new analysis, with enough support.`,
+      verified && `**Supported new conclusions:** ${conclusions} of ${plural(verified.of, 'main claim')}.`,
+      `**Compared with:** ${compared(scope)} ${scope.search === 'web' ? 'They came from a recorded web search.' : 'No web search was run.'}`,
     ]),
     units.length ? section('What already existed', existing(units, scope, titleOf)) : 'No unit in the record could be found in the text, so there is nothing to report.',
     units.length && section('How common it is', frequency(units, scope)),

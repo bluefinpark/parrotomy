@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/judgment",
-  "rules_version": "0.1.1",
-  "bundle": "early-to-rise@918ede0892c2",
+  "rules_version": "0.2.0",
+  "bundle": "early-to-rise@c7b0729a9418",
   "evaluator": {
     "kind": "reference",
     "name": "Parrotomy example answers",

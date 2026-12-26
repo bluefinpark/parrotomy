@@ -8,9 +8,10 @@ import {
   CANDIDATE, RULES_VERSION, bundleReference, checkBundle, describeSources, findOrigins, questionsFor,
 } from './bundle.js';
 import { codeFor, isUndetermined, isVerifiedContribution, relationsFor } from './derive.js';
+import { findOverlaps, resolveLink } from './overlap.js';
 import { modulesFor, normalizeProfile, partsNotInText, unknownOptions } from './profile.js';
 import { validateSchema } from './schema.js';
-import { containsWording, findQuote, fold, isQuoteLongEnough, measure } from './text.js';
+import { findQuote, fold, measure } from './text.js';
 
 const QUESTION_IDS = new Set(questions.questions.map(({ id }) => id));
 const UNIT_FIELDS = ['kind', 'lens', 'role', 'statement', 'quotes'];
@@ -115,7 +116,7 @@ function joinAnswers(all, unitId, question, context) {
 }
 
 /** Withdraws answers that the supplied texts themselves call into question. */
-function crossCheck(unit, wordingFoundIn, context) {
+function crossCheck(unit, wording, context) {
   const { described, report } = context;
   const withdraw = (question, code, message) => {
     // An unclear order is a limit of the material, not a mistake in the record.
@@ -123,14 +124,19 @@ function crossCheck(unit, wordingFoundIn, context) {
     unit.answers[question] = { ...unit.answers[question], answer: 'UNKNOWN', withdrawn: code };
   };
   for (const question of ['same_idea', 'same_wording']) {
-    if (unit.answers[question].answer === 'NO' && wordingFoundIn.length) {
-      withdraw(question, 'WORDING_FOUND', `The unit's exact words appear in earlier material: ${wordingFoundIn.join(', ')}.`);
+    if (unit.answers[question].answer === 'NO' && wording.earlier.length) {
+      withdraw(question, 'WORDING_FOUND', `The unit's exact words appear in earlier material: ${wording.earlier.join(', ')}.`);
     }
   }
+  const other = unit.answers.later_or_undated_match;
   if (unit.answers.same_idea.answer === 'NO' && described.undated.length) {
-    const other = unit.answers.later_or_undated_match;
     const matchesUndated = other.answer === 'YES' && other.evidence.some(({ order }) => order === 'undated');
-    if (matchesUndated || other.answer === 'UNKNOWN') withdraw('same_idea', 'ORDER_UNCLEAR');
+    if (wording.undated.length || matchesUndated || other.answer === 'UNKNOWN') withdraw('same_idea', 'ORDER_UNCLEAR');
+  }
+  // This comes last: a missed copy in later material is a mistake, but it leaves the order as clear as it was.
+  const missed = [...wording.later, ...wording.undated];
+  if (other?.answer === 'NO' && missed.length) {
+    withdraw('later_or_undated_match', 'WORDING_FOUND', `The unit's exact words appear in later or undated material: ${missed.join(', ')}.`);
   }
 }
 
@@ -145,10 +151,11 @@ function comparisonStatus({ answer, withdrawn }, bundle, described) {
 }
 
 /** Counts what was seen. It never turns a count into a claim about the wider world. */
-function observe(unit, wordingFoundIn, context) {
+function observe(unit, wording, context) {
   const { sources, origins } = context;
-  const quoted = (question, order) => (unit.answers[question]?.answer === 'YES' ? unit.answers[question].evidence : [])
-    .filter((item) => item.order === order).map(({ source }) => source);
+  const seen = (question, order) => (unit.answers[question]?.answer === 'YES'
+    ? [...unit.answers[question].evidence.filter((item) => item.order === order).map(({ source }) => source), ...wording[order]]
+    : []);
   const summarize = (ids) => {
     const found = context.sourceOrder.filter((id) => ids.includes(id)).map((id) => sources.get(id));
     const dates = found.map(({ published }) => published).filter(Boolean).sort();
@@ -162,12 +169,26 @@ function observe(unit, wordingFoundIn, context) {
       platforms: distinct(found.map(({ platform }) => platform).filter(Boolean)).sort(),
     };
   };
-  const earlier = unit.answers.same_idea.answer === 'YES' ? [...quoted('same_idea', 'earlier'), ...wordingFoundIn] : [];
   return {
-    earlier: summarize(earlier),
-    later: summarize(quoted('later_or_undated_match', 'later')),
-    undated: summarize(quoted('later_or_undated_match', 'undated')),
+    earlier: summarize(seen('same_idea', 'earlier')),
+    later: summarize(seen('later_or_undated_match', 'later')),
+    undated: summarize(seen('later_or_undated_match', 'undated')),
   };
+}
+
+/** False when the passage is not in the candidate, or when it is known to come from elsewhere. */
+function isAdded({ type, quote }, where, { bundle, overlaps, report }) {
+  const drop = (code, message) => {
+    report({ code, where, effect: 'entry dropped', message });
+    return false;
+  };
+  const [span] = findQuote(bundle.candidate.text, quote);
+  if (!span) return drop('QUOTE_NOT_FOUND', `The quote "${quote}" does not appear in the candidate.`);
+  const copied = overlaps.copiedFrom({ quote });
+  if (copied.length) return drop('NOT_NEW', `The quote "${quote}" also appears in ${copied.join(', ')}.`);
+  const taken = type === 'data' ? overlaps.takenFrom(span) : [];
+  if (taken.length) return drop('SHARED_DATA', `The links say that the candidate shares the data in "${quote}" with ${taken.join(', ')}.`);
+  return true;
 }
 
 function rarityOf(status, bundle) {
@@ -175,14 +196,16 @@ function rarityOf(status, bundle) {
   return status === 'not_found' && complete ? 'Unseen' : 'Unknown';
 }
 
-function supportOf(unit, origins) {
+function supportOf(unit, { origins, overlaps }) {
   const { answer, evidence } = unit.answers.evidence_supports_claim;
   if (answer !== 'YES') return { basis: null, origins: 0 };
   const fromCandidate = evidence.some(({ source }) => source === CANDIDATE);
   const fromSources = evidence.some(({ source }) => source !== CANDIDATE);
+  // A passage of the candidate that was taken from a source has the origin of that source.
+  const originOf = (item) => origins.get((item.source === CANDIDATE && overlaps.takenFrom(item)[0]) || item.source);
   return {
     basis: fromCandidate && fromSources ? 'candidate_and_sources' : fromCandidate ? 'candidate_only' : 'sources_only',
-    origins: distinct(evidence.map(({ source }) => origins.get(source))).length,
+    origins: distinct(evidence.map(originOf)).length,
   };
 }
 
@@ -239,9 +262,12 @@ export async function evaluate(bundle, judgment) {
     if (!known) report({ code: 'UNKNOWN_SOURCE', where: 'source_links', effect: 'link dropped', message: `"${link.source}" or "${link.copy_of}" is not in the bundle.` });
     return known;
   });
-  const origins = findOrigins(bundle, links);
+  const resolvedLinks = links.map((link) => resolveLink(link, bundle, report));
+  // A candidate that shares only a part with a source still has an origin of its own.
+  const origins = findOrigins(bundle, resolvedLinks.filter(({ parts }) => !parts));
+  const overlaps = findOverlaps(bundle, resolvedLinks, described);
   const sourceOrder = [CANDIDATE, ...sources.keys()];
-  const context = { bundle, sources, described, read, origins, sourceOrder, report };
+  const context = { bundle, sources, described, read, origins, overlaps, sourceOrder, report };
 
   const answerAll = (asked, answers, prefix) => {
     for (const id of Object.keys(answers ?? {}).sort()) {
@@ -280,29 +306,23 @@ export async function evaluate(bundle, judgment) {
         question.id, joinAnswers(answered.map((set) => set[question.id]), main.id, question, context),
       ])),
     };
-    const wordingFoundIn = described.earlier
-      .filter((source) => unit.locations.some(({ quote }) => (
-        isQuoteLongEnough(quote, bundle.candidate.text, bundle.candidate.language) && containsWording(source.text, quote))))
-      .map(({ id }) => id);
-    crossCheck(unit, wordingFoundIn, context);
+    const wording = overlaps.wordingOf(unit.locations);
+    crossCheck(unit, wording, context);
 
     const answers = Object.fromEntries(Object.entries(unit.answers).map(([id, { answer }]) => [id, answer]));
     const status = comparisonStatus(unit.answers.same_idea, bundle, described);
     const isClaim = main.lens === 'knowledge' && modules.includes('knowledge');
-    const added = group.flatMap((member) => member.added ?? []).filter(({ quote }) => {
-      const found = findQuote(bundle.candidate.text, quote).length > 0;
-      if (!found) report({ code: 'QUOTE_NOT_FOUND', where: `${unit.id}.added`, effect: 'entry dropped', message: `The quote "${quote}" does not appear in the candidate.` });
-      return found;
-    });
+    const added = group.flatMap((member) => member.added ?? [])
+      .filter((entry) => isAdded(entry, `${unit.id}.added`, context));
     return {
       ...unit,
       comparison: status,
       relations: relationsFor(answers),
       rarity: rarityOf(status, bundle),
-      wording_found_in: wordingFoundIn,
-      observed: observe(unit, wordingFoundIn, context),
+      wording_found_in: wording,
+      observed: observe(unit, wording, context),
       codes: isClaim ? Object.fromEntries(['novelty', 'evidence', 'analysis', 'support'].map((table) => [table, codeFor(table, answers)])) : null,
-      support: isClaim ? supportOf(unit, origins) : null,
+      support: isClaim ? supportOf(unit, context) : null,
       added,
     };
   }).sort((a, b) => a.locations[0].start - b.locations[0].start || byId(a, b));
@@ -347,7 +367,7 @@ export async function evaluate(bundle, judgment) {
         read: read.has(source.id),
         origin: origins.get(source.id),
       })),
-      origins: distinct(bundle.sources.map(({ id }) => origins.get(id))).length,
+      origins: distinct([...read].map((id) => origins.get(id))).length,
       evaluator_links: links,
     },
     evaluator: { version: null, tools: [], date: null, conditions: null, ...judgment.evaluator, benchmark_status: 'Unverified' },
@@ -367,7 +387,7 @@ export async function evaluate(bundle, judgment) {
       length: measure(bundle.candidate.text, bundle.candidate.language),
       repeated_passages: units.reduce((sum, { locations }) => sum + locations.length - 1, 0),
     },
-    not_assessed: distinct([...partsNotInText(profile), ...(judgment.not_assessed ?? [])]),
+    not_assessed: distinct([...partsNotInText(profile, suggested), ...(judgment.not_assessed ?? [])]),
     issues,
   };
   return { ok: true, result };

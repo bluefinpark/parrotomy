@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/judgment",
-  "rules_version": "0.1.1",
-  "bundle": "house-that-cried-fire@bfba9b03d7d2",
+  "rules_version": "0.2.0",
+  "bundle": "house-that-cried-fire@72566008c25e",
   "evaluator": {
     "kind": "reference",
     "name": "Parrotomy example answers",
