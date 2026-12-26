@@ -114,6 +114,7 @@ The [roadmap](docs/roadmap.md) lists what works and what does not exist yet.
 - [Instructions for AI agents](prompts/agent.md)
 - [Architecture](docs/architecture.md) and [benchmark rules](docs/benchmark.md)
 - [Governance](GOVERNANCE.md): what counts as checked, and who decides
+- [Security](SECURITY.md): how to report a security problem privately
 
 ## Take part
 
