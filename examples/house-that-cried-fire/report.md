@@ -25,7 +25,7 @@ These are counts from the compared material only. Frequency in the wider world i
 **U2. The liar is a house that raises false alarms because it is lonely.**
 
 - No compared source has this idea.
-- It joins elements in a new way. It joins false alarms with loneliness, so the reader can feel for the liar.
+- It joins elements in a new way. It joins the false alarms of the fable with loneliness, so the reader can feel for the liar.
 - Added creation: A liar with a reason that is easy to understand.
 
 **U1. Someone raises false alarms for fun, and nobody comes when the danger is real.**
@@ -36,6 +36,7 @@ These are counts from the compared material only. Frequency in the wider world i
 **U3. The liar admits the lies to a neighbor and asks for help anyway.**
 
 - No compared source has this idea.
+- It joins elements in a new way. The shepherd also calls for help when the danger is real. Here the call is joined to a confession.
 - Added creation: It turns a warning about liars into a question: would you still come?
 
 ## What could not be determined
@@ -52,11 +53,11 @@ These are counts from the compared material only. Frequency in the wider world i
 - Sources: 1 supplied, 1 reported as read, 1 independent origin among those read.
 - Date of this text: 2025-05-11. Its language: en.
 - Settings: Humor, Fiction, Originality, and Creative Contribution (chosen by the user).
-- Evaluator: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
+- Evaluator, as named in the record: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
 - Problems found in the record: none.
-- Rules 0.2.0. Input house-that-cried-fire@72566008c25e. 3 units compared.
+- Rules 0.3.0. Input house-that-cried-fire@6eb7bbae6b9b. 3 units compared.
 
 ## Sources
 
@@ -72,7 +73,7 @@ These are counts from the compared material only. Frequency in the wider world i
 | U2 | same_wording | NO | No sentence is shared. |
 | U2 | same_structure | NO | The fable gives the boy no reason of this kind. |
 | U2 | new_context | NOT_APPLICABLE | No earlier source has this character. |
-| U2 | new_combination | YES | It joins false alarms with loneliness, so the reader can feel for the liar. |
+| U2 | new_combination | YES | It joins the false alarms of the fable with loneliness, so the reader can feel for the liar. |
 | U1 | same_idea | YES | It is the plot of the fable. |
 | U1 | same_wording | NO | No sentence is shared. |
 | U1 | same_structure | YES | Both go from repeated false alarms to a real danger that is ignored. |
@@ -82,4 +83,4 @@ These are counts from the compared material only. Frequency in the wider world i
 | U3 | same_wording | NO | No sentence is shared. |
 | U3 | same_structure | NO | The fable has no such turn after the ignored alarm. |
 | U3 | new_context | NOT_APPLICABLE | No earlier source has this ending. |
-| U3 | new_combination | NO | It is a new event, not a new link between known ones. |
+| U3 | new_combination | YES | The shepherd also calls for help when the danger is real. Here the call is joined to a confession. |

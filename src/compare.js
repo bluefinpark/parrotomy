@@ -87,29 +87,40 @@ export function scoreResults(pairs) {
   return score;
 }
 
-/** What a reply says about its evaluator. Performance belongs to this combination, and not to a name alone. */
-const setupOf = ({ kind, name, version, tools, conditions }) => ({ kind, name, version, tools: [...tools].sort(), conditions });
+/** One spelling for the model that a reply names: "Claude" with version "Opus 5.6" is "claude-opus-5-6". */
+function modelInReply({ name, version }) {
+  const [given, detail] = [modelId(name), modelId(version ?? '')];
+  if (!detail || `-${given}`.endsWith(`-${detail}`)) return given;
+  return `${detail}-`.startsWith(`${given}-`) ? detail : [given, detail].filter(Boolean).join('-');
+}
 
-/** Names vary: "Claude" with version "Opus 5.6" is the same model as "Claude Opus 5.6". */
-const isModel = ({ name, version }, model) => [name, version, `${name} ${version}`]
+/**
+ * What a reply says about its evaluator, as far as replies of one run agree on it.
+ * Models use the conditions for remarks on the single task, so these are left out.
+ */
+const reportedBy = (evaluator) => ({ kind: evaluator.kind, model: modelInReply(evaluator), tools: [...evaluator.tools].sort() });
+
+/** Names vary, so each part and both together are compared. */
+const isModel = ({ name, version }, model) => [name, version, [name, version].filter(Boolean).join(' ')]
   .some((given) => given && modelId(given) !== '' && modelId(given) === modelId(model));
 
 /**
- * Scores every evaluator on its own. Each case is { name, status, reference, result, prepared_by }.
+ * Scores the replies of one evaluator. Each case is { name, status, reference, result, prepared_by }.
+ * The person who ran the evaluator gives its name and setup, because a model often states its own
+ * name wrongly. Replies that contradict each other about their evaluator are still never added up.
+ *
  * prepared_by names the models that wrote or confirmed the reference answers. An evaluator
  * among them has an advantage on that case, so the case is scored apart from the others.
  */
-export function scoreByEvaluator(cases) {
-  const setups = new Map(cases.filter(({ result }) => result)
-    .map(({ result }) => setupOf(result.evaluator))
-    .map((setup) => [JSON.stringify(setup), setup]));
-  return [...setups].sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, evaluator]) => {
-    const isOwn = ({ result }) => result && JSON.stringify(setupOf(result.evaluator)) === key;
-    const pairs = cases.map((item) => ({ ...item, result: isOwn(item) ? item.result : null }));
-    const tookPart = ({ prepared_by: models }) => models.some((model) => isModel(evaluator, model));
+export function scoreByEvaluator(cases, { name, setup = null }) {
+  const groups = Map.groupBy(cases.filter(({ result }) => result), ({ result }) => JSON.stringify(reportedBy(result.evaluator)));
+  return [...groups].sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, own]) => {
+    const names = [{ name }, ...own.map(({ result }) => result.evaluator)];
+    const pairs = cases.map((item) => ({ ...item, result: own.includes(item) ? item.result : null }));
+    const tookPart = ({ prepared_by: models }) => models.some((model) => names.some((given) => isModel(given, model)));
     const score = (status) => scoreResults(pairs.filter((item) => item.status === status && !tookPart(item)));
     return {
-      evaluator,
+      evaluator: { name, setup, as_reported: JSON.parse(key) },
       cross_checked_cases: score('cross-checked'),
       proposed_cases: score('proposed'),
       cases_it_helped_to_prepare: { names: pairs.filter(tookPart).map(({ name }) => name), ...scoreResults(pairs.filter(tookPart)) },

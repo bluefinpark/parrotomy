@@ -4,7 +4,7 @@ This document defines how Parrotomy evaluates a text. The tables come from the f
 
 <!-- generated:version -->
 
-Rules version: **0.2.0**
+Rules version: **0.3.0**
 
 <!-- /generated -->
 
@@ -127,13 +127,13 @@ Asked for every unit, in every genre.
 
 **`new_context`** Does this unit move an earlier idea into a setting, audience, or use that no supplied source has?
 
-- Quote the part of the candidate that shows the new setting. Answer NOT_APPLICABLE when no earlier source has the idea.
+- The idea itself has to serve a new setting, audience, or use. Telling a general idea in current words, or mentioning current things next to it, is NO. Quote the part of the candidate that shows the new setting. Answer NOT_APPLICABLE when no earlier source has the idea.
 - YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
-**`new_combination`** Does this unit join elements in a relationship that no supplied source has?
+**`new_combination`** Does this unit take an element of an earlier source and join it to something else in a way that no supplied source does?
 
-- The elements may be common. Judge the relationship between them, such as a joke that links two subjects. Statements that only stand next to each other are not joined. When only the setting is new, answer YES to new_context and NO here.
+- An element can be an idea, a character, an event, or a mechanism. Name the element and its source in the reason. The unit itself has to make the connection, such as a joke that links two subjects. Things that only follow each other, or that are only counted or compared, are not joined. A new point is not a combination just because no source has it. When only the setting is new, answer YES to new_context and NO here.
 - YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
@@ -156,7 +156,7 @@ Asked only for units whose lens is "knowledge".
 
 **`new_independent_data`** Does the candidate report data for this claim that was collected independently of every supplied source?
 
-- A new sample, a replication, or first-hand observation counts. Citing the same study again does not. Quote the passage that reports the new data, not the claim.
+- A new sample, a replication, or first-hand observation counts when the text says what was observed, such as a count, a measurement, or a particular event. A general remark about people or cases is NO. So is citing the same study again. Quote the passage that reports the new data, not the claim.
 - YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word, and that source_links does not trace to a source.
 - YES needs every readable source to be read, and at least one earlier source.
 
@@ -174,7 +174,7 @@ Asked only for units whose lens is "knowledge".
 
 **`new_interpretation`** Does the candidate offer an interpretation, hypothesis, or prediction that no supplied source has and that others could examine?
 
-- A bare opinion with no reasoning is NO. A hypothesis that is clearly labeled as one can be YES even when it is not yet proven.
+- A bare opinion with no reasoning is NO. A conclusion that the text draws from what it observed can be YES even when it goes too far, because other questions judge whether it holds. A hypothesis that is clearly labeled as one can be YES even when it is not yet proven.
 - YES needs: At least one exact quote from the candidate that no earlier or undated source contains word for word.
 - YES needs every readable source to be read, and at least one earlier source.
 
@@ -243,7 +243,7 @@ Several relations can hold at the same time.
 | Translation | Same idea carried over from another language without cultural rework. | `same_idea` is YES and `same_wording` is NOT_APPLICABLE and `new_adaptation` is NO |
 | Cultural Adaptation | An idea from another language, reworked for a new language or culture. | `same_idea` is YES and `same_wording` is NO or NOT_APPLICABLE and `new_adaptation` is YES |
 | Recontextualization | An earlier idea in a setting that the compared sources do not have. | `same_idea` is YES and `new_context` is YES |
-| Recombination | Elements joined in a relationship that the compared sources do not have. | `new_combination` is YES |
+| Recombination | An element of an earlier source, joined to something else in a way that the compared sources do not have. | `new_combination` is YES |
 | Familiar Structure | A new idea built on a structure that an earlier source has. | `same_idea` is NO and `same_structure` is YES |
 | Original Creation Candidate | No match for the idea or the structure in the compared sources. | `same_idea` is NO and `same_structure` is NO or NOT_APPLICABLE and `new_combination` is NO or NOT_APPLICABLE |
 

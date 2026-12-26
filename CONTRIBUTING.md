@@ -60,6 +60,7 @@ npm run sync     # generate documents and example results again
 | Documents | Generated parts are current, nothing private is included | One approval |
 | Model review | Correct format, the current sheet, and sent by the person who ran the model. The status of the case follows by itself | One approval |
 | New case | Texts, origin, and terms are complete | One approval. It starts as *proposed*, so nobody has to wait for other models |
+| Corrected reference answer | Every changed answer is listed, with the results that follow from it | One approval. The reason must show that the old answer was wrong |
 | Code | All tests pass, and no result of an existing case changes | One approval, and a test that fails without the change |
 | Questions, codes, settings, prompts, or anything that changes a result | A higher rules version, a reason in the changelog, a case that shows the problem, and a comparison of all results. If a key question changes, the models have to answer it again | The founder decides |
 

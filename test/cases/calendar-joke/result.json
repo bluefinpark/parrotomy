@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.2.0",
-  "bundle": "calendar-joke@2fb467db670e",
+  "rules_version": "0.3.0",
+  "bundle": "calendar-joke@70a1af14b17d",
   "settings": {
     "types": [
       "Humor"

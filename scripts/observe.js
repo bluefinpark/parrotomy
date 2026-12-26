@@ -33,6 +33,14 @@ async function behavior(engine, bundle, judgment) {
   }
 }
 
+/** What the author of a case decided, without the reasons and quotes. */
+const answersOf = ({ units, document_answers: whole = {} }) => Object.fromEntries([
+  ...units.flatMap(({ id, lens, role, answers = {} }) => [
+    [`${id} lens`, lens], [`${id} role`, role], ...Object.entries(answers).map(([question, { answer }]) => [`${id} ${question}`, answer]),
+  ]),
+  ...Object.entries(whole).map(([question, { answer }]) => [question, answer]),
+]);
+
 const [project, earlier] = process.argv.slice(2);
 const engine = await import(pathToFileURL(join(resolve(project), 'src/index.js')).href);
 const behaviors = {};
@@ -40,6 +48,13 @@ for (const folder of CASE_FOLDERS.map((part) => join(earlier, part))) {
   for (const name of caseNames(folder)) behaviors[name] = await behavior(engine, readJson(folder, name, 'bundle.json'), readJson(folder, name, 'judgment.json'));
 }
 const names = CASE_FOLDERS.flatMap((part) => caseNames(join(project, part)));
+const own = {};
+for (const folder of CASE_FOLDERS.map((part) => join(project, part))) {
+  for (const name of caseNames(folder)) {
+    const judgment = readJson(folder, name, 'judgment.json');
+    own[name] = { answers: answersOf(judgment), facts: (await behavior(engine, readJson(folder, name, 'bundle.json'), judgment)).facts };
+  }
+}
 let cases = null;
 let problem = null;
 try {
@@ -50,4 +65,4 @@ try {
 } catch (error) {
   problem = error.message;
 }
-process.stdout.write(JSON.stringify({ version: engine.RULES_VERSION, behaviors, names, cases, problem }));
+process.stdout.write(JSON.stringify({ version: engine.RULES_VERSION, behaviors, own, names, cases, problem }));

@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/judgment",
-  "rules_version": "0.2.0",
-  "bundle": "early-to-rise@c7b0729a9418",
+  "rules_version": "0.3.0",
+  "bundle": "early-to-rise@a87debaa709f",
   "evaluator": {
     "kind": "reference",
     "name": "Parrotomy example answers",
@@ -53,7 +53,7 @@
         "new_context": {
           "answer": "NO",
           "evidence": [],
-          "reason": "It is the same general advice for a better life."
+          "reason": "It is the same general advice for a better life. The app and the alarm do not change what it is for."
         },
         "new_combination": {
           "answer": "NO",
@@ -68,7 +68,7 @@
         "new_independent_data": {
           "answer": "NO",
           "evidence": [],
-          "reason": "The author reports one finished application, and nothing about health, money, or learning."
+          "reason": "The remark about healthy, rich, and smart people gives no count, measurement, or event. The finished application is a separate unit."
         },
         "new_analysis_of_existing_data": {
           "answer": "NO",

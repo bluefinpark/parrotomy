@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/judgment",
-  "rules_version": "0.2.0",
-  "bundle": "house-that-cried-fire@72566008c25e",
+  "rules_version": "0.3.0",
+  "bundle": "house-that-cried-fire@6eb7bbae6b9b",
   "evaluator": {
     "kind": "reference",
     "name": "Parrotomy example answers",
@@ -111,7 +111,7 @@
               "quote": "It had enjoyed the company."
             }
           ],
-          "reason": "It joins false alarms with loneliness, so the reader can feel for the liar."
+          "reason": "It joins the false alarms of the fable with loneliness, so the reader can feel for the liar."
         }
       },
       "added": [
@@ -153,9 +153,14 @@
           "reason": "No earlier source has this ending."
         },
         "new_combination": {
-          "answer": "NO",
-          "evidence": [],
-          "reason": "It is a new event, not a new link between known ones."
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "I have been lying all week. Please come anyway."
+            }
+          ],
+          "reason": "The shepherd also calls for help when the danger is real. Here the call is joined to a confession."
         }
       },
       "added": [

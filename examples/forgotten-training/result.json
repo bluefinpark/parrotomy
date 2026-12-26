@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.2.0",
-  "bundle": "forgotten-training@0136302aa456",
+  "rules_version": "0.3.0",
+  "bundle": "forgotten-training@14af363796ba",
   "settings": {
     "types": [
       "Informational",
@@ -193,11 +193,19 @@
           ]
         },
         "claim_exceeds_evidence": {
-          "answer": "NO",
-          "reported": "NO",
+          "answer": "YES",
+          "reported": "YES",
           "withdrawn": null,
-          "reason": "The text names the two settings in which it was found, and claims no more.",
-          "evidence": []
+          "reason": "It is worded for anything that anyone learns by heart. The evidence covers one person with syllables, and one group with one checklist.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "Learn something by heart, learn it again a day later, and you save only about a third of the work.",
+              "start": 0,
+              "end": 98,
+              "order": null
+            }
+          ]
         },
         "evidence_contradicts_claim": {
           "answer": "NO",
@@ -285,7 +293,7 @@
         "novelty": "N1",
         "evidence": "E2",
         "analysis": "A0",
-        "support": "Supported"
+        "support": "Partial"
       },
       "support": {
         "basis": "candidate_and_sources",
@@ -572,11 +580,19 @@
           "evidence": []
         },
         "new_interpretation": {
-          "answer": "NO",
-          "reported": "NO",
+          "answer": "YES",
+          "reported": "YES",
           "withdrawn": null,
-          "reason": "It is drawn from a test of memory, without a reason that others could examine.",
-          "evidence": []
+          "reason": "The text draws this conclusion from its memory test. Whether it holds is a separate question.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "So safety training does not prevent accidents.",
+              "start": 580,
+              "end": 626,
+              "order": null
+            }
+          ]
         },
         "evidence_supports_claim": {
           "answer": "NO",
@@ -664,7 +680,7 @@
       "codes": {
         "novelty": "N2",
         "evidence": "E0",
-        "analysis": "A0",
+        "analysis": "A2",
         "support": "Unsupported"
       },
       "support": {
@@ -742,14 +758,14 @@
         "method": 0,
         "not_factual": 0
       },
-      "supported": 2,
+      "supported": 1,
       "supported_new_conclusions": 1,
-      "supported_scope_extensions": 1,
-      "supported_independent_evidence": 2,
+      "supported_scope_extensions": 0,
+      "supported_independent_evidence": 1,
       "supported_new_analysis_of_data": 0,
       "supported_new_interpretation_or_link": 0,
       "verified_contribution": {
-        "count": 2,
+        "count": 1,
         "of": 3,
         "undetermined": 0
       }

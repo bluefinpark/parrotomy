@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.2.0",
-  "bundle": "house-that-cried-fire@72566008c25e",
+  "rules_version": "0.3.0",
+  "bundle": "house-that-cried-fire@6eb7bbae6b9b",
   "settings": {
     "types": [
       "Humor",
@@ -97,7 +97,7 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "It joins false alarms with loneliness, so the reader can feel for the liar.",
+          "reason": "It joins the false alarms of the fable with loneliness, so the reader can feel for the liar.",
           "evidence": [
             {
               "source": "candidate",
@@ -331,16 +331,24 @@
           "evidence": []
         },
         "new_combination": {
-          "answer": "NO",
-          "reported": "NO",
+          "answer": "YES",
+          "reported": "YES",
           "withdrawn": null,
-          "reason": "It is a new event, not a new link between known ones.",
-          "evidence": []
+          "reason": "The shepherd also calls for help when the danger is real. Here the call is joined to a confession.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "I have been lying all week. Please come anyway.",
+              "start": 669,
+              "end": 716,
+              "order": null
+            }
+          ]
         }
       },
       "comparison": "not_found",
       "relations": [
-        "original_creation_candidate"
+        "recombination"
       ],
       "rarity": "Unseen",
       "wording_found_in": {

@@ -59,12 +59,14 @@ mkdir replies
 node bin/parrotomy.js lock examples/early-to-rise/bundle.json examples/early-to-rise/judgment.json -o locked.json
 node bin/parrotomy.js prompt locked.json -o prompt.txt
 # Save the AI's reply as replies/early-to-rise.txt, and repeat for the other examples. Then:
-node bin/parrotomy.js score examples replies
+node bin/parrotomy.js score examples replies --evaluator "NAME VERSION" --setup "APP AND SETTINGS"
 ```
 
 Cross-checked and proposed cases are scored separately, and disputed cases are left out. Cases without a reply are counted as not run.
 
-Every evaluator gets its own scores. Replies belong together only when they give the same kind, name, version, tools, and conditions. So use the same words for them in every reply. The program cannot check what a reply says about its evaluator.
+Use one folder for each AI and setup. Give the full name and version yourself, spelled as in the [list of cases](../examples/README.md) if the model is named there. A model often states its own name wrongly: in one run, GPT-6.3 Astra called itself "GPT-6", and three cases that it had helped to confirm looked like independent evidence.
+
+What the replies say about themselves is only a safeguard. `score` tells you when they name another model than you did. When they contradict each other about the model or its tools, they are scored apart and never added up. The program cannot check the name that you give.
 
 ## Publishing results
 

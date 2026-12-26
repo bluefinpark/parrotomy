@@ -300,3 +300,22 @@ test('without earlier material, the report does not suggest that something was c
     assert.doesNotMatch(report, /No earlier match was found/);
   }
 });
+
+test('a report explains a limited support with the answer that limits it', async () => {
+  const claim = quote('candidate', 'The tool reduced drafting time.');
+  const because = (reason, ...given) => ({ ...answer(...given), reason });
+  for (const [changes, sentence, limit] of [
+    [{ claim_exceeds_evidence: because('LIMIT', 'YES', [claim]) }, 'The evidence supports it only in part.', 'LIMIT'],
+    [{ evidence_contradicts_claim: because('LIMIT', 'YES', [claim]) }, 'The evidence supports it only in part.', 'LIMIT'],
+    [{ evidence_supports_claim: because('SUPPORT', 'NO'), evidence_contradicts_claim: because('LIMIT', 'YES', [claim]) }, 'Evidence in the material contradicts it.', 'LIMIT'],
+    [{ evidence_supports_claim: because('SUPPORT', 'NO') }, 'No evidence for it was found in the material.', 'SUPPORT'],
+  ]) {
+    const { bundle, judgment } = testCase('independent-replication');
+    const { answers } = judgment.units[0];
+    answers.evidence_supports_claim.reason = 'SUPPORT';
+    Object.assign(answers, changes);
+    const report = renderReport(await run({ bundle, judgment }));
+    const [first] = report.split('## What is actually new here')[1].split('\n').filter((line) => line.startsWith('- **But:**'));
+    assert.equal(first, `- **But:** ${sentence} ${limit}`, JSON.stringify(Object.keys(changes)));
+  }
+});

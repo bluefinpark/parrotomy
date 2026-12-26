@@ -77,7 +77,7 @@
     { "id": "translation", "label": "Translation", "meaning": "Same idea carried over from another language without cultural rework.", "when": { "same_idea": ["YES"], "same_wording": ["NOT_APPLICABLE"], "new_adaptation": ["NO"] } },
     { "id": "adaptation", "label": "Cultural Adaptation", "meaning": "An idea from another language, reworked for a new language or culture.", "when": { "same_idea": ["YES"], "same_wording": ["NO", "NOT_APPLICABLE"], "new_adaptation": ["YES"] } },
     { "id": "recontextualization", "label": "Recontextualization", "meaning": "An earlier idea in a setting that the compared sources do not have.", "when": { "same_idea": ["YES"], "new_context": ["YES"] } },
-    { "id": "recombination", "label": "Recombination", "meaning": "Elements joined in a relationship that the compared sources do not have.", "when": { "new_combination": ["YES"] } },
+    { "id": "recombination", "label": "Recombination", "meaning": "An element of an earlier source, joined to something else in a way that the compared sources do not have.", "when": { "new_combination": ["YES"] } },
     { "id": "familiar_structure", "label": "Familiar Structure", "meaning": "A new idea built on a structure that an earlier source has.", "when": { "same_idea": ["NO"], "same_structure": ["YES"] } },
     { "id": "original_creation_candidate", "label": "Original Creation Candidate", "meaning": "No match for the idea or the structure in the compared sources.", "when": { "same_idea": ["NO"], "same_structure": ["NO", "NOT_APPLICABLE"], "new_combination": ["NO", "NOT_APPLICABLE"] } }
   ],

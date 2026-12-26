@@ -66,11 +66,11 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 - Sources: 2 supplied, 2 reported as read, 1 independent origin among those read.
 - Date of this text: 2025-04-02. Its language: en.
 - Settings: Opinion, Social Media Post, Originality, and Repetition (chosen by the user).
-- Evaluator: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
+- Evaluator, as named in the record: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
 - Problems found in the record: none.
-- Rules 0.2.0. Input early-to-rise@c7b0729a9418. 2 units compared.
+- Rules 0.3.0. Input early-to-rise@a87debaa709f. 2 units compared.
 
 ## Sources
 
@@ -86,10 +86,10 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 | U1 | same_idea | YES | Franklin promises the same three rewards for the same habit. |
 | U1 | same_wording | NO | The post replaces the key words: "healthiest, richest, and smartest" instead of "healthy, wealthy, and wise". |
 | U1 | same_structure | NOT_APPLICABLE | It is a single plain claim. |
-| U1 | new_context | NO | It is the same general advice for a better life. |
+| U1 | new_context | NO | It is the same general advice for a better life. The app and the alarm do not change what it is for. |
 | U1 | new_combination | NO | Franklin already links the habit with all three rewards. |
 | U1 | extends_scope | NO | The text covers no new group or condition. |
-| U1 | new_independent_data | NO | The author reports one finished application, and nothing about health, money, or learning. |
+| U1 | new_independent_data | NO | The remark about healthy, rich, and smart people gives no count, measurement, or event. The finished application is a separate unit. |
 | U1 | new_analysis_of_existing_data | NO | No existing data is analyzed. |
 | U1 | new_link_between_sources | NO | The text does not compare sources. |
 | U1 | new_interpretation | NO | It gives no explanation of why the habit should work. |

@@ -107,7 +107,7 @@ test('lock, compare, and score work on files', async (t) => {
   cpSync(testCases, path('cases'), { recursive: true });
   mkdirSync(path('replies'));
   save('replies/calendar-joke.json', JSON.stringify(first));
-  const score = () => JSON.parse(parrotomy('score', 'cases', 'replies').stdout);
+  const score = () => JSON.parse(parrotomy('score', 'cases', 'replies', '--evaluator', 'D 1').stdout);
   const proposed = score();
   assert.equal(proposed.status, 'Unverified');
   assert.equal(proposed.evaluators.length, 1);
@@ -138,7 +138,7 @@ test('replies of different evaluators are never added up to one score', async (t
   const { parrotomy, path, save } = workspace(t);
   cpSync(testCases, path('cases'), { recursive: true });
   mkdirSync(path('replies'));
-  assert.match(parrotomy('score', 'cases', 'replies').stderr, /No replies found/);
+  assert.match(parrotomy('score', 'cases', 'replies', '--evaluator', 'Model A 1').stderr, /No replies found/);
 
   const names = caseNames(testCases);
   const answerAs = async (name, evaluator) => {
@@ -147,24 +147,60 @@ test('replies of different evaluators are never added up to one score', async (t
     save(`replies/${name}.json`, JSON.stringify({ ...judgment, units, evaluator: { kind: 'model', ...evaluator }, bundle: await bundleReference(lockUnits(bundle, reference)) }));
   };
   const score = () => {
-    const { status, stdout, stderr } = parrotomy('score', 'cases', 'replies');
+    const { status, stdout, stderr } = parrotomy('score', 'cases', 'replies', '--evaluator', 'Model A 1', '--setup', 'high effort');
     assert.equal(status, 0, stderr);
-    return JSON.parse(stdout).evaluators;
+    const { evaluators } = JSON.parse(stdout);
+    assert.equal(/scored apart/.test(stderr), evaluators.length > 1, 'a mixed folder is pointed out');
+    return evaluators;
   };
   const ran = ({ proposed_cases: { cases, not_run: missing } }) => cases - missing;
 
-  const setup = { name: 'Model A', version: '1', tools: ['search', 'files'], conditions: 'high effort' };
+  const setup = { name: 'Model A', version: '1', tools: ['search', 'files'] };
   for (const name of names) await answerAs(name, setup);
   await answerAs(names[0], { ...setup, tools: ['files', 'search'], date: '2026-01-05' });
   const [all, ...none] = score();
   assert.deepEqual([ran(all), none], [names.length, []], 'the order of tools and the date do not split a run');
 
-  for (const other of [{ name: 'Model B' }, { version: '2' }, { tools: [] }, { conditions: 'low effort' }, { kind: 'human' }]) {
+  for (const other of [{ name: 'Model B' }, { version: '2' }, { tools: [] }, { kind: 'human' }]) {
     await answerAs(names[0], { ...setup, ...other });
     const scores = score();
     assert.deepEqual(scores.map(ran).sort(), [1, names.length - 1], JSON.stringify(other));
     assert.ok(scores.every(({ proposed_cases: { cases } }) => cases === names.length), 'cases of the others count as not run');
     assert.notDeepEqual(scores[0].evaluator, scores[1].evaluator);
+  }
+});
+
+test('the person who ran a model names it, and not the model', async (t) => {
+  const { parrotomy, path, save } = workspace(t);
+  const examples = fileURLToPath(new URL('../examples/', import.meta.url));
+  cpSync(examples, path('cases'), { recursive: true });
+  mkdirSync(path('replies'));
+  const names = caseNames(examples);
+  const unnamed = parrotomy('score', 'cases', 'replies');
+  assert.equal(unnamed.status, 1);
+  assert.match(unnamed.stderr, /--evaluator "NAME VERSION"/);
+
+  // What three models wrote about themselves in one run each, on December 25, 2026.
+  const fable = { name: 'claude-fable-5-2', version: null };
+  for (const [model, replies, isSure] of [
+    ['Claude Fable 5.2', [{ name: 'Claude Fable 5.2', version: 'claude-fable-5-2' }, fable, fable], true],
+    ['Claude Sonnet 5.6', [{ name: 'claude-sonnet-5-6' }, { name: 'Claude Sonnet', version: '5.6' }, { name: 'Claude Sonnet 5.6', version: 'claude-sonnet-5-6' }], true],
+    ['GPT-6.3 Astra', ['Evaluation limited to the supplied candidate and source excerpts.', 'Assessment limited to the supplied candidate and source excerpt.', null]
+      .map((conditions) => ({ name: 'GPT-6', version: null, conditions })), false],
+  ]) {
+    for (const [index, name] of names.entries()) {
+      const { judgment, locked } = await loadCase(path('cases'), name);
+      const units = judgment.units.map(({ id, answers }) => ({ id, answers }));
+      save(`replies/${name}.json`, JSON.stringify({ ...judgment, units, evaluator: { kind: 'model', ...replies[index] }, bundle: await bundleReference(locked) }));
+    }
+    const { status, stdout, stderr } = parrotomy('score', 'cases', 'replies', '--evaluator', model, '--setup', 'high effort, no tools');
+    assert.equal(status, 0, stderr);
+    const { evaluators: [result, ...others] } = JSON.parse(stdout);
+    assert.deepEqual(others, [], `${model}: one run gets one score`);
+    assert.deepEqual([result.evaluator.name, result.evaluator.setup], [model, 'high effort, no tools']);
+    assert.deepEqual([result.cases_it_helped_to_prepare.names, result.cases_it_helped_to_prepare.not_run], [names, 0], model);
+    assert.equal(result.cross_checked_cases.cases, 0, `${model} confirmed these cases, so they are no evidence of its quality`);
+    assert.equal(/Models often get this wrong/.test(stderr), !isSure, model);
   }
 });
 
@@ -174,20 +210,22 @@ test('cases that an evaluator helped to prepare are scored apart', async (t) => 
   cpSync(examples, path('cases'), { recursive: true });
   mkdirSync(path('replies'));
   const names = caseNames(examples);
-  for (const [evaluator, tookPart] of [
-    [{ name: 'claude-opus-5-6' }, true],
-    [{ name: 'Claude', version: 'Fable 5.2' }, true],
-    [{ name: 'Claude', version: null }, false],
-    [{ name: 'New Model', version: '1' }, false],
+  for (const [given, evaluator, tookPart] of [
+    ['claude-opus-5-6', { name: 'claude-opus-5-6' }, true],
+    ['Claude Fable 5.2', { name: 'Claude', version: 'Fable 5.2' }, true],
+    ['New Model 1', { name: 'Claude', version: 'Fable 5.2' }, true],
+    ['Claude Fable 5.2', { name: 'New Model', version: '1' }, true],
+    ['New Model 1', { name: 'Claude', version: null }, false],
+    ['New Model 1', { name: 'New Model', version: '1' }, false],
   ]) {
     for (const name of names) {
       const { judgment, locked } = await loadCase(path('cases'), name);
       const units = judgment.units.map(({ id, answers }) => ({ id, answers }));
       save(`replies/${name}.json`, JSON.stringify({ ...judgment, units, evaluator: { kind: 'model', ...evaluator }, bundle: await bundleReference(locked) }));
     }
-    const { evaluators: [result], cross_checked_by: confirmed } = JSON.parse(parrotomy('score', 'cases', 'replies').stdout);
+    const { evaluators: [result], cross_checked_by: confirmed } = JSON.parse(parrotomy('score', 'cases', 'replies', '--evaluator', given).stdout);
     assert.ok(confirmed.includes('Claude Fable 5.2'));
-    assert.deepEqual(result.cases_it_helped_to_prepare.names, tookPart ? names : [], JSON.stringify(evaluator));
+    assert.deepEqual(result.cases_it_helped_to_prepare.names, tookPart ? names : [], JSON.stringify([given, evaluator]));
     assert.equal(result.cross_checked_cases.cases + result.proposed_cases.cases, tookPart ? 0 : names.length);
   }
 });

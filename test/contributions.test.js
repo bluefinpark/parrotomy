@@ -265,6 +265,23 @@ test('the change check', async (t) => {
     assert.match(report, /\| independent-replication \| verified contribution \| 2 of 3, 0 undetermined \| 2 of 3, 2 undetermined \|/);
   });
 
+  await step('a changed reference answer is shown, together with the results that it changes', () => {
+    const file = 'test/cases/independent-replication/judgment.json';
+    const judgment = load(file);
+    const claim = 'The tool reduced drafting time.';
+    judgment.units[0].answers.claim_exceeds_evidence = { answer: 'YES', evidence: [{ source: 'candidate', quote: claim }], reason: 'Test.' };
+    change.write(file, judgment);
+    change.script('sync');
+    const { passed, report } = change.gate();
+    assert.ok(passed, report);
+    assert.match(report, /\| independent-replication \| U1 claim_exceeds_evidence \| NO \| YES \|/);
+    assert.match(report, /\| independent-replication \| U1 codes \| N0 E2 A0 Supported \| N0 E2 A0 Partial \|/);
+    assert.match(report, /\| independent-replication \| verified contribution \| 2 of 3, 0 undetermined \| 1 of 3, 0 undetermined \|/);
+    assert.match(report, /A person must check[^#]*What shows that each old answer was wrong/);
+    assert.doesNotMatch(report, /No result of an existing case changes/);
+    assert.doesNotMatch(report, /\| Evaluation standard \|/, 'the engine and the rules are the same');
+  });
+
   await step('code or a prompt that changes results counts as a change to the standard', () => {
     change.replace('src/evaluate.js', "? 'Unseen' : 'Unknown'", "? 'Unknown' : 'Unknown'");
     const code = change.gate();

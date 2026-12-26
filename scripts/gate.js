@@ -68,12 +68,17 @@ function observe(project, earlier) {
   const { stdout, stderr } = spawnSync(process.execPath, [OBSERVER, project, earlier], { encoding: 'utf8', maxBuffer: 2 ** 28, timeout: 120_000 });
   try {
     const seen = JSON.parse(stdout);
-    if (typeof seen.version === 'string' && seen.behaviors && seen.names) return seen;
+    if (typeof seen.version === 'string' && seen.behaviors && seen.own && seen.names) return seen;
   } catch {
     // Handled below, together with output that is valid JSON but not an answer.
   }
   return { failure: stderr.split('\n').find((line) => /Error/.test(line)) ?? 'it ended without an answer' };
 }
+
+/** The entries that differ between two lists of facts about one case. */
+const differences = (name, before, after) => [...new Set([...Object.keys(before), ...Object.keys(after)])]
+  .filter((key) => before[key] !== after[key])
+  .map((key) => ({ name, key, was: before[key] ?? '-', is: after[key] ?? '-' }));
 
 const newer = (a, b) => {
   const [x, y] = [a, b].map((version) => version.split('.').map(Number));
@@ -109,8 +114,8 @@ async function compare({ repo, before, start, author }) {
   if (old.failure) throw new Error(`The version before the change cannot be run: ${old.failure}`);
   const now = observe(repo, before);
   const kinds = new Set(changed.map(kindOf));
-  const finish = (effects = [], newVersion = old.version) => ({
-    changed, findings, effects, versions: [old.version, newVersion],
+  const finish = (effects = [], corrections = [], newVersion = old.version) => ({
+    changed, findings, effects, corrections, versions: [old.version, newVersion],
     kinds: Object.keys(KINDS).filter((kind) => kinds.has(kind)),
     ok: !findings.some(({ level }) => level === 'stop'),
   });
@@ -128,10 +133,14 @@ async function compare({ repo, before, start, author }) {
   for (const [name, was] of Object.entries(old.behaviors)) {
     const is = now.behaviors[name] ?? { prompt: null, facts: {} };
     promptChanged ||= was.prompt !== is.prompt;
-    for (const key of new Set([...Object.keys(was.facts), ...Object.keys(is.facts)])) {
-      if (was.facts[key] !== is.facts[key]) effects.push({ name, key, was: was.facts[key] ?? '-', is: is.facts[key] ?? '-' });
-    }
+    effects.push(...differences(name, was.facts, is.facts));
   }
+  // Did the case itself change? Both records run on the changed engine, so that its own effects are not repeated here.
+  const corrections = Object.keys(old.own).filter((name) => now.own[name]).flatMap((name) => [
+    ...differences(name, old.own[name].answers, now.own[name].answers),
+    ...differences(name, now.behaviors[name].facts, now.own[name].facts),
+  ]);
+  if (corrections.length) look('Reference answers change, or the texts behind them. What shows that each old answer was wrong? That a model answered something else is not enough.');
   const [oldRules, newRules] = [effectiveRules(before), effectiveRules(repo)];
   const rulesChanged = !isDeepStrictEqual(oldRules, newRules);
   const standardChanged = rulesChanged || promptChanged || effects.length > 0;
@@ -205,12 +214,13 @@ async function compare({ repo, before, start, author }) {
   }
   for (const name of old.names) if (!now.names.includes(name)) look(`The case \`${name}\` was removed. Is the reason given?`);
 
-  return finish(effects, newVersion);
+  return finish(effects, corrections, newVersion);
 }
 
 const cell = (text) => String(text).replaceAll('|', '\\|');
+const table = (rows) => `| Case | What | Before | After |\n| --- | --- | --- | --- |\n${rows.map(({ name, key, was, is }) => `| ${name} | ${cell(key)} | ${cell(was)} | ${cell(is)} |`).join('\n')}`;
 
-export function renderAssessment({ changed, kinds, findings, effects, versions, ok }) {
+export function renderAssessment({ changed, kinds, findings, effects, corrections, versions, ok }) {
   if (!changed.length) return '# Change check\n\nNothing changed.\n';
   const only = (level) => findings.filter((finding) => finding.level === level).map(({ text }) => `- ${text}`).join('\n');
   return `${[
@@ -219,9 +229,10 @@ export function renderAssessment({ changed, kinds, findings, effects, versions, 
     '| Part | Needs approval from |\n| --- | --- |\n' + kinds.map((kind) => `| ${KINDS[kind].label} | ${KINDS[kind].approval} |`).join('\n'),
     only('stop') && `## Must be fixed\n\n${only('stop')}`,
     only('look') && `## A person must check\n\n${only('look')}`,
-    !changed.length || findings.some(({ text }) => text.startsWith('The changed engine cannot')) ? '' : effects.length
-      ? `## Results that change\n\nThe same records, evaluated before and after.\n\n| Case | What | Before | After |\n| --- | --- | --- | --- |\n${effects.map(({ name, key, was, is }) => `| ${name} | ${cell(key)} | ${cell(was)} | ${cell(is)} |`).join('\n')}`
-      : 'No result of an existing case changes.',
+    effects.length && `## Results that change\n\nThe same records, evaluated before and after.\n\n${table(effects)}`,
+    corrections.length && `## Cases that change\n\nThe reference answers, and the results that follow from them.\n\n${table(corrections)}`,
+    !effects.length && !findings.some(({ text }) => text.startsWith('The changed engine cannot'))
+      && (corrections.length ? 'The records from before the change still give the same results.' : 'No result of an existing case changes.'),
     'Until areas have their own maintainers, the founder gives every approval. See GOVERNANCE.md.',
   ].filter(Boolean).join('\n\n')}\n`;
 }

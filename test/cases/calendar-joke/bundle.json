@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/bundle",
-  "rules_version": "0.2.0",
+  "rules_version": "0.3.0",
   "id": "calendar-joke",
   "candidate": {
     "title": "The calendar retires",

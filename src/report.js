@@ -50,13 +50,15 @@ const POOL = {
 
 const readEarlier = (scope) => scope.sources.filter(({ read, order }) => read && order === 'earlier').length;
 
-/** What limits the support for a claim, with the evaluator's reason. Null when it is supported. */
+/** What limits the support for a claim, with the reason of the answer that limits it. Null when it is supported. */
 function weakness({ codes, answers: given }) {
   if (!WEAK_SUPPORT[codes.support]) return null;
+  const checks = Object.keys(OPEN_CHECKS);
   const open = codes.support === 'Unknown' && given.evidence_supports_claim.answer === 'YES'
-    && Object.keys(OPEN_CHECKS).find((question) => given[question].answer !== 'NO');
-  const [sentence, question] = open ? [OPEN_CHECKS[open], open] : [WEAK_SUPPORT[codes.support], 'evidence_supports_claim'];
-  return `${sentence} ${inline(given[question].reason)}`.trim();
+    && checks.find((question) => given[question].answer !== 'NO');
+  const limit = ['Partial', 'Contradicted'].includes(codes.support) && checks.find((question) => given[question].answer === 'YES');
+  const sentence = open ? OPEN_CHECKS[open] : WEAK_SUPPORT[codes.support];
+  return `${sentence} ${inline(given[open || limit || 'evidence_supports_claim'].reason)}`.trim();
 }
 
 /** False when it could not be established whether the unit existed before. */
@@ -224,7 +226,7 @@ function method(result) {
     `Sources: ${scope.sources.length} supplied, ${failed ? `${failed} could not be opened, ` : ''}${read} reported as read, ${plural(scope.origins, 'independent origin')} among those read.`,
     `Date of this text: ${scope.candidate_published ?? 'unknown'}. Its language: ${scope.candidate_language}.`,
     `Settings: ${chosen.length ? names(chosen) : 'none selected'} (${chosenBy}).${suggested?.length ? ` The evaluator suggested ${names(suggested)}.` : ''}`,
-    `Evaluator: ${inline(evaluator.name)} (${kind}${about ? `; ${about}` : ''}). Tools: ${evaluator.tools.length ? evaluator.tools.map(inline).join(', ') : 'none reported'}.`,
+    `Evaluator, as named in the record: ${inline(evaluator.name)} (${kind}${about ? `; ${about}` : ''}). Tools: ${evaluator.tools.length ? evaluator.tools.map(inline).join(', ') : 'none reported'}.`,
     `Evaluator performance: **${evaluator.benchmark_status}**. No benchmark result exists for it.`,
     `Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.`,
     issues.length

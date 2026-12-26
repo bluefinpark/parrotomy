@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
-  "rules_version": "0.2.0",
-  "bundle": "early-to-rise@c7b0729a9418",
+  "rules_version": "0.3.0",
+  "bundle": "early-to-rise@a87debaa709f",
   "settings": {
     "types": [
       "Opinion"
@@ -124,7 +124,7 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "It is the same general advice for a better life.",
+          "reason": "It is the same general advice for a better life. The app and the alarm do not change what it is for.",
           "evidence": []
         },
         "new_combination": {
@@ -145,7 +145,7 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "The author reports one finished application, and nothing about health, money, or learning.",
+          "reason": "The remark about healthy, rich, and smart people gives no count, measurement, or event. The finished application is a separate unit.",
           "evidence": []
         },
         "new_analysis_of_existing_data": {

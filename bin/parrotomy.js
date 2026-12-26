@@ -5,7 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
-  RULES_VERSION, buildPrompt, checkBundle, compareRecords, evaluate, lockUnits, profileOptions, readRecord, renderReport, scoreByEvaluator,
+  RULES_VERSION, buildPrompt, checkBundle, compareRecords, evaluate, lockUnits, modelId, profileOptions, readRecord, renderReport, scoreByEvaluator,
 } from '../src/index.js';
 import { caseNames, loadCase } from '../scripts/case-files.js';
 
@@ -24,8 +24,9 @@ Usage
       Fix the unit list, so that several AIs judge the same units.
   parrotomy compare LOCKED_BUNDLE REPLY_A REPLY_B [-o FILE]
       Compare two AIs unit by unit.
-  parrotomy score CASES_DIR REPLIES_DIR [-o FILE]
-      Score replies against reference cases, separately for each AI and setup.
+  parrotomy score CASES_DIR REPLIES_DIR --evaluator NAME [--setup TEXT] [-o FILE]
+      Score the replies of one AI against reference cases. Give its full name and
+      version yourself, because a model often states its own name wrongly.
       Replies are named CASE.json or CASE.txt.
 
 Sources for "bundle" (each can be repeated)
@@ -184,8 +185,10 @@ const commands = {
   },
   score: {
     files: 2,
-    options: output,
+    options: { ...output, evaluator: one, setup: one },
     async run([casesDir, repliesDir], options) {
+      const name = options.evaluator?.trim();
+      if (!name) throw new UsageError('Name the AI that wrote the replies, with its version: --evaluator "NAME VERSION". A model often states its own name wrongly.');
       for (const directory of [casesDir, repliesDir]) {
         if (!existsSync(directory)) throw new UsageError(`Folder not found: ${directory}`);
       }
@@ -193,24 +196,32 @@ const commands = {
       if (!cases.length) throw new UsageError(`No cases found in ${casesDir}.`);
       const items = [];
       const checkedBy = new Set();
-      for (const name of cases) {
-        const { bundle, about, reference, review: { status, models } } = await loadCase(casesDir, name);
-        const reply = ['.json', '.txt'].map((extension) => join(repliesDir, name + extension)).find(existsSync);
+      for (const caseName of cases) {
+        const { bundle, about, reference, review: { status, models } } = await loadCase(casesDir, caseName);
+        const reply = ['.json', '.txt'].map((extension) => join(repliesDir, caseName + extension)).find(existsSync);
         const confirming = models.map(({ model }) => model);
         if (status === 'cross-checked') for (const model of confirming) checkedBy.add(model);
         items.push({
-          name, status, reference, result: reply ? await evaluateFiles(lockUnits(bundle, reference), reply) : null,
+          name: caseName, status, reference, result: reply ? await evaluateFiles(lockUnits(bundle, reference), reply) : null,
           prepared_by: [about?.answers_by, ...confirming].filter(Boolean),
         });
       }
       if (items.every(({ result }) => !result)) throw new UsageError(`No replies found in ${repliesDir}. Name each one after its case: CASE.json or CASE.txt.`);
+      const evaluators = scoreByEvaluator(items.filter(({ status }) => status !== 'disputed'), { name, setup: options.setup });
+      const reported = [...new Set(evaluators.map(({ evaluator }) => evaluator.as_reported.model))];
+      if (reported.some((model) => model !== modelId(name))) {
+        process.stderr.write(`Note: the replies name their evaluator as ${reported.map((model) => `"${model}"`).join(', ')}, and you named "${name}". Models often get this wrong. Check that the folder holds the right replies.\n`);
+      }
+      if (evaluators.length > 1) {
+        process.stderr.write('Note: the replies disagree about their evaluator or its tools, so they are scored apart. Put the replies of each AI and setup into a folder of its own.\n');
+      }
       write(options.output, toJson({
         status: 'Unverified',
-        why: 'This is one local run. It is not a published result. Answers of proposed cases are not confirmed, and answers of cross-checked cases were confirmed by AI models. Replies are grouped by what they say about their evaluator, which nobody checked. Cases that an evaluator helped to prepare are no evidence of its quality.',
+        why: 'This is one local run. It is not a published result. Answers of proposed cases are not confirmed, and answers of cross-checked cases were confirmed by AI models. The name and the setup of the evaluator come from the person who ran it, and nobody checked them. Cases that an evaluator helped to prepare are no evidence of its quality.',
         rules_version: RULES_VERSION,
         cross_checked_by: [...checkedBy].sort(),
         disputed_cases_left_out: items.filter(({ status }) => status === 'disputed').map(({ name }) => name),
-        evaluators: scoreByEvaluator(items.filter(({ status }) => status !== 'disputed')),
+        evaluators,
       }));
     },
   },

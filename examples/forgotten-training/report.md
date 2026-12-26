@@ -2,7 +2,7 @@
 
 - **Already existed:** 1 of 3 units had an earlier match in the compared material.
 - **No earlier match:** 2 of 3.
-- **Verified contribution:** 2 of 3 main claims. That means a new conclusion, new evidence, or new analysis, with enough support.
+- **Verified contribution:** 1 of 3 main claims. That means a new conclusion, new evidence, or new analysis, with enough support.
 - **Supported new conclusions:** 1 of 3 main claims.
 - **Compared with:** 1 source. No web search was run.
 
@@ -30,6 +30,7 @@ These are counts from the compared material only. Frequency in the wider world i
 - It adds independently collected data.
 - It puts an earlier idea in a new setting. The study used series of syllables. The text is about a checklist from a course at work.
 - Added data: The learning times of 32 people for a real checklist.
+- **But:** The evidence supports it only in part. It is worded for anything that anyone learns by heart. The evidence covers one person with syllables, and one group with one checklist.
 
 **U2. The day after the course, far more people remembered the instructor's joke than the emergency number.**
 
@@ -40,6 +41,7 @@ These are counts from the compared material only. Frequency in the wider world i
 **U3. Safety training does not prevent accidents.**
 
 - No compared source has this conclusion.
+- It offers a new interpretation, hypothesis, or prediction.
 - **But:** No evidence for it was found in the material. A memory test after one course says nothing about accidents.
 
 ## What could not be determined
@@ -50,15 +52,14 @@ These are counts from the compared material only. Frequency in the wider world i
 
 | Unit | Role | Conclusion | Evidence | Analysis | Support |
 | --- | --- | --- | --- | --- | --- |
-| U1 | core | Extended scope or conditions (N1) | Independent data or replication (E2) | No new analysis (A0) | Supported |
+| U1 | core | Extended scope or conditions (N1) | Independent data or replication (E2) | No new analysis (A0) | Partly supported |
 | U2 | core | New conclusion candidate (N2) | Independent data or replication (E2) | No new analysis (A0) | Supported |
-| U3 | core | New conclusion candidate (N2) | No new evidence (E0) | No new analysis (A0) | Unsupported |
+| U3 | core | New conclusion candidate (N2) | No new evidence (E0) | New interpretation, hypothesis, or prediction (A2) | Unsupported |
 
-**Verified contribution: 2 of 3 main claims.** It counts main claims that add something new and have enough evidence. Main claims with a part that could not be determined: 0.
+**Verified contribution: 1 of 3 main claims.** It counts main claims that add something new and have enough evidence. Main claims with a part that could not be determined: 0.
 
 - Supported new conclusions: 1
-- Supported extensions of an earlier conclusion: 1
-- Supported claims with new independent evidence: 2
+- Supported claims with new independent evidence: 1
 
 One claim can appear on several of these lines. The verified contribution counts it once.
 
@@ -76,11 +77,11 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 - Sources: 1 supplied, 1 reported as read, 1 independent origin among those read.
 - Date of this text: 2025-06-18. Its language: en.
 - Settings: Informational, Opinion, Article, Originality, and Evidence Quality (chosen by the user).
-- Evaluator: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
+- Evaluator, as named in the record: Parrotomy example answers (reference answers, not a model run; Drafted by an AI while the project was built, and not by running the prompt). Tools: none reported.
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
 - Problems found in the record: none.
-- Rules 0.2.0. Input forgotten-training@0136302aa456. 3 units compared.
+- Rules 0.3.0. Input forgotten-training@14af363796ba. 3 units compared.
 
 ## Sources
 
@@ -103,7 +104,7 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 | U1 | new_link_between_sources | NO | The text does not compare sources. |
 | U1 | new_interpretation | NO | The text gives no explanation. |
 | U1 | evidence_supports_claim | YES | The median time fell from 30 to 20 minutes, which saves a third. |
-| U1 | claim_exceeds_evidence | NO | The text names the two settings in which it was found, and claims no more. |
+| U1 | claim_exceeds_evidence | YES | It is worded for anything that anyone learns by heart. The evidence covers one person with syllables, and one group with one checklist. |
 | U1 | evidence_contradicts_claim | NO | Both results point the same way. |
 | U1 | cited_work_exists | YES | The study from 1885 is among the sources. |
 | U1 | cited_work_supports_claim | YES | It reports about a third after 24 hours, for syllables, as the text says. |
@@ -131,7 +132,7 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 | U3 | new_independent_data | NO | No accidents were counted. |
 | U3 | new_analysis_of_existing_data | NO | No existing data is analyzed. |
 | U3 | new_link_between_sources | NO | The text does not compare sources. |
-| U3 | new_interpretation | NO | It is drawn from a test of memory, without a reason that others could examine. |
+| U3 | new_interpretation | YES | The text draws this conclusion from its memory test. Whether it holds is a separate question. |
 | U3 | evidence_supports_claim | NO | A memory test after one course says nothing about accidents. |
 | U3 | claim_exceeds_evidence | YES | It goes from one course to all safety training, and from memory to accidents. |
 | U3 | evidence_contradicts_claim | NO | Nothing in the material measures accidents, in either direction. |
