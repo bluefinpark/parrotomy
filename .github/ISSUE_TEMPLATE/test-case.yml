@@ -1,0 +1,45 @@
+name: Test case
+description: Suggest a text pair, an earlier source, or a counterexample.
+labels: [case]
+body:
+  - type: textarea
+    id: candidate
+    attributes:
+      label: The text to evaluate
+    validations:
+      required: true
+  - type: textarea
+    id: earlier
+    attributes:
+      label: The material to compare it with
+      description: Give the date of each source, or say that it is unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: compare
+    attributes:
+      label: Which passages should be compared?
+      description: Quote them from both texts.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result, and why
+      description: What already existed, what is new, and what cannot be known?
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language and genre
+      placeholder: English, humor
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: Source and terms of use
+      description: Who wrote each text, where is it from, and may it be published here?
+    validations:
+      required: true

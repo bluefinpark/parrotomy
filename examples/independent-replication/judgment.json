@@ -1,0 +1,360 @@
+{
+  "format": "parrotomy/judgment",
+  "rules_version": "0.1.0",
+  "bundle": "independent-replication@441a919213dd",
+  "evaluator": {
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person."
+  },
+  "sources_read": [
+    "S1"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "The tool reduced drafting time.",
+      "quotes": [
+        "The tool reduced drafting time."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The tool reduced drafting time."
+            }
+          ],
+          "reason": "The first study reached the same conclusion."
+        },
+        "same_wording": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The tool reduced drafting time."
+            }
+          ],
+          "reason": "The sentence is identical."
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "It is a single plain statement."
+        },
+        "new_context": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The tool and the task are the same."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The claim joins nothing new."
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The sample is new, but the text does not claim a different scope."
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "We ran a separate trial with 24 writers who had not taken part in the first study."
+            }
+          ],
+          "reason": "A separate trial used writers who were not in the first study."
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The first study's data is not analyzed again."
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Only one source is involved."
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The conclusion is read in the same way."
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "Median drafting time fell from 50 minutes to 38 minutes."
+            }
+          ],
+          "reason": "The trial measured a fall in median drafting time."
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The claim is limited to the tool and the measured time."
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Both results point the same way."
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "The first study is mentioned, but the claim does not rely on it."
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "The first study is mentioned, but the claim does not rely on it."
+        }
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "A separate trial with 24 other writers reaches the same conclusion.",
+          "quote": "We ran a separate trial with 24 writers who had not taken part in the first study."
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Review time increased.",
+      "quotes": [
+        "Review time increased."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The first study did not measure review time."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The first study has no such sentence."
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "It is a single plain statement."
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this conclusion."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It is a separate observation."
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this conclusion."
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "In the same trial, editors spent a median of 21 minutes on each draft, up from 15 minutes."
+            }
+          ],
+          "reason": "Review time was measured in the new trial."
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The data is new, not existing."
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Only one source is involved."
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The text reports a measurement and does not interpret it."
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "In the same trial, editors spent a median of 21 minutes on each draft, up from 15 minutes."
+            }
+          ],
+          "reason": "The trial measured a rise from 15 to 21 minutes."
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The claim is limited to the measured change."
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No source reports the opposite."
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        }
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "It measures a cost that the first study left out.",
+          "quote": "In the same trial, editors spent a median of 21 minutes on each draft, up from 15 minutes."
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Every team is now more productive.",
+      "quotes": [
+        "Every team is now more productive."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The first study makes no claim about all teams or about productivity."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The first study has no such sentence."
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "It is a single plain statement."
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this conclusion."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It joins nothing."
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this conclusion."
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Neither productivity nor other teams were measured."
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No analysis leads to the claim."
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Only one source is involved."
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No reasoning is given that others could examine."
+        },
+        "evidence_supports_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "One trial of 24 writers says nothing about every team, and review time went up."
+        },
+        "claim_exceeds_evidence": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "Every team is now more productive."
+            }
+          ],
+          "reason": "\"Every team\" goes far beyond one trial."
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Longer reviews raise doubt, but nothing measures productivity directly."
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "Nothing is cited for this claim."
+        }
+      }
+    }
+  ],
+  "document_answers": {
+    "sources_traceable": {
+      "answer": "YES",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "We ran a separate trial with 24 writers who had not taken part in the first study."
+        }
+      ],
+      "reason": "The new data comes from a described trial."
+    },
+    "method_disclosed": {
+      "answer": "YES",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "We ran a separate trial with 24 writers who had not taken part in the first study."
+        }
+      ],
+      "reason": "The sample and the measure are given."
+    },
+    "fact_opinion_separated": {
+      "answer": "NO",
+      "evidence": [],
+      "reason": "The last sentence presents a generalization as a fact."
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "evidence": [],
+      "reason": "The text names no limits."
+    }
+  }
+}

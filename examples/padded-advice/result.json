@@ -1,0 +1,838 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.0",
+  "bundle": "padded-advice@84e55e80d227",
+  "settings": {
+    "types": [
+      "Informational"
+    ],
+    "formats": [
+      "Social Media Post"
+    ],
+    "focus": [
+      "Originality",
+      "Repetition",
+      "Information Density"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common",
+      "knowledge"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": "2025-03-10",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "Newsletter on sleep",
+        "url": null,
+        "published": "2022-05-03",
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S1"
+      },
+      {
+        "id": "S2",
+        "title": "Shared post",
+        "url": null,
+        "published": "2022-05-20",
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S1"
+      },
+      {
+        "id": "S3",
+        "title": "Later post",
+        "url": null,
+        "published": "2025-04-02",
+        "language": "en",
+        "order": "later",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S3"
+      },
+      {
+        "id": "S4",
+        "title": "Forum comment",
+        "url": null,
+        "published": null,
+        "language": "en",
+        "order": "undated",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S4"
+      }
+    ],
+    "origins": 3,
+    "evaluator_links": [
+      {
+        "source": "S2",
+        "copy_of": "S1",
+        "kind": "repost",
+        "reason": "It says that it shares a newsletter and repeats its text."
+      }
+    ]
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Keeping your phone out of the bedroom at night makes you sleep better.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 95,
+          "end": 134,
+          "quote": "put your phone in another room at night"
+        },
+        {
+          "start": 154,
+          "end": 210,
+          "quote": "When your phone sleeps somewhere else, you sleep better."
+        },
+        {
+          "start": 410,
+          "end": 444,
+          "quote": "keep your phone out of the bedroom"
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The newsletter gives the same advice and the same benefit, and the shared post repeats it.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Keep your phone out of the bedroom.",
+              "start": 0,
+              "end": 35,
+              "order": "earlier"
+            },
+            {
+              "source": "S2",
+              "quote": "Keep your phone out of the bedroom.",
+              "start": 33,
+              "end": 68,
+              "order": "earlier"
+            }
+          ]
+        },
+        "later_or_undated_match": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "A later post gives the same advice.",
+          "evidence": [
+            {
+              "source": "S3",
+              "quote": "leave your phone outside the bedroom and you will sleep better",
+              "start": 27,
+              "end": 89,
+              "order": "later"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The last version of the advice is almost identical.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Keep your phone out of the bedroom.",
+              "start": 0,
+              "end": 35,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain statement.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Both address people who want to sleep better.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The link between phone and sleep is the same.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No new condition is added.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The author tried it for a month but reports nothing about sleep.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No data is analyzed.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sources are compared.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The advice is given without a new explanation.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The newsletter only makes the same claim, and the author reports no effect on sleep.",
+          "evidence": []
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "There is no evidence to compare it with.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Nothing in the material speaks against it.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "repetition"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [
+        "S1",
+        "S2"
+      ],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1",
+            "S2"
+          ],
+          "distinct_texts": 2,
+          "origins": 1,
+          "first_date": "2022-05-03",
+          "last_date": "2022-05-20",
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [
+            "S3"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": "2025-04-02",
+          "last_date": "2025-04-02",
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N0",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "Unsupported"
+      },
+      "support": {
+        "basis": null,
+        "origins": 0
+      },
+      "added": []
+    },
+    {
+      "id": "U2",
+      "kind": "idea",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Put a notebook in the phone's place and write down each reason for reaching for the phone.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 236,
+          "end": 347,
+          "quote": "I also put a paper notebook where the phone used to be, and I wrote down whatever made me want to reach for it."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "UNKNOWN",
+          "reported": "NO",
+          "withdrawn": "ORDER_UNCLEAR",
+          "reason": "Neither the newsletter nor the shared post mentions a notebook or written reasons.",
+          "evidence": []
+        },
+        "later_or_undated_match": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The forum comment describes the same swap and the same notes. It has no date.",
+          "evidence": [
+            {
+              "source": "S4",
+              "quote": "When I want to grab the phone, I jot down why.",
+              "start": 42,
+              "end": 88,
+              "order": "undated"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No earlier source describes it.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain statement.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has the idea.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The forum comment joins the same two things.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has the idea.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "This sentence describes a practice. The finding is recorded as U3.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No data is analyzed.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sources are compared.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The practice is described, not interpreted.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a practice, not a factual claim.",
+          "evidence": []
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a practice, not a factual claim.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a practice, not a factual claim.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        }
+      },
+      "comparison": "order_unclear",
+      "relations": [],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [
+            "S4"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": null,
+          "last_date": null,
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "NU",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "NotFactual"
+      },
+      "support": {
+        "basis": null,
+        "origins": 0
+      },
+      "added": [
+        {
+          "type": "application",
+          "what": "A concrete way to notice why you reach for the phone.",
+          "quote": "I also put a paper notebook where the phone used to be, and I wrote down whatever made me want to reach for it."
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Over one month, most of the author's reasons for reaching for the phone were about work, not messages.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 348,
+          "end": 395,
+          "quote": "Most of my notes were about work, not messages."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The newsletter mentions checking messages but not the reasons for it.",
+          "evidence": []
+        },
+        "later_or_undated_match": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The forum comment does not say what the reasons were.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No earlier source says this.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain statement.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has the finding.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is a single finding.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has the finding.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The author kept notes for a month.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "I also put a paper notebook where the phone used to be, and I wrote down whatever made me want to reach for it.",
+              "start": 236,
+              "end": 347,
+              "order": null
+            }
+          ]
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The notes are new.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No sources are compared.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The finding is reported, not interpreted.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The author describes the notes that the finding comes from.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "I also put a paper notebook where the phone used to be, and I wrote down whatever made me want to reach for it.",
+              "start": 236,
+              "end": 347,
+              "order": null
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It speaks only about the author's own notes.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Nothing in the material speaks against it.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "original_creation_candidate"
+      ],
+      "rarity": "Unseen",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N2",
+        "evidence": "E2",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "candidate_only",
+        "origins": 1
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "A small first-hand observation from one person.",
+          "quote": "Most of my notes were about work, not messages."
+        }
+      ]
+    }
+  ],
+  "document": {
+    "sources_traceable": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "The author's own trial is described.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "I tried it for a month.",
+          "start": 212,
+          "end": 235,
+          "order": null
+        }
+      ]
+    },
+    "method_disclosed": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "The month and the notebook are described.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "I also put a paper notebook where the phone used to be, and I wrote down whatever made me want to reach for it.",
+          "start": 236,
+          "end": 347,
+          "order": null
+        }
+      ]
+    },
+    "fact_opinion_separated": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The benefit for sleep is stated as a fact.",
+      "evidence": []
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The text does not say that this is one person's experience.",
+      "evidence": []
+    }
+  },
+  "observations": [
+    {
+      "type": "stock_phrase",
+      "reason": "It is a common opening that adds no information.",
+      "purpose": "none",
+      "quote": "In today's fast-paced world",
+      "start": 0,
+      "end": 27
+    },
+    {
+      "type": "template",
+      "reason": "It announces a secret, but two of the sources give the same advice years earlier.",
+      "purpose": "none",
+      "quote": "Here is the truth nobody tells you",
+      "start": 59,
+      "end": 93
+    },
+    {
+      "type": "padding",
+      "reason": "It adds no information.",
+      "purpose": "emphasis",
+      "quote": "Let that sink in.",
+      "start": 136,
+      "end": 153
+    },
+    {
+      "type": "internal_repetition",
+      "reason": "It repeats the advice from the first paragraph.",
+      "purpose": "summary",
+      "quote": "So remember: keep your phone out of the bedroom.",
+      "start": 397,
+      "end": 445
+    },
+    {
+      "type": "stock_phrase",
+      "reason": "It is a common closing line.",
+      "purpose": "none",
+      "quote": "Your future self will thank you.",
+      "start": 446,
+      "end": 478
+    }
+  ],
+  "summary": {
+    "units": {
+      "total": 3,
+      "found_earlier": 1,
+      "not_found": 1,
+      "undetermined": 1
+    },
+    "claims": {
+      "core": 2,
+      "left_out": {
+        "supporting": 0,
+        "method": 0,
+        "not_factual": 1
+      },
+      "supported": 1,
+      "supported_new_conclusions": 1,
+      "supported_scope_extensions": 0,
+      "supported_independent_evidence": 1,
+      "supported_new_analysis_of_data": 0,
+      "supported_new_interpretation_or_link": 0,
+      "verified_contribution": {
+        "count": 1,
+        "of": 2,
+        "undetermined": 0
+      }
+    },
+    "length": {
+      "count": 92,
+      "unit": "words"
+    },
+    "repeated_passages": 2
+  },
+  "not_assessed": [],
+  "issues": []
+}

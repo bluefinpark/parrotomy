@@ -1,0 +1,312 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.0",
+  "bundle": "calendar-joke@eaee283d3a99",
+  "settings": {
+    "types": [
+      "Humor"
+    ],
+    "formats": [
+      "Comment"
+    ],
+    "focus": [
+      "Originality",
+      "Creative Contribution"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": null,
+    "sources": [
+      {
+        "id": "S1",
+        "title": "Older joke",
+        "url": null,
+        "published": null,
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S1"
+      }
+    ],
+    "origins": 1,
+    "evaluator_links": []
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U2",
+      "kind": "setup",
+      "lens": "creative",
+      "role": "core",
+      "statement": "An office calendar gives a farewell speech at a retirement party.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 0,
+          "end": 68,
+          "quote": "At the retirement party, the office calendar gave a farewell speech."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The earlier joke has no party, no speech, and no talking calendar.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Only the word \"calendar\" is shared.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The earlier setup is a plain statement, not a scene.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this scene.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "It joins a retirement farewell with a calendar that is about to run out.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "At the retirement party, the office calendar gave a farewell speech.",
+              "start": 0,
+              "end": 68,
+              "order": null
+            }
+          ]
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "recombination"
+      ],
+      "rarity": "Unseen",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": null,
+      "support": null,
+      "added": [
+        {
+          "type": "creation",
+          "what": "A small scene that gives the old pun a speaker and a reason to say it.",
+          "quote": "At the retirement party, the office calendar gave a farewell speech."
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "kind": "punchline",
+      "lens": "creative",
+      "role": "core",
+      "statement": "A calendar's days are numbered, in both senses of the phrase.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 70,
+          "end": 106,
+          "quote": "I always knew my days were numbered."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Both use the double meaning of a calendar's numbered days.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Its days are numbered.",
+              "start": 21,
+              "end": 43,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The key phrase is the same apart from person and tense.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Its days are numbered.",
+              "start": 21,
+              "end": 43,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_structure": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Both mention a calendar first and end on the pun.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "My calendar is full. Its days are numbered.",
+              "start": 0,
+              "end": 43,
+              "order": "earlier"
+            }
+          ]
+        },
+        "new_context": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The calendar now says the line itself, as a farewell at a retirement party.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "At the retirement party, the office calendar gave a farewell speech.",
+              "start": 0,
+              "end": 68,
+              "order": null
+            }
+          ]
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The pun itself is unchanged. The new setting is recorded separately.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "recontextualization"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": null,
+          "last_date": null,
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": null,
+      "support": null,
+      "added": []
+    }
+  ],
+  "document": null,
+  "observations": [
+    {
+      "type": "stock_phrase",
+      "reason": "It is a common idiom, used here for its double meaning.",
+      "purpose": "genre_convention",
+      "quote": "my days were numbered",
+      "start": 84,
+      "end": 105
+    }
+  ],
+  "summary": {
+    "units": {
+      "total": 2,
+      "found_earlier": 1,
+      "not_found": 1,
+      "undetermined": 0
+    },
+    "claims": null,
+    "length": {
+      "count": 18,
+      "unit": "words"
+    },
+    "repeated_passages": 0
+  },
+  "not_assessed": [],
+  "issues": []
+}

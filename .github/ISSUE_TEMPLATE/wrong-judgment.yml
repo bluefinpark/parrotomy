@@ -1,0 +1,35 @@
+name: Wrong judgment
+description: A report called something new, old, supported, or unsupported, and you disagree.
+labels: [judgment]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: The text or passage
+      description: Only paste text that you may share. Otherwise describe it and add a link.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did the report say?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it say, and why?
+      description: Quote the passage that shows it, and name the source and its date.
+    validations:
+      required: true
+  - type: input
+    id: evaluator
+    attributes:
+      label: AI model, version, and tools, if you know them
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights and privacy
+      options:
+        - label: I may share this text here, and it contains no private information.
+          required: true

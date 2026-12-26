@@ -1,0 +1,132 @@
+{
+  "format": "parrotomy/judgment",
+  "rules_version": "0.1.0",
+  "bundle": "calendar-joke@eaee283d3a99",
+  "evaluator": {
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person."
+  },
+  "sources_read": [
+    "S1"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "kind": "punchline",
+      "lens": "creative",
+      "role": "core",
+      "statement": "A calendar's days are numbered, in both senses of the phrase.",
+      "quotes": [
+        "I always knew my days were numbered."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Its days are numbered."
+            }
+          ],
+          "reason": "Both use the double meaning of a calendar's numbered days."
+        },
+        "same_wording": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Its days are numbered."
+            }
+          ],
+          "reason": "The key phrase is the same apart from person and tense."
+        },
+        "same_structure": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "My calendar is full. Its days are numbered."
+            }
+          ],
+          "reason": "Both mention a calendar first and end on the pun."
+        },
+        "new_context": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "At the retirement party, the office calendar gave a farewell speech."
+            }
+          ],
+          "reason": "The calendar now says the line itself, as a farewell at a retirement party."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The pun itself is unchanged. The new setting is recorded separately."
+        }
+      }
+    },
+    {
+      "id": "U2",
+      "kind": "setup",
+      "lens": "creative",
+      "role": "core",
+      "statement": "An office calendar gives a farewell speech at a retirement party.",
+      "quotes": [
+        "At the retirement party, the office calendar gave a farewell speech."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The earlier joke has no party, no speech, and no talking calendar."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Only the word \"calendar\" is shared."
+        },
+        "same_structure": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The earlier setup is a plain statement, not a scene."
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this scene."
+        },
+        "new_combination": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "At the retirement party, the office calendar gave a farewell speech."
+            }
+          ],
+          "reason": "It joins a retirement farewell with a calendar that is about to run out."
+        }
+      },
+      "added": [
+        {
+          "type": "creation",
+          "what": "A small scene that gives the old pun a speaker and a reason to say it.",
+          "quote": "At the retirement party, the office calendar gave a farewell speech."
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "stock_phrase",
+      "quote": "my days were numbered",
+      "reason": "It is a common idiom, used here for its double meaning.",
+      "purpose": "genre_convention"
+    }
+  ]
+}

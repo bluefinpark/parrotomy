@@ -1,0 +1,24 @@
+name: Bug
+description: The program fails or gives a result that breaks its own rules.
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the command and the full message. Remove private text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Node.js version and operating system
+      placeholder: Node.js 24, Windows 11
+    validations:
+      required: true

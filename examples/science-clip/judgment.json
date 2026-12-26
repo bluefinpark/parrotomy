@@ -1,0 +1,301 @@
+{
+  "format": "parrotomy/judgment",
+  "rules_version": "0.1.0",
+  "bundle": "science-clip@52022470b1e6",
+  "evaluator": {
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person."
+  },
+  "sources_read": [
+    "S1",
+    "S2"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "An octopus has three hearts: two serve the gills and one serves the rest of the body.",
+      "quotes": [
+        "Octopuses have three hearts. Two of them pump blood through the gills, and the third sends it around the rest of the body."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Two branchial hearts push blood through the gills. One systemic heart circulates it to the rest of the body."
+            }
+          ],
+          "reason": "The aquarium page describes the same three hearts and the same roles."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The facts are put in simpler, shorter words."
+        },
+        "same_structure": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "An octopus has three hearts. Two branchial hearts push blood through the gills. One systemic heart circulates it to the rest of the body."
+            }
+          ],
+          "reason": "Both give the number first, then the gill hearts, then the body heart."
+        },
+        "new_context": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Both texts explain octopus biology to a general audience."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The facts are related in the same way."
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The claim covers the same animals and conditions."
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip reports no data of its own."
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip analyzes nothing."
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip compares no sources."
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip explains a known fact."
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Two branchial hearts push blood through the gills. One systemic heart circulates it to the rest of the body."
+            }
+          ],
+          "reason": "The aquarium's page states the number and the roles."
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It says no more than the page does."
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No source disagrees."
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "The clip cites nothing."
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "The clip cites nothing."
+        }
+      },
+      "added": [
+        {
+          "type": "explanation",
+          "what": "It drops the technical terms \"branchial\" and \"systemic\", which makes the fact easier to follow.",
+          "quote": "Two of them pump blood through the gills"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "The octopus heart that serves the body stops beating while the animal swims.",
+      "quotes": [
+        "That third heart stops beating when the octopus swims."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The systemic heart stops beating while the animal swims"
+            }
+          ],
+          "reason": "The aquarium page states the same fact."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The facts are put in simpler, shorter words."
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "It is a single plain statement."
+        },
+        "new_context": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "Both texts explain octopus biology to a general audience."
+        },
+        "new_combination": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The facts are related in the same way."
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The claim covers the same animals and conditions."
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip reports no data of its own."
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip analyzes nothing."
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip compares no sources."
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The clip explains a known fact."
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The systemic heart stops beating while the animal swims"
+            }
+          ],
+          "reason": "The aquarium's page states it directly."
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "It says no more than the page does."
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "No source disagrees."
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "The clip cites nothing."
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "The clip cites nothing."
+        }
+      }
+    },
+    {
+      "id": "U3",
+      "kind": "punchline",
+      "lens": "creative",
+      "role": "core",
+      "statement": "Exercise literally breaks an octopus's heart, which is also the speaker's excuse for skipping the gym.",
+      "quotes": [
+        "So exercise literally breaks its heart, which is also my excuse for skipping the gym."
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "One source has the biology and the other has a different gym excuse. Neither has this joke."
+        },
+        "same_wording": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The words \"excuse for skipping the gym\" are shared, but the joke is not."
+        },
+        "same_structure": {
+          "answer": "NO",
+          "evidence": [],
+          "reason": "The earlier gym joke has no fact that sets it up."
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "evidence": [],
+          "reason": "No earlier source has this joke."
+        },
+        "new_combination": {
+          "answer": "YES",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "So exercise literally breaks its heart, which is also my excuse for skipping the gym."
+            }
+          ],
+          "reason": "It turns the stopped heart into a broken heart and uses it as a gym excuse."
+        }
+      },
+      "added": [
+        {
+          "type": "creation",
+          "what": "It links an animal fact, the idiom \"breaks its heart\", and a familiar gym excuse.",
+          "quote": "So exercise literally breaks its heart, which is also my excuse for skipping the gym."
+        }
+      ]
+    }
+  ],
+  "document_answers": {
+    "sources_traceable": {
+      "answer": "NO",
+      "evidence": [],
+      "reason": "The clip names no source."
+    },
+    "method_disclosed": {
+      "answer": "NOT_APPLICABLE",
+      "evidence": [],
+      "reason": "There is no data or analysis."
+    },
+    "fact_opinion_separated": {
+      "answer": "YES",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "So exercise literally breaks its heart, which is also my excuse for skipping the gym."
+        }
+      ],
+      "reason": "The joke is easy to tell apart from the facts."
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "evidence": [],
+      "reason": "The clip names no limits."
+    }
+  }
+}

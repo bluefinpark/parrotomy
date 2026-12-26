@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+
+# Local working material. Never publish private inputs or notes.
+/private/
+/local/
+*.local.*
+*.ko.md
+.env*

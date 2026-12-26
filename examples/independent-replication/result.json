@@ -1,0 +1,715 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.0",
+  "bundle": "independent-replication@441a919213dd",
+  "settings": {
+    "types": [
+      "Academic"
+    ],
+    "formats": [
+      "Article"
+    ],
+    "focus": [
+      "Originality",
+      "Evidence Quality"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common",
+      "knowledge"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": "2025-02-10",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "First study",
+        "url": null,
+        "published": "2024-03",
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S1"
+      }
+    ],
+    "origins": 1,
+    "evaluator_links": []
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "The tool reduced drafting time.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 0,
+          "end": 31,
+          "quote": "The tool reduced drafting time."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The first study reached the same conclusion.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The tool reduced drafting time.",
+              "start": 0,
+              "end": 31,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The sentence is identical.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The tool reduced drafting time.",
+              "start": 0,
+              "end": 31,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain statement.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The tool and the task are the same.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The claim joins nothing new.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The sample is new, but the text does not claim a different scope.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "A separate trial used writers who were not in the first study.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "We ran a separate trial with 24 writers who had not taken part in the first study.",
+              "start": 32,
+              "end": 114,
+              "order": null
+            }
+          ]
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The first study's data is not analyzed again.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Only one source is involved.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The conclusion is read in the same way.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The trial measured a fall in median drafting time.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "Median drafting time fell from 50 minutes to 38 minutes.",
+              "start": 115,
+              "end": 171,
+              "order": null
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The claim is limited to the tool and the measured time.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Both results point the same way.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The first study is mentioned, but the claim does not rely on it.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The first study is mentioned, but the claim does not rely on it.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "repetition"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [
+        "S1"
+      ],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": "2024-03",
+          "last_date": "2024-03",
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N0",
+        "evidence": "E2",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "candidate_only",
+        "origins": 1
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "A separate trial with 24 other writers reaches the same conclusion.",
+          "quote": "We ran a separate trial with 24 writers who had not taken part in the first study."
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Review time increased.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 173,
+          "end": 195,
+          "quote": "Review time increased."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The first study did not measure review time.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The first study has no such sentence.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain statement.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this conclusion.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It is a separate observation.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this conclusion.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Review time was measured in the new trial.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "In the same trial, editors spent a median of 21 minutes on each draft, up from 15 minutes.",
+              "start": 196,
+              "end": 286,
+              "order": null
+            }
+          ]
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The data is new, not existing.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Only one source is involved.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text reports a measurement and does not interpret it.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The trial measured a rise from 15 to 21 minutes.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "In the same trial, editors spent a median of 21 minutes on each draft, up from 15 minutes.",
+              "start": 196,
+              "end": 286,
+              "order": null
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The claim is limited to the measured change.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No source reports the opposite.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "original_creation_candidate"
+      ],
+      "rarity": "Unseen",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N2",
+        "evidence": "E2",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "candidate_only",
+        "origins": 1
+      },
+      "added": [
+        {
+          "type": "data",
+          "what": "It measures a cost that the first study left out.",
+          "quote": "In the same trial, editors spent a median of 21 minutes on each draft, up from 15 minutes."
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "Every team is now more productive.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 288,
+          "end": 322,
+          "quote": "Every team is now more productive."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The first study makes no claim about all teams or about productivity.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The first study has no such sentence.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain statement.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this conclusion.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It joins nothing.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this conclusion.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Neither productivity nor other teams were measured.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No analysis leads to the claim.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Only one source is involved.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No reasoning is given that others could examine.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "One trial of 24 writers says nothing about every team, and review time went up.",
+          "evidence": []
+        },
+        "claim_exceeds_evidence": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "\"Every team\" goes far beyond one trial.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "Every team is now more productive.",
+              "start": 288,
+              "end": 322,
+              "order": null
+            }
+          ]
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Longer reviews raise doubt, but nothing measures productivity directly.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "Nothing is cited for this claim.",
+          "evidence": []
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "original_creation_candidate"
+      ],
+      "rarity": "Unseen",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N2",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "Unsupported"
+      },
+      "support": {
+        "basis": null,
+        "origins": 0
+      },
+      "added": []
+    }
+  ],
+  "document": {
+    "sources_traceable": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "The new data comes from a described trial.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "We ran a separate trial with 24 writers who had not taken part in the first study.",
+          "start": 32,
+          "end": 114,
+          "order": null
+        }
+      ]
+    },
+    "method_disclosed": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "The sample and the measure are given.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "We ran a separate trial with 24 writers who had not taken part in the first study.",
+          "start": 32,
+          "end": 114,
+          "order": null
+        }
+      ]
+    },
+    "fact_opinion_separated": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The last sentence presents a generalization as a fact.",
+      "evidence": []
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The text names no limits.",
+      "evidence": []
+    }
+  },
+  "observations": [],
+  "summary": {
+    "units": {
+      "total": 3,
+      "found_earlier": 1,
+      "not_found": 2,
+      "undetermined": 0
+    },
+    "claims": {
+      "core": 3,
+      "left_out": {
+        "supporting": 0,
+        "method": 0,
+        "not_factual": 0
+      },
+      "supported": 2,
+      "supported_new_conclusions": 1,
+      "supported_scope_extensions": 0,
+      "supported_independent_evidence": 2,
+      "supported_new_analysis_of_data": 0,
+      "supported_new_interpretation_or_link": 0,
+      "verified_contribution": {
+        "count": 2,
+        "of": 3,
+        "undetermined": 0
+      }
+    },
+    "length": {
+      "count": 59,
+      "unit": "words"
+    },
+    "repeated_passages": 0
+  },
+  "not_assessed": [],
+  "issues": []
+}

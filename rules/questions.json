@@ -1,0 +1,217 @@
+{
+  "rules_version": "0.1.0",
+  "answers": {
+    "YES": "The evidence shows it.",
+    "NO": "The material was checked and it is not there.",
+    "UNKNOWN": "The material or access is not enough to decide.",
+    "NOT_APPLICABLE": "The question does not fit this unit."
+  },
+  "evidence_rules": {
+    "earlier": "At least one exact quote from a source that is earlier than the candidate.",
+    "unordered": "At least one exact quote from a later or undated source.",
+    "candidate": "At least one exact quote from the candidate.",
+    "source": "At least one exact quote from a source.",
+    "any": "At least one exact quote from the candidate or a source."
+  },
+  "groups": {
+    "common": "Asked for every unit, in every genre.",
+    "knowledge": "Asked only for units whose lens is \"knowledge\".",
+    "document": "Asked once for the whole text when the knowledge module is on."
+  },
+  "questions": [
+    {
+      "id": "same_idea",
+      "group": "common",
+      "ask": "Does any earlier source already contain this unit's core idea, claim, or joke mechanism?",
+      "guide": "Compare meaning, not wording. Sharing a topic, a phrase, or an occasion is not enough. A change of subject, time, number, condition, negation, or cause is a real difference. So is a change of certainty that rests on new evidence. Only sounding more certain is not. Quote every earlier source that matches, one quote each.",
+      "yes_evidence": "earlier",
+      "needs_full_read": ["NO"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": false
+    },
+    {
+      "id": "later_or_undated_match",
+      "group": "common",
+      "ask": "Does any later or undated source contain the same core idea?",
+      "guide": "This records spread or unclear order. It never proves that the idea came first.",
+      "when": "unordered_sources",
+      "yes_evidence": "unordered",
+      "needs_full_read": ["NO"],
+      "allow_not_applicable": true
+    },
+    {
+      "id": "same_wording",
+      "group": "common",
+      "ask": "Does any earlier source say it in the same or nearly the same words?",
+      "guide": "Nearly the same means that only small changes in grammar, person, or word order separate them. If the sentence was rebuilt or its key words were replaced, answer NO. Answer NOT_APPLICABLE when every matching source is in another language.",
+      "yes_evidence": "earlier",
+      "needs_full_read": ["NO"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "same_structure",
+      "group": "common",
+      "ask": "Does any earlier source develop it with the same structure, such as the order of an argument, a story, or a setup and punchline?",
+      "guide": "A structure that is standard for the genre counts as the same only when a supplied source shows it. Answer NOT_APPLICABLE for a single plain statement.",
+      "yes_evidence": "earlier",
+      "needs_full_read": ["NO"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "new_context",
+      "group": "common",
+      "ask": "Does this unit move an earlier idea into a setting, audience, or use that no supplied source has?",
+      "guide": "Quote the part of the candidate that shows the new setting. Answer NOT_APPLICABLE when no earlier source has the idea.",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "new_combination",
+      "group": "common",
+      "ask": "Does this unit join elements in a relationship that no supplied source has?",
+      "guide": "The elements may be common. Judge the relationship between them, such as a joke that links two subjects. Statements that only stand next to each other are not joined. When only the setting is new, answer YES to new_context and NO here.",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "new_adaptation",
+      "group": "common",
+      "ask": "Does the candidate rework an idea from another language for a new language or culture, beyond translating it?",
+      "guide": "A literal translation is NO. Replacing a reference, a pun, or a social setting so that it works in the new language is YES.",
+      "when": "other_language_sources",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "extends_scope",
+      "group": "knowledge",
+      "ask": "Does this unit extend an earlier conclusion to a materially different scope or condition?",
+      "guide": "The text must deal with the new scope. Dropping a hedge such as \"often\", or generalizing without support, is not an extension. Answer NOT_APPLICABLE when no earlier source has the conclusion.",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "new_independent_data",
+      "group": "knowledge",
+      "ask": "Does the candidate report data for this claim that was collected independently of every supplied source?",
+      "guide": "A new sample, a replication, or first-hand observation counts. Citing the same study again does not.",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "new_analysis_of_existing_data",
+      "group": "knowledge",
+      "ask": "Does the candidate newly analyze or check data that already existed?",
+      "guide": "Restating a published result is NO. Recalculating it, or testing it another way, is YES.",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "new_link_between_sources",
+      "group": "knowledge",
+      "ask": "Does the candidate draw a meaningful comparison or relationship between sources that none of them draws?",
+      "guide": "Listing sources side by side is NO.",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "new_interpretation",
+      "group": "knowledge",
+      "ask": "Does the candidate offer an interpretation, hypothesis, or prediction that no supplied source has and that others could examine?",
+      "guide": "A bare opinion with no reasoning is NO. A hypothesis that is clearly labeled as one can be YES even when it is not yet proven.",
+      "yes_evidence": "candidate",
+      "needs_full_read": ["YES"],
+      "needs_earlier_source": true,
+      "allow_not_applicable": true
+    },
+    {
+      "id": "evidence_supports_claim",
+      "group": "knowledge",
+      "ask": "Does evidence in the material directly support this claim?",
+      "guide": "Quote the evidence, not the claim. Data or an observation can support a claim, including data that the candidate reports. So can a source that is responsible for the fact, such as an official notice or an expert reference page. Another text that only repeats the claim cannot. Answer NOT_APPLICABLE for an opinion or a clearly labeled hypothesis.",
+      "yes_evidence": "any",
+      "allow_not_applicable": true
+    },
+    {
+      "id": "claim_exceeds_evidence",
+      "group": "knowledge",
+      "ask": "Does the claim go further than its evidence, for example beyond the sample, the conditions, or a correlation?",
+      "guide": "Quote the wording that goes too far. Answer NOT_APPLICABLE when there is no evidence to compare it with.",
+      "yes_evidence": "candidate",
+      "allow_not_applicable": true
+    },
+    {
+      "id": "evidence_contradicts_claim",
+      "group": "knowledge",
+      "ask": "Does any evidence in the material contradict this claim?",
+      "guide": "Look for it actively, and quote it even when other evidence supports the claim. Evidence contradicts a claim when both cannot be true as worded. If it only raises doubt, answer NO and say so in the reason.",
+      "yes_evidence": "any",
+      "needs_full_read": ["NO"],
+      "allow_not_applicable": true
+    },
+    {
+      "id": "cited_work_exists",
+      "group": "knowledge",
+      "ask": "If the candidate cites a work for this claim, was that work found?",
+      "guide": "A work is cited when the candidate relies on it for this claim. A passing mention is not a citation. Answer NOT_APPLICABLE when nothing is cited, and UNKNOWN when you could not look it up. Do not rely on memory.",
+      "yes_evidence": "source",
+      "allow_not_applicable": true
+    },
+    {
+      "id": "cited_work_supports_claim",
+      "group": "knowledge",
+      "ask": "Does the cited work itself state or show what the candidate says it does?",
+      "guide": "Judge the text of the cited work. Answer UNKNOWN when only its title or abstract was available and that is not enough.",
+      "yes_evidence": "source",
+      "allow_not_applicable": true
+    },
+    {
+      "id": "sources_traceable",
+      "group": "document",
+      "ask": "Can a reader trace the text's factual claims to identifiable sources or first-hand data?",
+      "guide": "Quote one example.",
+      "yes_evidence": "candidate",
+      "allow_not_applicable": true
+    },
+    {
+      "id": "method_disclosed",
+      "group": "document",
+      "ask": "Does the text say how its data or analysis was produced?",
+      "guide": "Answer NOT_APPLICABLE when it presents no data or analysis.",
+      "yes_evidence": "candidate",
+      "allow_not_applicable": true
+    },
+    {
+      "id": "fact_opinion_separated",
+      "group": "document",
+      "ask": "Does the text separate facts from opinion or speculation?",
+      "guide": "Answer NOT_APPLICABLE when it contains only one of them.",
+      "yes_evidence": "candidate",
+      "allow_not_applicable": true
+    },
+    {
+      "id": "limits_disclosed",
+      "group": "document",
+      "ask": "Does the text state the limits of its claims?",
+      "guide": "Quote the limit.",
+      "yes_evidence": "candidate",
+      "allow_not_applicable": true
+    }
+  ]
+}

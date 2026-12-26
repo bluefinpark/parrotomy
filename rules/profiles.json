@@ -1,0 +1,42 @@
+{
+  "types": [
+    { "id": "Informational", "modules": ["knowledge"] },
+    { "id": "Educational", "modules": ["knowledge"] },
+    { "id": "Academic", "modules": ["knowledge"] },
+    { "id": "Journalistic", "modules": ["knowledge"] },
+    { "id": "Analytical", "modules": ["knowledge"] },
+    { "id": "Opinion", "modules": ["knowledge"] },
+    { "id": "Creative", "modules": [] },
+    { "id": "Entertainment", "modules": [] },
+    { "id": "Humor", "modules": [] },
+    { "id": "Marketing", "modules": ["knowledge"] },
+    { "id": "Technical", "modules": ["knowledge"] },
+    { "id": "Fiction", "modules": [] },
+    { "id": "Other", "modules": ["knowledge"] }
+  ],
+  "formats": [
+    { "id": "Article" },
+    { "id": "Social Media Post" },
+    { "id": "Comment" },
+    { "id": "Research Paper" },
+    { "id": "Video", "not_in_text": "visuals, editing, and sound" },
+    { "id": "Podcast", "not_in_text": "voice, delivery, and sound" },
+    { "id": "Meme", "not_in_text": "the image and its layout" },
+    { "id": "Advertisement", "not_in_text": "images, layout, and sound" },
+    { "id": "Speech", "not_in_text": "delivery" },
+    { "id": "Code" },
+    { "id": "Image", "not_in_text": "the image itself" },
+    { "id": "Other" }
+  ],
+  "focus": [
+    { "id": "Originality", "modules": [] },
+    { "id": "Rarity", "modules": [] },
+    { "id": "Repetition", "modules": [] },
+    { "id": "Factual Accuracy", "modules": ["knowledge"] },
+    { "id": "Evidence Quality", "modules": ["knowledge"] },
+    { "id": "Analytical Depth", "modules": ["knowledge"] },
+    { "id": "Creative Contribution", "modules": [] },
+    { "id": "Information Density", "modules": [] }
+  ],
+  "automatic_modules": ["knowledge"]
+}

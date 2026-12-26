@@ -1,0 +1,38 @@
+{
+  "format": "parrotomy/bundle",
+  "rules_version": "0.1.0",
+  "id": "independent-replication",
+  "candidate": {
+    "title": "A second trial of the drafting tool",
+    "text": "The tool reduced drafting time. We ran a separate trial with 24 writers who had not taken part in the first study. Median drafting time fell from 50 minutes to 38 minutes.\n\nReview time increased. In the same trial, editors spent a median of 21 minutes on each draft, up from 15 minutes.\n\nEvery team is now more productive.\n",
+    "language": "en",
+    "published": "2025-02-10"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "First study",
+      "text": "The tool reduced drafting time. In a study of 12 writers at one company, median drafting time fell from 55 minutes to 41 minutes. The study did not measure review time.\n",
+      "language": "en",
+      "published": "2024-03",
+      "access": "full"
+    }
+  ],
+  "profile": {
+    "types": [
+      "Academic"
+    ],
+    "formats": [
+      "Article"
+    ],
+    "focus": [
+      "Originality",
+      "Evidence Quality"
+    ],
+    "chosen_by": "user"
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "length_unit": {
+    "default": "words",
+    "characters": ["ja", "km", "lo", "my", "th", "zh"]
+  },
+  "minimum_quote_length": { "words": 8, "characters": 4 },
+  "tested": {
+    "engine": ["en"],
+    "evaluation": []
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.0",
+  "bundle": "reworded-claim@c4b4346e6f8d",
+  "settings": {
+    "types": [
+      "Informational"
+    ],
+    "formats": [
+      "Social Media Post"
+    ],
+    "focus": [
+      "Originality",
+      "Repetition"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common",
+      "knowledge"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": null,
+    "sources": [
+      {
+        "id": "S1",
+        "title": "Notice posted by the library",
+        "url": null,
+        "published": null,
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S1"
+      }
+    ],
+    "origins": 1,
+    "evaluator_links": []
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "The library now opens two hours earlier on Sundays.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 0,
+          "end": 77,
+          "quote": "On Sundays, the library now opens its doors two hours sooner than it used to."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Both say that the library opens two hours earlier on Sundays.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The library now opens two hours earlier on Sundays.",
+              "start": 0,
+              "end": 51,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The sentence is rebuilt, with \"opens its doors\" and \"sooner than it used to\".",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "A single factual statement has no structure to compare.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The place, day, and change are the same.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Nothing is joined to the fact.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The same change is described, with no new condition.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text reports no observation of its own.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text analyzes nothing.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Only one source is involved.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The text only states the fact.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The library itself announced the change.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The library now opens two hours earlier on Sundays.",
+              "start": 0,
+              "end": 51,
+              "order": "earlier"
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The claim matches the notice.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The notice agrees with it.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The text cites nothing.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "reformulation"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": null,
+          "last_date": null,
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N0",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "sources_only",
+        "origins": 1
+      },
+      "added": []
+    }
+  ],
+  "document": {
+    "sources_traceable": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The text names no source for the change.",
+      "evidence": []
+    },
+    "method_disclosed": {
+      "answer": "NOT_APPLICABLE",
+      "reported": "NOT_APPLICABLE",
+      "withdrawn": null,
+      "reason": "There is no data or analysis.",
+      "evidence": []
+    },
+    "fact_opinion_separated": {
+      "answer": "NOT_APPLICABLE",
+      "reported": "NOT_APPLICABLE",
+      "withdrawn": null,
+      "reason": "There is no opinion.",
+      "evidence": []
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The text names no limits, such as a start date.",
+      "evidence": []
+    }
+  },
+  "observations": [],
+  "summary": {
+    "units": {
+      "total": 1,
+      "found_earlier": 1,
+      "not_found": 0,
+      "undetermined": 0
+    },
+    "claims": {
+      "core": 1,
+      "left_out": {
+        "supporting": 0,
+        "method": 0,
+        "not_factual": 0
+      },
+      "supported": 1,
+      "supported_new_conclusions": 0,
+      "supported_scope_extensions": 0,
+      "supported_independent_evidence": 0,
+      "supported_new_analysis_of_data": 0,
+      "supported_new_interpretation_or_link": 0,
+      "verified_contribution": {
+        "count": 0,
+        "of": 1,
+        "undetermined": 0
+      }
+    },
+    "length": {
+      "count": 15,
+      "unit": "words"
+    },
+    "repeated_passages": 0
+  },
+  "not_assessed": [],
+  "issues": []
+}

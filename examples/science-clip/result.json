@@ -1,0 +1,638 @@
+{
+  "format": "parrotomy/result",
+  "rules_version": "0.1.0",
+  "bundle": "science-clip@52022470b1e6",
+  "settings": {
+    "types": [
+      "Educational",
+      "Humor"
+    ],
+    "formats": [
+      "Video"
+    ],
+    "focus": [
+      "Originality",
+      "Factual Accuracy"
+    ],
+    "chosen_by": "user",
+    "modules": [
+      "common",
+      "knowledge"
+    ],
+    "suggested": null
+  },
+  "scope": {
+    "search": "supplied_only",
+    "pool": "personal",
+    "candidate_language": "en",
+    "candidate_published": null,
+    "sources": [
+      {
+        "id": "S1",
+        "title": "Aquarium page about octopuses",
+        "url": null,
+        "published": null,
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S1"
+      },
+      {
+        "id": "S2",
+        "title": "Older gym joke",
+        "url": null,
+        "published": null,
+        "language": "en",
+        "order": "earlier",
+        "access": "full",
+        "access_note": null,
+        "read": true,
+        "origin": "S2"
+      }
+    ],
+    "origins": 2,
+    "evaluator_links": []
+  },
+  "evaluator": {
+    "version": null,
+    "tools": [],
+    "date": null,
+    "conditions": "Written by hand to show the format. Not yet reviewed by a second person.",
+    "kind": "reference",
+    "name": "Parrotomy example answers",
+    "benchmark_status": "Unverified"
+  },
+  "units": [
+    {
+      "id": "U1",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "An octopus has three hearts: two serve the gills and one serves the rest of the body.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 0,
+          "end": 122,
+          "quote": "Octopuses have three hearts. Two of them pump blood through the gills, and the third sends it around the rest of the body."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The aquarium page describes the same three hearts and the same roles.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Two branchial hearts push blood through the gills. One systemic heart circulates it to the rest of the body.",
+              "start": 29,
+              "end": 137,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The facts are put in simpler, shorter words.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "Both give the number first, then the gill hearts, then the body heart.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "An octopus has three hearts. Two branchial hearts push blood through the gills. One systemic heart circulates it to the rest of the body.",
+              "start": 0,
+              "end": 137,
+              "order": "earlier"
+            }
+          ]
+        },
+        "new_context": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Both texts explain octopus biology to a general audience.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The facts are related in the same way.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The claim covers the same animals and conditions.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip reports no data of its own.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip analyzes nothing.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip compares no sources.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip explains a known fact.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The aquarium's page states the number and the roles.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "Two branchial hearts push blood through the gills. One systemic heart circulates it to the rest of the body.",
+              "start": 29,
+              "end": 137,
+              "order": "earlier"
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It says no more than the page does.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No source disagrees.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The clip cites nothing.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The clip cites nothing.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "reformulation"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": null,
+          "last_date": null,
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N0",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "sources_only",
+        "origins": 1
+      },
+      "added": [
+        {
+          "type": "explanation",
+          "what": "It drops the technical terms \"branchial\" and \"systemic\", which makes the fact easier to follow.",
+          "quote": "Two of them pump blood through the gills"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "claim",
+      "lens": "knowledge",
+      "role": "core",
+      "statement": "The octopus heart that serves the body stops beating while the animal swims.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 124,
+          "end": 178,
+          "quote": "That third heart stops beating when the octopus swims."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The aquarium page states the same fact.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The systemic heart stops beating while the animal swims",
+              "start": 138,
+              "end": 193,
+              "order": "earlier"
+            }
+          ]
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The facts are put in simpler, shorter words.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "It is a single plain statement.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "Both texts explain octopus biology to a general audience.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The facts are related in the same way.",
+          "evidence": []
+        },
+        "extends_scope": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The claim covers the same animals and conditions.",
+          "evidence": []
+        },
+        "new_independent_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip reports no data of its own.",
+          "evidence": []
+        },
+        "new_analysis_of_existing_data": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip analyzes nothing.",
+          "evidence": []
+        },
+        "new_link_between_sources": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip compares no sources.",
+          "evidence": []
+        },
+        "new_interpretation": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The clip explains a known fact.",
+          "evidence": []
+        },
+        "evidence_supports_claim": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "The aquarium's page states it directly.",
+          "evidence": [
+            {
+              "source": "S1",
+              "quote": "The systemic heart stops beating while the animal swims",
+              "start": 138,
+              "end": 193,
+              "order": "earlier"
+            }
+          ]
+        },
+        "claim_exceeds_evidence": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "It says no more than the page does.",
+          "evidence": []
+        },
+        "evidence_contradicts_claim": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "No source disagrees.",
+          "evidence": []
+        },
+        "cited_work_exists": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The clip cites nothing.",
+          "evidence": []
+        },
+        "cited_work_supports_claim": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "The clip cites nothing.",
+          "evidence": []
+        }
+      },
+      "comparison": "found_earlier",
+      "relations": [
+        "reformulation"
+      ],
+      "rarity": "Unknown",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [
+            "S1"
+          ],
+          "distinct_texts": 1,
+          "origins": 1,
+          "first_date": null,
+          "last_date": null,
+          "languages": [
+            "en"
+          ],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": {
+        "novelty": "N0",
+        "evidence": "E0",
+        "analysis": "A0",
+        "support": "Supported"
+      },
+      "support": {
+        "basis": "sources_only",
+        "origins": 1
+      },
+      "added": []
+    },
+    {
+      "id": "U3",
+      "kind": "punchline",
+      "lens": "creative",
+      "role": "core",
+      "statement": "Exercise literally breaks an octopus's heart, which is also the speaker's excuse for skipping the gym.",
+      "merged_units": [],
+      "locations": [
+        {
+          "start": 179,
+          "end": 264,
+          "quote": "So exercise literally breaks its heart, which is also my excuse for skipping the gym."
+        }
+      ],
+      "answers": {
+        "same_idea": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "One source has the biology and the other has a different gym excuse. Neither has this joke.",
+          "evidence": []
+        },
+        "same_wording": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The words \"excuse for skipping the gym\" are shared, but the joke is not.",
+          "evidence": []
+        },
+        "same_structure": {
+          "answer": "NO",
+          "reported": "NO",
+          "withdrawn": null,
+          "reason": "The earlier gym joke has no fact that sets it up.",
+          "evidence": []
+        },
+        "new_context": {
+          "answer": "NOT_APPLICABLE",
+          "reported": "NOT_APPLICABLE",
+          "withdrawn": null,
+          "reason": "No earlier source has this joke.",
+          "evidence": []
+        },
+        "new_combination": {
+          "answer": "YES",
+          "reported": "YES",
+          "withdrawn": null,
+          "reason": "It turns the stopped heart into a broken heart and uses it as a gym excuse.",
+          "evidence": [
+            {
+              "source": "candidate",
+              "quote": "So exercise literally breaks its heart, which is also my excuse for skipping the gym.",
+              "start": 179,
+              "end": 264,
+              "order": null
+            }
+          ]
+        }
+      },
+      "comparison": "not_found",
+      "relations": [
+        "recombination"
+      ],
+      "rarity": "Unseen",
+      "wording_found_in": [],
+      "observed": {
+        "earlier": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "later": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        },
+        "undated": {
+          "sources": [],
+          "distinct_texts": 0,
+          "origins": 0,
+          "first_date": null,
+          "last_date": null,
+          "languages": [],
+          "platforms": []
+        }
+      },
+      "codes": null,
+      "support": null,
+      "added": [
+        {
+          "type": "creation",
+          "what": "It links an animal fact, the idiom \"breaks its heart\", and a familiar gym excuse.",
+          "quote": "So exercise literally breaks its heart, which is also my excuse for skipping the gym."
+        }
+      ]
+    }
+  ],
+  "document": {
+    "sources_traceable": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The clip names no source.",
+      "evidence": []
+    },
+    "method_disclosed": {
+      "answer": "NOT_APPLICABLE",
+      "reported": "NOT_APPLICABLE",
+      "withdrawn": null,
+      "reason": "There is no data or analysis.",
+      "evidence": []
+    },
+    "fact_opinion_separated": {
+      "answer": "YES",
+      "reported": "YES",
+      "withdrawn": null,
+      "reason": "The joke is easy to tell apart from the facts.",
+      "evidence": [
+        {
+          "source": "candidate",
+          "quote": "So exercise literally breaks its heart, which is also my excuse for skipping the gym.",
+          "start": 179,
+          "end": 264,
+          "order": null
+        }
+      ]
+    },
+    "limits_disclosed": {
+      "answer": "NO",
+      "reported": "NO",
+      "withdrawn": null,
+      "reason": "The clip names no limits.",
+      "evidence": []
+    }
+  },
+  "observations": [],
+  "summary": {
+    "units": {
+      "total": 3,
+      "found_earlier": 2,
+      "not_found": 1,
+      "undetermined": 0
+    },
+    "claims": {
+      "core": 2,
+      "left_out": {
+        "supporting": 0,
+        "method": 0,
+        "not_factual": 0
+      },
+      "supported": 2,
+      "supported_new_conclusions": 0,
+      "supported_scope_extensions": 0,
+      "supported_independent_evidence": 0,
+      "supported_new_analysis_of_data": 0,
+      "supported_new_interpretation_or_link": 0,
+      "verified_contribution": {
+        "count": 0,
+        "of": 2,
+        "undetermined": 0
+      }
+    },
+    "length": {
+      "count": 47,
+      "unit": "words"
+    },
+    "repeated_passages": 0
+  },
+  "not_assessed": [
+    "Video: only text was supplied, so visuals, editing, and sound were not evaluated."
+  ],
+  "issues": []
+}

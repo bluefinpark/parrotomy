@@ -1,0 +1,16 @@
+{
+  "name": "parrotomy",
+  "version": "0.1.0",
+  "description": "An open-source framework for evaluating the originality, rarity, and contribution of content across domains.",
+  "private": true,
+  "type": "module",
+  "license": "(Apache-2.0 AND CC-BY-4.0)",
+  "engines": { "node": ">=22.12" },
+  "bin": { "parrotomy": "bin/parrotomy.js" },
+  "exports": { ".": "./src/index.js" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "sync": "node scripts/sync.js",
+    "check": "node scripts/sync.js --check && node scripts/check-public.js"
+  }
+}

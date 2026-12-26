@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parrotomy judgment record",
+  "description": "The answers of one evaluator about one bundle. It holds no totals and no category codes. The engine derives those.",
+  "type": "object",
+  "required": ["format", "rules_version", "bundle", "evaluator", "sources_read", "units"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "parrotomy/judgment" },
+    "rules_version": { "type": "string" },
+    "bundle": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*@[0-9a-f]{12}$", "description": "The bundle id and fingerprint, copied from the prompt." },
+    "evaluator": {
+      "type": "object",
+      "required": ["kind", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["model", "human", "reference"], "description": "\"reference\" means a hand-written example, not a model run." },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": ["string", "null"] },
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "date": { "type": ["string", "null"] },
+        "conditions": { "type": ["string", "null"] }
+      }
+    },
+    "suggested_profile": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "types": { "type": "array", "items": { "type": "string" } },
+        "formats": { "type": "array", "items": { "type": "string" } },
+        "focus": { "type": "array", "items": { "type": "string" } },
+        "reason": { "type": "string" }
+      }
+    },
+    "sources_read": { "type": "array", "items": { "type": "string" }, "description": "Sources whose supplied text the evaluator read completely." },
+    "source_links": {
+      "type": "array",
+      "description": "Sources that the evaluator found to share one origin.",
+      "items": {
+        "type": "object",
+        "required": ["source", "copy_of", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "copy_of": { "type": "string" },
+          "kind": { "enum": ["repost", "translation", "summary", "same_data"] },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "units": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unit" } },
+    "document_answers": { "$ref": "#/$defs/answers" },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "quote", "reason", "purpose"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["stock_phrase", "template", "vague", "padding", "internal_repetition"] },
+          "quote": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "purpose": { "enum": ["none", "unclear", "emphasis", "parody", "genre_convention", "summary"] }
+        }
+      }
+    },
+    "not_assessed": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "unit": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$" },
+        "kind": { "type": "string", "minLength": 1 },
+        "lens": { "enum": ["creative", "knowledge"] },
+        "role": { "enum": ["core", "supporting", "method"] },
+        "statement": { "type": "string", "minLength": 1 },
+        "quotes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "One exact quote for each place where the unit appears." },
+        "same_as": { "type": "string", "description": "Set when this unit repeats another unit's meaning." },
+        "answers": { "$ref": "#/$defs/answers" },
+        "added": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "what", "quote"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "enum": ["explanation", "interpretation", "verification", "data", "application", "context", "synthesis", "creation", "adaptation"] },
+              "what": { "type": "string", "minLength": 1 },
+              "quote": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "answers": { "type": "object", "additionalProperties": { "$ref": "#/$defs/answer" } },
+    "answer": {
+      "type": "object",
+      "required": ["answer", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "answer": { "enum": ["YES", "NO", "UNKNOWN", "NOT_APPLICABLE"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "quote"],
+            "additionalProperties": false,
+            "properties": {
+              "source": { "type": "string", "description": "A source id, or \"candidate\"." },
+              "quote": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

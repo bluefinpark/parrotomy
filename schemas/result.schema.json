@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parrotomy result",
+  "description": "The checked answers and everything the engine derived from them. The readable report shows the same data. Positions are UTF-16 offsets, as in JavaScript's String.slice.",
+  "type": "object",
+  "required": ["format", "rules_version", "bundle", "settings", "scope", "evaluator", "units", "document", "observations", "summary", "not_assessed", "issues"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "parrotomy/result" },
+    "rules_version": { "type": "string" },
+    "bundle": { "type": "string" },
+    "settings": {
+      "type": "object",
+      "required": ["types", "formats", "focus", "chosen_by", "modules", "suggested"],
+      "additionalProperties": false,
+      "properties": {
+        "types": { "$ref": "#/$defs/strings" },
+        "formats": { "$ref": "#/$defs/strings" },
+        "focus": { "$ref": "#/$defs/strings" },
+        "chosen_by": { "type": "string" },
+        "modules": { "$ref": "#/$defs/strings" },
+        "suggested": { "type": ["object", "null"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["search", "pool", "candidate_language", "candidate_published", "sources", "origins", "evaluator_links"],
+      "properties": {
+        "search": { "enum": ["none", "supplied_only", "web"] },
+        "origins": { "type": "integer", "minimum": 0 },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "url", "published", "language", "order", "access", "access_note", "read", "origin"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "$ref": "#/$defs/optional" },
+              "url": { "$ref": "#/$defs/optional" },
+              "published": { "$ref": "#/$defs/optional" },
+              "language": { "type": "string" },
+              "order": { "enum": ["earlier", "later", "undated"] },
+              "access": { "enum": ["full", "excerpt", "failed"] },
+              "access_note": { "$ref": "#/$defs/optional" },
+              "read": { "type": "boolean" },
+              "origin": { "type": "string", "description": "The first member of the group of sources that share one origin." }
+            }
+          }
+        }
+      }
+    },
+    "evaluator": {
+      "type": "object",
+      "required": ["kind", "name", "version", "tools", "date", "conditions", "benchmark_status"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["model", "human", "reference"] },
+        "name": { "type": "string" },
+        "version": { "$ref": "#/$defs/optional" },
+        "tools": { "$ref": "#/$defs/strings" },
+        "date": { "$ref": "#/$defs/optional" },
+        "conditions": { "$ref": "#/$defs/optional" },
+        "benchmark_status": { "enum": ["Unverified"], "description": "No reviewed benchmark exists yet, so no other value is possible." }
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "lens", "role", "statement", "merged_units", "locations", "answers", "comparison", "relations", "rarity", "wording_found_in", "observed", "codes", "support", "added"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "lens": { "enum": ["creative", "knowledge"] },
+          "role": { "enum": ["core", "supporting", "method"] },
+          "statement": { "type": "string" },
+          "merged_units": { "$ref": "#/$defs/strings" },
+          "locations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/span" } },
+          "answers": { "$ref": "#/$defs/answers" },
+          "comparison": { "enum": ["found_earlier", "not_found", "not_searched", "insufficient_material", "order_unclear", "undetermined"] },
+          "relations": { "$ref": "#/$defs/strings" },
+          "rarity": { "enum": ["Unseen", "Unknown"] },
+          "wording_found_in": { "type": "array", "items": { "type": "string" }, "description": "Earlier sources that contain the unit's exact words, found by the engine." },
+          "observed": {
+            "type": "object",
+            "required": ["earlier", "later", "undated"],
+            "additionalProperties": false,
+            "properties": {
+              "earlier": { "$ref": "#/$defs/observed" },
+              "later": { "$ref": "#/$defs/observed" },
+              "undated": { "$ref": "#/$defs/observed" }
+            }
+          },
+          "codes": {
+            "type": ["object", "null"],
+            "required": ["novelty", "evidence", "analysis", "support"],
+            "additionalProperties": false,
+            "properties": {
+              "novelty": { "enum": ["N0", "N1", "N2", "NU"] },
+              "evidence": { "enum": ["E0", "E1", "E2", "EU"] },
+              "analysis": { "enum": ["A0", "A1", "A2", "AU"] },
+              "support": { "enum": ["Supported", "Partial", "Unsupported", "Contradicted", "NotFactual", "Unknown"] }
+            }
+          },
+          "support": {
+            "type": ["object", "null"],
+            "required": ["basis", "origins"],
+            "additionalProperties": false,
+            "properties": {
+              "basis": { "enum": [null, "candidate_only", "sources_only", "candidate_and_sources"] },
+              "origins": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "added": { "type": "array" }
+        }
+      }
+    },
+    "document": {
+      "type": ["object", "null"],
+      "additionalProperties": { "$ref": "#/$defs/answer" }
+    },
+    "observations": { "type": "array" },
+    "summary": {
+      "type": "object",
+      "required": ["units", "claims", "length", "repeated_passages"],
+      "additionalProperties": false,
+      "properties": {
+        "units": {
+          "type": "object",
+          "required": ["total", "found_earlier", "not_found", "undetermined"],
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "claims": {
+          "type": ["object", "null"],
+          "required": ["core", "left_out", "supported", "supported_new_conclusions", "supported_scope_extensions", "supported_independent_evidence", "supported_new_analysis_of_data", "supported_new_interpretation_or_link", "verified_contribution"],
+          "properties": {
+            "verified_contribution": {
+              "type": ["object", "null"],
+              "description": "Null when there is no main factual claim to count.",
+              "required": ["count", "of", "undetermined"],
+              "additionalProperties": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "length": {
+          "type": "object",
+          "required": ["count", "unit"],
+          "properties": { "count": { "type": "integer", "minimum": 0 }, "unit": { "enum": ["words", "characters"] } }
+        },
+        "repeated_passages": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "not_assessed": { "$ref": "#/$defs/strings" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "where", "effect", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string" },
+          "where": { "type": "string" },
+          "effect": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "optional": { "type": ["string", "null"] },
+    "span": {
+      "type": "object",
+      "required": ["start", "end", "quote"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "quote": { "type": "string" }
+      }
+    },
+    "observed": {
+      "type": "object",
+      "required": ["sources", "distinct_texts", "origins", "first_date", "last_date", "languages", "platforms"],
+      "additionalProperties": false,
+      "properties": {
+        "sources": { "$ref": "#/$defs/strings" },
+        "distinct_texts": { "type": "integer", "minimum": 0 },
+        "origins": { "type": "integer", "minimum": 0 },
+        "first_date": { "$ref": "#/$defs/optional" },
+        "last_date": { "$ref": "#/$defs/optional" },
+        "languages": { "$ref": "#/$defs/strings" },
+        "platforms": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "answers": { "type": "object", "additionalProperties": { "$ref": "#/$defs/answer" } },
+    "answer": {
+      "type": "object",
+      "required": ["answer", "reported", "withdrawn", "reason", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "answer": { "enum": ["YES", "NO", "UNKNOWN", "NOT_APPLICABLE"] },
+        "reported": { "enum": [null, "YES", "NO", "UNKNOWN", "NOT_APPLICABLE"], "description": "What the evaluator wrote. Null when the question was not answered." },
+        "withdrawn": { "type": ["string", "null"], "description": "Why the engine replaced the reported answer with UNKNOWN." },
+        "reason": { "type": "string" },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "quote", "start", "end", "order"],
+            "additionalProperties": false,
+            "properties": {
+              "source": { "type": "string" },
+              "quote": { "type": "string" },
+              "start": { "type": "integer", "minimum": 0 },
+              "end": { "type": "integer", "minimum": 0 },
+              "order": { "enum": [null, "earlier", "later", "undated"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
