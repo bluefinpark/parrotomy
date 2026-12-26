@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/result",
   "rules_version": "0.1.1",
-  "bundle": "forgotten-training@f70d5f618dfb",
+  "bundle": "forgotten-training@0f495816982d",
   "settings": {
     "types": [
       "Informational",
@@ -58,13 +58,13 @@
       "kind": "claim",
       "lens": "knowledge",
       "role": "core",
-      "statement": "A day after learning, only about a third of the material was left.",
+      "statement": "Learning something by heart again a day later saves only about a third of the first work.",
       "merged_units": [],
       "locations": [
         {
           "start": 0,
-          "end": 50,
-          "quote": "A day after learning, only about a third was left."
+          "end": 98,
+          "quote": "Learn something by heart, learn it again a day later, and you save only about a third of the work."
         }
       ],
       "answers": {
@@ -72,13 +72,13 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "The study already reports the same share after the same time.",
+          "reason": "The study already reports the same share of the first work saved after the same time.",
           "evidence": [
             {
               "source": "S1",
-              "quote": "After 24 hours about a third still remained",
+              "quote": "After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect.",
               "start": 707,
-              "end": 750,
+              "end": 856,
               "order": "earlier"
             }
           ]
@@ -101,13 +101,13 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "The study used series of syllables. The text is about a course at work.",
+          "reason": "The study used series of syllables. The text is about a checklist from a course at work.",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "we found it again for our safety training",
-              "start": 108,
-              "end": 149,
+              "quote": "we found it again for the checklist from our safety training",
+              "start": 156,
+              "end": 216,
               "order": null
             }
           ]
@@ -123,13 +123,13 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "It goes from one person and syllables to 32 people and a real course, and it measures them.",
+          "reason": "It goes from one person and syllables to 32 people and a real checklist, and it measures them.",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18.",
-              "start": 151,
-              "end": 244,
+              "quote": "32 of us learned it until we could say it without a mistake, which took a median of 30 minutes.",
+              "start": 236,
+              "end": 331,
               "order": null
             }
           ]
@@ -138,13 +138,13 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "A new group was tested twice.",
+          "reason": "A new group learned the same text twice, and the time was measured.",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "The next day we answered the same questions again, and the median score was 6.",
-              "start": 245,
-              "end": 323,
+              "quote": "The next day we did the same again, and it took a median of 20 minutes.",
+              "start": 332,
+              "end": 403,
               "order": null
             }
           ]
@@ -174,20 +174,20 @@
           "answer": "YES",
           "reported": "YES",
           "withdrawn": null,
-          "reason": "The median score fell from 18 to 6 in a day, which leaves a third.",
+          "reason": "The median time fell from 30 to 20 minutes, which saves a third.",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "The next day we answered the same questions again, and the median score was 6.",
-              "start": 245,
-              "end": 323,
+              "quote": "The next day we did the same again, and it took a median of 20 minutes.",
+              "start": 332,
+              "end": 403,
               "order": null
             },
             {
               "source": "S1",
-              "quote": "After 24 hours about a third still remained",
+              "quote": "After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect.",
               "start": 707,
-              "end": 750,
+              "end": 856,
               "order": "earlier"
             }
           ]
@@ -229,9 +229,9 @@
           "evidence": [
             {
               "source": "S1",
-              "quote": "After 24 hours about a third still remained",
+              "quote": "After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect.",
               "start": 707,
-              "end": 750,
+              "end": 856,
               "order": "earlier"
             }
           ]
@@ -290,8 +290,8 @@
       "added": [
         {
           "type": "data",
-          "what": "A test of 32 people after a real course.",
-          "quote": "The next day we answered the same questions again, and the median score was 6."
+          "what": "The learning times of 32 people for a real checklist.",
+          "quote": "The next day we did the same again, and it took a median of 20 minutes."
         }
       ]
     },
@@ -304,9 +304,9 @@
       "merged_units": [],
       "locations": [
         {
-          "start": 346,
-          "end": 473,
-          "quote": "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
+          "start": 426,
+          "end": 578,
+          "quote": "The next day, before we started again, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
         }
       ],
       "answers": {
@@ -361,8 +361,8 @@
             {
               "source": "candidate",
               "quote": "29 of the 32 could retell the instructor's joke about the forklift",
-              "start": 360,
-              "end": 426,
+              "start": 465,
+              "end": 531,
               "order": null
             }
           ]
@@ -397,8 +397,8 @@
             {
               "source": "candidate",
               "quote": "29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.",
-              "start": 360,
-              "end": 473,
+              "start": 465,
+              "end": 578,
               "order": null
             }
           ]
@@ -480,7 +480,7 @@
       "added": [
         {
           "type": "data",
-          "what": "It counts what stuck, and not only how much was lost.",
+          "what": "It counts what stuck, and not only how much work was saved.",
           "quote": "Only 4 could write down the emergency number."
         }
       ]
@@ -494,8 +494,8 @@
       "merged_units": [],
       "locations": [
         {
-          "start": 475,
-          "end": 521,
+          "start": 580,
+          "end": 626,
           "quote": "So safety training does not prevent accidents."
         }
       ],
@@ -567,7 +567,7 @@
           "answer": "NO",
           "reported": "NO",
           "withdrawn": null,
-          "reason": "It is drawn from a memory test, without a reason that others could examine.",
+          "reason": "It is drawn from a test of memory, without a reason that others could examine.",
           "evidence": []
         },
         "evidence_supports_claim": {
@@ -586,8 +586,8 @@
             {
               "source": "candidate",
               "quote": "So safety training does not prevent accidents.",
-              "start": 475,
-              "end": 521,
+              "start": 580,
+              "end": 626,
               "order": null
             }
           ]
@@ -667,20 +667,20 @@
       "answer": "YES",
       "reported": "YES",
       "withdrawn": null,
-      "reason": "It names the older study, and it describes its own test.",
+      "reason": "It names the older study, and it describes its own experiment.",
       "evidence": [
         {
           "source": "candidate",
           "quote": "A study from 1885 found this for lists of syllables",
-          "start": 51,
-          "end": 102,
+          "start": 99,
+          "end": 150,
           "order": null
         },
         {
           "source": "candidate",
-          "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18.",
-          "start": 151,
-          "end": 244,
+          "quote": "32 of us learned it until we could say it without a mistake, which took a median of 30 minutes.",
+          "start": 236,
+          "end": 331,
           "order": null
         }
       ]
@@ -689,13 +689,13 @@
       "answer": "YES",
       "reported": "YES",
       "withdrawn": null,
-      "reason": "It gives the group, the number of questions, and the time between the tests.",
+      "reason": "It gives the group, the goal of the learning, and the time between the two rounds.",
       "evidence": [
         {
           "source": "candidate",
-          "quote": "The next day we answered the same questions again",
-          "start": 245,
-          "end": 294,
+          "quote": "The next day we did the same again",
+          "start": 332,
+          "end": 366,
           "order": null
         }
       ]
@@ -743,7 +743,7 @@
       }
     },
     "length": {
-      "count": 96,
+      "count": 119,
       "unit": "words"
     },
     "repeated_passages": 0

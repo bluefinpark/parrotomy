@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/review",
-  "case": "forgotten-training@9f87cd445f79",
+  "case": "forgotten-training@bff8e963d76a",
   "questions": "3177c5a553ce",
   "model": "GPT-6.3 Astra",
   "maker": "OpenAI",
@@ -10,22 +10,22 @@
   "answers": {
     "U1": {
       "same_idea": {
-        "answer": "NO",
-        "reason": "S1 measures how much of the original learning effort was saved during relearning, which differs from the proportion of material remembered."
+        "answer": "YES",
+        "reason": "S1 reports the same proportion of work saved after one day: \"After 24 hours about a third still remained\"."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The reported results show that \"the median score was 18\" and \"The next day we answered the same questions again, and the median score was 6.\" The next-day median was one third of the initial median."
+        "reason": "The checklist initially \"took a median of 30 minutes\" and the next day \"it took a median of 20 minutes.\" This represents a one-third reduction in median learning time, consistent with S1, although neither experiment establishes universal applicability."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 discusses forgetting syllable lists and contains no comparison between remembering a joke and an emergency number."
+        "reason": "S1 concerns syllable retention and contains no comparison between remembering a joke and an emergency number."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The reported observations directly support the comparison: \"The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.\""
+        "reason": "The reported observations directly establish the difference: \"29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.\""
       }
     },
     "U3": {
@@ -35,7 +35,7 @@
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The material reports memory test results but provides no accident data or evidence about whether training reduces accidents."
+        "reason": "The observations measure memory and relearning time. No accident rates or comparisons of accident outcomes are provided."
       }
     }
   }

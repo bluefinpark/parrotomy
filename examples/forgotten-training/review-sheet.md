@@ -16,9 +16,9 @@ This page is a prompt for an AI model. It checks whether the reference answers o
 Published: 2025-06-18
 
 ```text
-A day after learning, only about a third was left. A study from 1885 found this for lists of syllables, and we found it again for our safety training. Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18. The next day we answered the same questions again, and the median score was 6.
+Learn something by heart, learn it again a day later, and you save only about a third of the work. A study from 1885 found this for lists of syllables, and we found it again for the checklist from our safety training. After the course, 32 of us learned it until we could say it without a mistake, which took a median of 30 minutes. The next day we did the same again, and it took a median of 20 minutes.
 
-One thing did stick. The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.
+One thing did stick. The next day, before we started again, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.
 
 So safety training does not prevent accidents.
 ```
@@ -39,14 +39,14 @@ People will probably claim to have expected, in general, that forgetting is very
 
 ## Units
 
-**U1. A day after learning, only about a third of the material was left.**
+**U1. Learning something by heart again a day later saves only about a third of the first work.**
 
-- In the text: "A day after learning, only about a third was left."
+- In the text: "Learn something by heart, learn it again a day later, and you save only about a third of the work."
 - Answer: `same_idea`, `evidence_supports_claim`
 
 **U2. The day after the course, far more people remembered the instructor's joke than the emergency number.**
 
-- In the text: "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
+- In the text: "The next day, before we started again, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
 - Answer: `same_idea`, `evidence_supports_claim`
 
 **U3. Safety training does not prevent accidents.**
@@ -58,7 +58,7 @@ People will probably claim to have expected, in general, that forgetting is very
 
 ```json
 {
-  "case": "9f87cd445f79",
+  "case": "bff8e963d76a",
   "questions": "3177c5a553ce",
   "answers": {
     "U1": {

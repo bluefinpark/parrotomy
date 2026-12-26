@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/review",
-  "case": "forgotten-training@9f87cd445f79",
+  "case": "forgotten-training@bff8e963d76a",
   "questions": "3177c5a553ce",
   "model": "Claude Sonnet 5.6",
   "maker": "Anthropic",
@@ -11,31 +11,31 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "S1 (earlier) states the same finding: 'After 24 hours about a third still remained'. S1 measures the learning effort saved, for one person and syllable series, but the core claim about how much is left after a day is the same."
+        "reason": "S1 (earlier) reports the same saving after one day: \"After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect.\" S1 limits this to one person and series of 13 syllables, while the unit words it generally, but the core finding is the same."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The candidate's data show that the median score was 18 of 20 right after the course, and on the next day 'the median score was 6', which is a third of the earlier score. S1 also reports the observation 'After 24 hours about a third still remained' for syllable series. This supports the claim for these materials, not for all learning."
+        "reason": "The text's own data show about a third saved: learning \"took a median of 30 minutes\" and the next day \"took a median of 20 minutes\". S1 also observed \"After 24 hours about a third still remained\". This covers syllable series and one checklist, not everything learned by heart, and a ratio of medians is only an approximate measure of individual savings."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 describes how fast memorized syllable series are forgotten over time. It says nothing about a joke or other incidental content being remembered better than important information."
+        "reason": "S1 is about how much relearning work is saved over time for syllable series. It says nothing about a joke being remembered better than practical safety information."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The candidate reports direct counts from the next day: '29 of the 32 could retell the instructor's joke' and 'Only 4 could write down the emergency number.' The two tasks differ (retelling a story versus writing an exact number), so the counts do not show why the gap occurred, but they do show the gap."
+        "reason": "The text reports direct observations from the same group: \"29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.\" The tasks differ (retelling versus writing down a number), but the gap is large and the claim is about these course participants."
       }
     },
     "U3": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 is about forgetting syllable series and makes no claim about safety training or accidents."
+        "reason": "S1 concerns forgetting and relearning. It makes no claim about safety training or accidents."
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The material has only recall results from one course with 32 people, one day later. It has no data on accidents and no comparison between trained and untrained people, so forgetting test answers does not directly show that training fails to prevent accidents."
+        "reason": "The material only measures recall and relearning time among 32 people. It has no data on accidents and no comparison between trained and untrained people, so the conclusion does not follow."
       }
     }
   }

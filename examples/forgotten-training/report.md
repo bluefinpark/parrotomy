@@ -7,11 +7,11 @@
 
 ## What already existed
 
-**U1. A day after learning, only about a third of the material was left.**
+**U1. Learning something by heart again a day later saves only about a third of the first work.**
 
-- This text: “A day after learning, only about a third was left.”
-- Earlier, in S1 (On Memory, section 29, 1885): “After 24 hours about a third still remained”
-- Relation: Reformulation, Recontextualization. The study already reports the same share after the same time.
+- This text: “Learn something by heart, learn it again a day later, and you save only about a third of the work.”
+- Earlier, in S1 (On Memory, section 29, 1885): “After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect.”
+- Relation: Reformulation, Recontextualization. The study already reports the same share of the first work saved after the same time.
 
 ## How common it is
 
@@ -23,18 +23,18 @@ These are counts from the compared material only. Frequency in the wider world i
 
 ## What is actually new here
 
-**U1. A day after learning, only about a third of the material was left.**
+**U1. Learning something by heart again a day later saves only about a third of the first work.**
 
 - It extends an earlier conclusion to a new scope or condition.
 - It adds independently collected data.
-- It puts an earlier idea in a new setting. The study used series of syllables. The text is about a course at work.
-- Added data: A test of 32 people after a real course.
+- It puts an earlier idea in a new setting. The study used series of syllables. The text is about a checklist from a course at work.
+- Added data: The learning times of 32 people for a real checklist.
 
 **U2. The day after the course, far more people remembered the instructor's joke than the emergency number.**
 
 - No compared source has this conclusion.
 - It adds independently collected data.
-- Added data: It counts what stuck, and not only how much was lost.
+- Added data: It counts what stuck, and not only how much work was saved.
 
 **U3. Safety training does not prevent accidents.**
 
@@ -67,7 +67,7 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 
 ## Repetition and wording
 
-3 distinct units in 96 words. No point is repeated inside the text.
+3 distinct units in 119 words. No point is repeated inside the text.
 
 ## How this was checked
 
@@ -79,7 +79,7 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 - Evaluator performance: **Unverified**. No benchmark result exists for it.
 - Checked by the engine: every quote above appears in the text it is attributed to. **Not** checked: whether a quote means what the evaluator says it means.
 - Problems found in the record: none.
-- Rules 0.1.1. Input forgotten-training@f70d5f618dfb. 3 units compared.
+- Rules 0.1.1. Input forgotten-training@0f495816982d. 3 units compared.
 
 ## Sources
 
@@ -91,17 +91,17 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 
 | Unit | Question | Answer | Reason given |
 | --- | --- | --- | --- |
-| U1 | same_idea | YES | The study already reports the same share after the same time. |
+| U1 | same_idea | YES | The study already reports the same share of the first work saved after the same time. |
 | U1 | same_wording | NO | No sentence is shared. |
 | U1 | same_structure | NOT_APPLICABLE | It is a single plain claim. |
-| U1 | new_context | YES | The study used series of syllables. The text is about a course at work. |
+| U1 | new_context | YES | The study used series of syllables. The text is about a checklist from a course at work. |
 | U1 | new_combination | NO | The claim joins nothing new. |
-| U1 | extends_scope | YES | It goes from one person and syllables to 32 people and a real course, and it measures them. |
-| U1 | new_independent_data | YES | A new group was tested twice. |
+| U1 | extends_scope | YES | It goes from one person and syllables to 32 people and a real checklist, and it measures them. |
+| U1 | new_independent_data | YES | A new group learned the same text twice, and the time was measured. |
 | U1 | new_analysis_of_existing_data | NO | No existing data is analyzed. |
 | U1 | new_link_between_sources | NO | The text does not compare sources. |
 | U1 | new_interpretation | NO | The text gives no explanation. |
-| U1 | evidence_supports_claim | YES | The median score fell from 18 to 6 in a day, which leaves a third. |
+| U1 | evidence_supports_claim | YES | The median time fell from 30 to 20 minutes, which saves a third. |
 | U1 | claim_exceeds_evidence | NO | The text names the two settings in which it was found, and claims no more. |
 | U1 | evidence_contradicts_claim | NO | Both results point the same way. |
 | U1 | cited_work_exists | YES | The study from 1885 is among the sources. |
@@ -130,13 +130,13 @@ U2 rests on data that only this text reports. Parrotomy did not check that data 
 | U3 | new_independent_data | NO | No accidents were counted. |
 | U3 | new_analysis_of_existing_data | NO | No existing data is analyzed. |
 | U3 | new_link_between_sources | NO | The text does not compare sources. |
-| U3 | new_interpretation | NO | It is drawn from a memory test, without a reason that others could examine. |
+| U3 | new_interpretation | NO | It is drawn from a test of memory, without a reason that others could examine. |
 | U3 | evidence_supports_claim | NO | A memory test after one course says nothing about accidents. |
 | U3 | claim_exceeds_evidence | YES | It goes from one course to all safety training, and from memory to accidents. |
 | U3 | evidence_contradicts_claim | NO | Nothing in the material measures accidents, in either direction. |
 | U3 | cited_work_exists | NOT_APPLICABLE | Nothing is cited for this claim. |
 | U3 | cited_work_supports_claim | NOT_APPLICABLE | Nothing is cited for this claim. |
-| Whole text | sources_traceable | YES | It names the older study, and it describes its own test. |
-| Whole text | method_disclosed | YES | It gives the group, the number of questions, and the time between the tests. |
+| Whole text | sources_traceable | YES | It names the older study, and it describes its own experiment. |
+| Whole text | method_disclosed | YES | It gives the group, the goal of the learning, and the time between the two rounds. |
 | Whole text | fact_opinion_separated | NO | The last sentence presents a guess as a result. |
 | Whole text | limits_disclosed | NO | The text names no limits. |

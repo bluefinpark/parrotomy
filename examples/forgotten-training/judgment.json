@@ -1,7 +1,7 @@
 {
   "format": "parrotomy/judgment",
   "rules_version": "0.1.1",
-  "bundle": "forgotten-training@f70d5f618dfb",
+  "bundle": "forgotten-training@0f495816982d",
   "evaluator": {
     "kind": "reference",
     "name": "Parrotomy example answers",
@@ -19,9 +19,9 @@
       "kind": "claim",
       "lens": "knowledge",
       "role": "core",
-      "statement": "A day after learning, only about a third of the material was left.",
+      "statement": "Learning something by heart again a day later saves only about a third of the first work.",
       "quotes": [
-        "A day after learning, only about a third was left."
+        "Learn something by heart, learn it again a day later, and you save only about a third of the work."
       ],
       "answers": {
         "same_idea": {
@@ -29,10 +29,10 @@
           "evidence": [
             {
               "source": "S1",
-              "quote": "After 24 hours about a third still remained"
+              "quote": "After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect."
             }
           ],
-          "reason": "The study already reports the same share after the same time."
+          "reason": "The study already reports the same share of the first work saved after the same time."
         },
         "same_wording": {
           "answer": "NO",
@@ -49,10 +49,10 @@
           "evidence": [
             {
               "source": "candidate",
-              "quote": "we found it again for our safety training"
+              "quote": "we found it again for the checklist from our safety training"
             }
           ],
-          "reason": "The study used series of syllables. The text is about a course at work."
+          "reason": "The study used series of syllables. The text is about a checklist from a course at work."
         },
         "new_combination": {
           "answer": "NO",
@@ -64,20 +64,20 @@
           "evidence": [
             {
               "source": "candidate",
-              "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18."
+              "quote": "32 of us learned it until we could say it without a mistake, which took a median of 30 minutes."
             }
           ],
-          "reason": "It goes from one person and syllables to 32 people and a real course, and it measures them."
+          "reason": "It goes from one person and syllables to 32 people and a real checklist, and it measures them."
         },
         "new_independent_data": {
           "answer": "YES",
           "evidence": [
             {
               "source": "candidate",
-              "quote": "The next day we answered the same questions again, and the median score was 6."
+              "quote": "The next day we did the same again, and it took a median of 20 minutes."
             }
           ],
-          "reason": "A new group was tested twice."
+          "reason": "A new group learned the same text twice, and the time was measured."
         },
         "new_analysis_of_existing_data": {
           "answer": "NO",
@@ -99,14 +99,14 @@
           "evidence": [
             {
               "source": "candidate",
-              "quote": "The next day we answered the same questions again, and the median score was 6."
+              "quote": "The next day we did the same again, and it took a median of 20 minutes."
             },
             {
               "source": "S1",
-              "quote": "After 24 hours about a third still remained"
+              "quote": "After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect."
             }
           ],
-          "reason": "The median score fell from 18 to 6 in a day, which leaves a third."
+          "reason": "The median time fell from 30 to 20 minutes, which saves a third."
         },
         "claim_exceeds_evidence": {
           "answer": "NO",
@@ -133,7 +133,7 @@
           "evidence": [
             {
               "source": "S1",
-              "quote": "After 24 hours about a third still remained"
+              "quote": "After 24 hours about a third still remained, after 6 days a quarter, and after a full month a good fifth of the work first spent still had an effect."
             }
           ],
           "reason": "It reports about a third after 24 hours, for syllables, as the text says."
@@ -142,8 +142,8 @@
       "added": [
         {
           "type": "data",
-          "what": "A test of 32 people after a real course.",
-          "quote": "The next day we answered the same questions again, and the median score was 6."
+          "what": "The learning times of 32 people for a real checklist.",
+          "quote": "The next day we did the same again, and it took a median of 20 minutes."
         }
       ]
     },
@@ -154,7 +154,7 @@
       "role": "core",
       "statement": "The day after the course, far more people remembered the instructor's joke than the emergency number.",
       "quotes": [
-        "The next day, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
+        "The next day, before we started again, 29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number."
       ],
       "answers": {
         "same_idea": {
@@ -246,7 +246,7 @@
       "added": [
         {
           "type": "data",
-          "what": "It counts what stuck, and not only how much was lost.",
+          "what": "It counts what stuck, and not only how much work was saved.",
           "quote": "Only 4 could write down the emergency number."
         }
       ]
@@ -309,7 +309,7 @@
         "new_interpretation": {
           "answer": "NO",
           "evidence": [],
-          "reason": "It is drawn from a memory test, without a reason that others could examine."
+          "reason": "It is drawn from a test of memory, without a reason that others could examine."
         },
         "evidence_supports_claim": {
           "answer": "NO",
@@ -354,20 +354,20 @@
         },
         {
           "source": "candidate",
-          "quote": "Right after the two-hour course, 32 of us answered 20 questions, and the median score was 18."
+          "quote": "32 of us learned it until we could say it without a mistake, which took a median of 30 minutes."
         }
       ],
-      "reason": "It names the older study, and it describes its own test."
+      "reason": "It names the older study, and it describes its own experiment."
     },
     "method_disclosed": {
       "answer": "YES",
       "evidence": [
         {
           "source": "candidate",
-          "quote": "The next day we answered the same questions again"
+          "quote": "The next day we did the same again"
         }
       ],
-      "reason": "It gives the group, the number of questions, and the time between the tests."
+      "reason": "It gives the group, the goal of the learning, and the time between the two rounds."
     },
     "fact_opinion_separated": {
       "answer": "NO",

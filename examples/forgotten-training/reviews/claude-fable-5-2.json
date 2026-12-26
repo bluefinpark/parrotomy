@@ -1,6 +1,6 @@
 {
   "format": "parrotomy/review",
-  "case": "forgotten-training@9f87cd445f79",
+  "case": "forgotten-training@bff8e963d76a",
   "questions": "3177c5a553ce",
   "model": "Claude Fable 5.2",
   "maker": "Anthropic",
@@ -11,31 +11,31 @@
     "U1": {
       "same_idea": {
         "answer": "YES",
-        "reason": "S1 (1885, marked earlier) already states the same finding about retention one day after learning: \"After 24 hours about a third still remained\". The text itself credits the 1885 study with this idea."
+        "reason": "The earlier source S1 already reports that relearning after one day saves about a third of the original work: \"After 24 hours about a third still remained\". The unit states the same finding more generally and adds no new condition or number."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The candidate's own data support it: \"the median score was 18\" right after the course and \"the median score was 6\" the next day, which is one third. S1 also supports it: \"After 24 hours about a third still remained\"."
+        "reason": "The candidate's own data show a saving of 10 of 30 minutes, about one third: \"which took a median of 30 minutes. The next day we did the same again, and it took a median of 20 minutes.\" S1 gives the same figure from the original experiment: \"After 24 hours about a third still remained\"."
       }
     },
     "U2": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 only describes the speed of forgetting syllable series over time. It says nothing about a joke being remembered better than an emergency number, or about any kind of material sticking better than another."
+        "reason": "S1 only describes how fast memorised syllable series are forgotten over time. It says nothing about a joke being remembered better than an emergency number, or about any comparison between kinds of content."
       },
       "evidence_supports_claim": {
         "answer": "YES",
-        "reason": "The candidate reports direct counts from the group: \"29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.\" 29 against 4 out of 32 supports 'far more'."
+        "reason": "The candidate reports its own counts, which directly show the difference: \"29 of the 32 could retell the instructor's joke about the forklift. Only 4 could write down the emergency number.\""
       }
     },
     "U3": {
       "same_idea": {
         "answer": "NO",
-        "reason": "S1 is about forgetting learned syllable series. It makes no statement about safety training or accident prevention."
+        "reason": "S1 is about forgetting rates for syllable series and makes no claim about safety training or accidents."
       },
       "evidence_supports_claim": {
         "answer": "NO",
-        "reason": "The material contains only recall data (quiz scores, the joke, the emergency number) and no data on accidents or accident rates. The conclusion is stated as fact but does not follow from evidence that people forgot quiz answers."
+        "reason": "The material contains only memory data (relearning times and recall of a joke and a number). Nothing reports accidents or compares accident rates with and without training, so the conclusion is not directly supported."
       }
     }
   }

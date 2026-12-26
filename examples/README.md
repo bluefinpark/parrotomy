@@ -9,7 +9,7 @@ The reference answers in `judgment.json` were drafted by an AI while the project
 | Case | Shows | Answers by | Status | Checked by | Check it |
 | --- | --- | --- | --- | --- | --- |
 | [early-to-rise](early-to-rise/report.md) | A "secret" that Benjamin Franklin already printed in 1758, and the one small thing that is new | Claude Opus 5.6 | cross-checked | Claude Fable 5.2, Claude Sonnet 5.6, GPT-6.3 Astra | [Sheet](early-to-rise/review-sheet.md) |
-| [forgotten-training](forgotten-training/report.md) | A finding from 1885 with new data, a new observation, and a conclusion that goes too far | Claude Opus 5.6 | disputed | Claude Fable 5.2, Claude Sonnet 5.6, GPT-6.3 Astra | [Sheet](forgotten-training/review-sheet.md) |
+| [forgotten-training](forgotten-training/report.md) | A finding from 1885 with new data, a new observation, and a conclusion that goes too far | Claude Opus 5.6 | cross-checked | Claude Fable 5.2, Claude Sonnet 5.6, GPT-6.3 Astra | [Sheet](forgotten-training/review-sheet.md) |
 | [house-that-cried-fire](house-that-cried-fire/report.md) | An old fable in a new home: what a story borrows, and what it invents | Claude Opus 5.6 | cross-checked | Claude Fable 5.2, Claude Sonnet 5.6, GPT-6.3 Astra | [Sheet](house-that-cried-fire/review-sheet.md) |
 
 A case is **cross-checked** when, for every key question, at least 3 AI models from at least 2 makers gave the reference answer without seeing it, and fewer than a third contradict it. It is **disputed** when a third or more contradict any answer, and **proposed** until then. Models can share a mistake, so cross-checked does not mean certain.
