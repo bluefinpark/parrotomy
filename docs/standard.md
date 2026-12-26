@@ -121,7 +121,7 @@ Asked for every unit, in every genre.
 
 **`same_structure`** Does any earlier source develop it with the same structure, such as the order of an argument, a story, or a setup and punchline?
 
-- A structure that is standard for the genre counts as the same only when a supplied source shows it. Answer NOT_APPLICABLE for a single plain statement.
+- A structure that is standard for the genre counts as the same only when a supplied source shows it. Answer NOT_APPLICABLE for a single plain statement. (Trial wording.)
 - YES needs: At least one exact quote from a source that is earlier than the candidate.
 - NO needs every readable source to be read, and at least one earlier source.
 
